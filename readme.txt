@@ -3,11 +3,11 @@ Contributors: BimBeau
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable Tag: 8.45.134
+Stable Tag: 8.45.170
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-A privacy-friendly WordPress analytics plugin you can trust: reliable traffic KPIs by default, richer context when available, and analytics data kept inside your own WordPress installation. Official site: https://bimbeau.fr/bimbeau-privacy-analytics/
+Privacy-friendly, self-hosted WordPress analytics with reliable traffic insights, real-time stats, and data stored on your own site.
 
 == Description ==
 
@@ -110,46 +110,6 @@ MaxMind API mode is disabled until an administrator manually selects it and supp
 
 MaxMind GeoLite EULA: https://www.maxmind.com/en/geolite/eula
 MaxMind privacy policy: https://www.maxmind.com/en/privacy-policy
-
-= Freemius =
-
-The Free package may load the Freemius SDK for account, pricing, upgrade, support, uninstall, and package identity flows. Free analytics features do not require a license, payment, quota, time-limited evaluation, or remote feature validation.
-
-Freemius communications occur when an administrator opens Freemius-managed account, pricing, upgrade, support, or uninstall screens, opts in to Freemius usage tracking, activates or manages a paid license, submits a support request, or confirms an uninstall reason. Depending on the chosen action, Freemius may receive plugin and SDK versions, WordPress and PHP versions, site URL, site language, administrator account identity and email, license and subscription identifiers, feature usage or diagnostic details included in a support request, and the selected uninstall reason.
-
-Freemius Terms of Service: https://freemius.com/terms/
-Freemius Privacy Policy: https://freemius.com/privacy/
-
-Third-party software and dataset notices distributed with the plugin are listed in `THIRD-PARTY-NOTICES.txt`.
-
-== Source Code and Build Instructions ==
-
-The public source repository for BimBeau Privacy Analytics Free is available at:
-
-https://github.com/BimBeau/bimbeau-privacy-analytics
-
-The complete build requires Node.js 24 (the `package.json` engine is `>=24 <25`), npm, PHP, WP-CLI, gettext with `msgmerge`, `msgfmt`, and `msgattrib`, and the Composer development dependencies used by the validation suite. Install the PHP and JavaScript dependencies, then rebuild generated admin and translation assets from the repository root:
-
-```bash
-composer install --no-interaction --prefer-dist --no-progress
-npm ci --no-audit --fund=false
-npm run build
-```
-
-Generate the reproducible WordPress.org Free ZIP with:
-
-```bash
-npm run build:wordpress-org-free
-```
-
-`webpack.config.js` writes intermediate compiled assets to `build/`; the packaging scripts place the distributable files under `assets/` in the ZIP. The WordPress.org ZIP contains the compiled runtime, translations, notices, and runtime dependencies; it does not contain `src/`. Human-readable sources and every referenced build script remain available in the public GitHub repository. For `BBPA_PACKAGE_TARGET=free`, the source entries and generation steps are:
-
-* `assets/js/admin.js` is compiled from the Free entry `src/admin/index.free.js` and its imported modules under `src/admin/`.
-* `assets/js/style-admin.js`, `assets/css/style-admin.css`, and the RTL/admin CSS aliases are Webpack outputs of the Free style entry `src/admin/style.free.scss` and its Sass imports. `style-admin.js` is the JavaScript loader emitted for that style entry, not a hand-authored source file.
-* Free builds resolve edition-sensitive admin imports through the aliases in `webpack.config.js`. Those aliases select the human-readable implementations under `src/admin/free-stubs/` and prevent Premium implementations from entering the Free bundle.
-* `assets/js/bbpa-essential-tracker.js` and `assets/js/bbpa-advanced-tracker.js` are the human-readable tracker sources in the public repository. `scripts/build-plugin-dist.sh` copies them into the staged package and `scripts/minify-trackers.js` minifies the staged copies; the repository source files remain readable.
-
-The `npm run build` command rebuilds intermediate admin and i18n output. The `npm run build:wordpress-org-free` command exports the public Free source tree, compiles it with the Free entries and aliases, stages only explicitly allowlisted runtime roots and files, minifies only the staged tracker copies, validates the generated ZIP itself, and writes the ZIP and provenance record to `dist/`.
 
 == Installation ==
 
@@ -259,6 +219,25 @@ Basic installation does not require coding. More advanced privacy setups, especi
 
 == Changelog ==
 
+= 8.45.170 =
+Improvements — Separate Previous and Next pagination controls across analytics listings.
+Improvements — Restore centered mobile version footer.
+Improvements — Restore dashboard KPI navigation.
+Improvements — Contain realtime map and table on mobile.
+Improvements — Allow shared realtime visits CSS in Free package.
+Improvements — Migrate GeoIP database storage under bbpa uploads.
+Improvements — Improve content links (animated underline) and limit Dashboard Pages labels to 50 chars.
+Improvements — Restrict accent color to listing links.
+Fixes — Fix country geolocation visitor scale.
+Fixes — Fix aggregated retention cleanup when the object-cache entry for a table has not been initialized.
+Fixes — Fix standard SVG favicon validation.
+Fixes — Preserve the threshold color scale passed to Nivo so its internal domain assignment cannot replace the legend thresholds, prevent empty or inverted legend ranges, derive the sampled palette from the actual number of valid ranges, and keep country fill colors visible on hover and focus using a stronger outline.
+Fixes — Harden admin header branding and package verifiers.
+Fixes — Fix admin branding bundle verification.
+Fixes — Accept passive SVG favicon structures safely.
+Fixes — Update WorldMap stylesheet to use fill-opacity for country hover effects while preserving current fill colors and normal white borders.
+Miscellaneous — Require complete, non-fuzzy translations for all distributed locales.
+Miscellaneous — Update readme.txt
+
 = 8.45.134 =
 Build the initial WordPress.org archive
-

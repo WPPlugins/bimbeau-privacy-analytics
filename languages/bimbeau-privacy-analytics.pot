@@ -199,16 +199,20 @@ msgstr ""
 msgid "BimBeau Privacy Analytics Free"
 msgstr ""
 
+#. translators: 1: active package name, 2: package whose activation was refused.
 #: bimbeau-privacy-analytics.php
-msgid "Deactivate the other BimBeau Privacy Analytics package first."
+#, php-format
+msgid "%1$s is already active. Deactivate it before activating %2$s."
 msgstr ""
 
 #: bimbeau-privacy-analytics.php
 msgid "BimBeau Privacy Analytics activation blocked"
 msgstr ""
 
+#. translators: 1: package loaded first, 2: other package also marked active.
 #: bimbeau-privacy-analytics.php
-msgid "Only one BimBeau Privacy Analytics package can be active at a time. Deactivate the other BimBeau Privacy Analytics package first."
+#, php-format
+msgid "Both %1$s and %2$s are marked active. Only one package can be active at a time; deactivate one of them."
 msgstr ""
 
 #: includes/aggregation.php
@@ -2181,13 +2185,13 @@ msgid "Browser versions"
 msgstr ""
 
 #: src/admin/widgets/DeviceDetailsCard/index.js
-msgid "Aucune donnée identifiée disponible pour cette période."
+msgid "No identified data is available for this period."
 msgstr ""
 
 #. translators: 1: identified page views, 2: coverage percentage, 3: total tracked page views.
 #: src/admin/widgets/DeviceDetailsCard/index.js
 #, js-format
-msgid "Basé sur %1$d pages vues identifiées, soit %2$d%% des %3$d pages vues suivies."
+msgid "Based on %1$d identified page views, representing %2$d%% of %3$d tracked page views."
 msgstr ""
 
 #: src/admin/widgets/DeviceDetailsCard/index.js
