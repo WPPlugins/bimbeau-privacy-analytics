@@ -1,0 +1,27 @@
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Feature flags for BimBeau Privacy Analytics.
+ */
+
+/**
+ * Get BimBeau Privacy Analytics feature flags.
+ */
+function bbpa_features(): array
+{
+    $defaults = [
+        'admin_panels' => false,
+        'rest_sources' => false,
+    ];
+
+    $features = apply_filters('bbpa_features', $defaults);
+    if (!is_array($features)) {
+        return $defaults;
+    }
+
+    return wp_parse_args($features, $defaults);
+}

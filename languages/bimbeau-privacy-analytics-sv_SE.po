@@ -1,0 +1,2454 @@
+# Copyright (C) 2026 BimBeau (BimBeau Privacy Analytics)
+# This file is distributed under the GPLv3 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: BimBeau Privacy Analytics\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bimbeau-privacy-analytics\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-05-12 11:04+0200\n"
+"Last-Translator: BimBeau\n"
+"Language-Team: Swedish\n"
+"Language: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: bimbeau-privacy-analytics\n"
+"X-Generator: Poedit 2.4.3\n"
+
+#. Plugin Name of the plugin
+#: bimbeau-privacy-analytics.php src/admin/panels/registry.js
+#, fuzzy
+msgid "BimBeau Privacy Analytics"
+msgstr "BimBeau Privacy Analytics-analys"
+
+#. Description of the plugin
+#: bimbeau-privacy-analytics.php
+msgid "Privacy-friendly, self-hosted analytics for WordPress."
+msgstr "Integritetsvänlig, självhostad statistik för WordPress."
+
+#. Author of the plugin
+#: bimbeau-privacy-analytics.php
+msgid "BimBeau"
+msgstr "BimBeau"
+
+#: admin/admin.php
+msgid "Update"
+msgstr "Uppdatera"
+
+#: admin/admin.php
+msgid "Pro"
+msgstr "Pro"
+
+#: admin/admin.php
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: admin/admin.php src/admin/panels/SettingsPanel.js
+msgid "Contact"
+msgstr "Kontakt"
+
+#: admin/admin.php
+msgid "Base tracking remains active. Enriched tracking is declarable through an external CMP. Data granularity depends on collected signals."
+msgstr "Grundläggande spårning förblir aktiv. Utökad spårning kan deklareras via en extern CMP. Datans detaljnivå beror på insamlade signaler."
+
+#: admin/admin.php
+msgid "Loading, please wait…"
+msgstr "Laddar, vänta…"
+
+#: admin/admin.php
+msgid "Current runtime state"
+msgstr "Aktuellt körningstillstånd"
+
+#: admin/admin.php
+msgid "Technical diagnostics are indicative and remain limited to script attributes and CMP markers."
+msgstr "Teknisk diagnostik är vägledande och begränsas till skriptattribut och CMP-markörer."
+
+#: admin/admin.php src/admin/constants/index.js
+msgid "Dashboard"
+msgstr "Instrumentpanel"
+
+#: admin/admin.php src/admin/constants/index.js
+#: src/admin/panels/RealtimePanel.js src/admin/widgets/OverviewKpis/index.js
+msgid "Real-time"
+msgstr "Realtid"
+
+#: admin/admin.php src/admin/constants/index.js
+#: src/admin/free-stubs/OverviewPanel.js src/admin/panels/TopPagesListPanel.js
+msgid "Pages"
+msgstr "Sidor"
+
+#: admin/admin.php src/admin/constants/index.js
+#, fuzzy
+msgid "Acquisition"
+msgstr "Förvärv"
+
+#: admin/admin.php src/admin/constants/index.js
+#: src/admin/widgets/OverviewKpis/index.js
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+msgid "Referring sites"
+msgstr "Hänvisande webbplatser"
+
+#: admin/admin.php src/admin/constants/index.js
+msgid "Internal searches"
+msgstr "Interna sökningar"
+
+#: admin/admin.php src/admin/constants/index.js
+#: src/admin/panels/SettingsPanel.js
+msgid "Geolocation"
+msgstr "Geolokalisering"
+
+#: admin/admin.php src/admin/AdminAppCore.js src/admin/constants/index.js
+#: src/admin/panels/GeoCountriesPanel.js src/admin/panels/RealtimePanel.js
+#: src/admin/panels/VisitorsPanel.js src/admin/widgets/OverviewKpis/index.js
+#: src/admin/widgets/TimeseriesChart/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Visitors"
+msgstr "Besökare"
+
+#: admin/admin.php src/admin/constants/index.js
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "Devices"
+msgstr "Enheter"
+
+#: admin/admin.php src/admin/constants/index.js
+#: src/admin/panels/SettingsPanel.js
+msgid "Settings"
+msgstr "Inställningar"
+
+#. translators: %s: Resolved plugin label shown in the WordPress admin.
+#: admin/dashboard-widget.php
+#, fuzzy, php-format
+msgid "%s overview"
+msgstr "%s sidvisning"
+
+#. translators: %s: Resolved plugin label shown in the WordPress admin.
+#: admin/dashboard-widget.php
+#, fuzzy, php-format
+msgid "%s data is not available for this period."
+msgstr "Ingen data är tillgänglig för den här perioden."
+
+#. translators: %s: Resolved plugin label shown in the WordPress admin.
+#: admin/dashboard-widget.php
+#, fuzzy, php-format
+msgid "View %s dashboard"
+msgstr "Instrumentpanel"
+
+#. translators: 1: Start date, 2: End date for the selected reporting period.
+#: admin/dashboard-widget.php
+#, php-format
+msgid "Period: %1$s to %2$s"
+msgstr "Period: %1$s till %2$s"
+
+#: admin/dashboard-widget.php
+msgid "Period: last 30 days"
+msgstr "Period: senaste 30 dagarna"
+
+#: admin/dashboard-widget.php
+msgid "Enable at least one analytics panel to display KPI values in this widget."
+msgstr "Aktivera minst en statistikpanel för att visa KPI-värden i den här widgeten."
+
+#: admin/dashboard-widget.php src/admin/free-stubs/OverviewPanel.js
+#: src/admin/panels/AcquisitionPanel.js
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+msgid "Visits"
+msgstr "Besök"
+
+#: admin/dashboard-widget.php src/admin/free-stubs/OverviewPanel.js
+#: src/admin/widgets/OverviewKpis/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/TimeseriesChart/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Page views"
+msgstr "Sidvisningar"
+
+#: admin/dashboard-widget.php
+msgid "Referrers"
+msgstr "Hänvisare"
+
+#: bimbeau-privacy-analytics.php
+msgid "BimBeau Privacy Analytics Pro"
+msgstr "BimBeau Privacy Analytics Pro"
+
+#: bimbeau-privacy-analytics.php
+msgid "BimBeau Privacy Analytics Free"
+msgstr "BimBeau Privacy Analytics Free"
+
+#: bimbeau-privacy-analytics.php
+#, fuzzy
+msgid "Deactivate the other BimBeau Privacy Analytics package first."
+msgstr "Lämna tomt för att använda \"BimBeau Privacy Analytics\"."
+
+#: bimbeau-privacy-analytics.php
+msgid "BimBeau Privacy Analytics activation blocked"
+msgstr "Aktivering av BimBeau Privacy Analytics blockerad"
+
+#: bimbeau-privacy-analytics.php
+#, fuzzy
+msgid "Only one BimBeau Privacy Analytics package can be active at a time. Deactivate the other BimBeau Privacy Analytics package first."
+msgstr "%1$s inaktiverades eftersom endast ett BimBeau Privacy Analytics-paket kan vara aktivt åt gången. %2$s förblir aktivt."
+
+#: includes/aggregation.php
+msgid "BimBeau Privacy Analytics aggregated retention cleanup"
+msgstr "BimBeau Privacy Analytics-rensning av aggregerad lagring"
+
+#: includes/geolocation.php
+msgid "Once Monthly"
+msgstr "En gång i månaden"
+
+#: includes/geolocation.php src/admin/panels/SettingsPanel.js
+msgid "Every 15 days"
+msgstr "Var 15:e dag"
+
+#: includes/geolocation.php src/admin/panels/SettingsPanel.js
+msgid "Every 45 days"
+msgstr "Var 45:e dag"
+
+#: includes/geolocation.php src/admin/panels/SettingsPanel.js
+msgid "Every 60 days"
+msgstr "Var 60:e dag"
+
+#: includes/geolocation.php src/admin/panels/SettingsPanel.js
+msgid "Every 3 months"
+msgstr "Var 3:e månad"
+
+#: includes/geolocation.php src/admin/panels/SettingsPanel.js
+msgid "Every 6 months"
+msgstr "Var 6:e månad"
+
+#: includes/geolocation.php src/admin/panels/SettingsPanel.js
+msgid "Every year"
+msgstr "Varje år"
+
+#: includes/geolocation.php src/admin/panels/SettingsPanel.js
+msgid "Every 2 years"
+msgstr "Vartannat år"
+
+#: includes/geolocation.php
+msgid "Local GeoLite database is unavailable."
+msgstr "Den lokala GeoLite-databasen är inte tillgänglig."
+
+#: includes/geolocation.php
+msgid "Unable to read the local GeoLite database."
+msgstr "Det går inte att läsa den lokala GeoLite-databasen."
+
+#: includes/geolocation.php
+msgid "No geolocation record found for this IP."
+msgstr "Ingen geolokaliseringspost hittades för denna IP-adress."
+
+#: includes/geolocation.php
+msgid "Unable to determine the visitor IP."
+msgstr "Det går inte att fastställa besökarens IP-adress."
+
+#: includes/raw-logs.php
+msgid "BimBeau Privacy Analytics raw log cleanup"
+msgstr "BimBeau Privacy Analytics-rensning av råloggar"
+
+#: includes/rest/class-bbpa-admin-controller.php
+#: includes/rest/class-bbpa-report-controller.php
+msgid "This analytics panel is disabled for navigation."
+msgstr "Den här analyspanelen är inaktiverad för navigering."
+
+#: includes/rest/class-bbpa-admin-controller.php
+#: includes/rest/class-bbpa-report-controller.php
+msgid "Authentication is required to access analytics data."
+msgstr "Autentisering krävs för att komma åt analysdata."
+
+#: includes/rest/class-bbpa-admin-controller.php
+#: src/admin/panels/SettingsPanel.js
+msgid "MaxMind connection succeeded."
+msgstr "Anslutningen till MaxMind lyckades."
+
+#: includes/rest/class-bbpa-admin-controller.php
+#: src/admin/panels/SettingsPanel.js
+msgid "GeoIP database updated successfully."
+msgstr "GeoIP-databasen uppdaterades."
+
+#: includes/rest/class-bbpa-admin-controller.php
+msgid "GeoIP database is available."
+msgstr "GeoIP-databasen är tillgänglig."
+
+#: includes/rest/class-bbpa-admin-controller.php
+msgid "GeoIP database is not available yet."
+msgstr "GeoIP-databasen är inte tillgänglig än."
+
+#: includes/rest/class-bbpa-admin-controller.php
+#: src/admin/lib/deviceClassLabel.js src/admin/panels/RealtimePanel.js
+#: src/admin/panels/SearchTermsPanel.js
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+#: src/admin/widgets/DeviceSplit/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "Unknown"
+msgstr "Okänd sida"
+
+#: includes/rest/class-bbpa-admin-controller.php
+#: src/admin/components/WorldMap/index.js src/admin/lib/countryNames.js
+#: src/admin/panels/GeoCountriesPanel.js src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "Unknown country"
+msgstr "Okänd landsflagga"
+
+#: includes/rest/class-bbpa-hit-controller.php
+msgid "Invalid page path."
+msgstr "Ogiltig sid-sökväg."
+
+#: includes/rest/class-bbpa-hit-controller.php
+msgid "Page path exceeds maximum length."
+msgstr "Sidans sökväg överskrider maximal längd."
+
+#: includes/rest/class-bbpa-hit-controller.php
+msgid "Referrer domain exceeds maximum length."
+msgstr "Hänvisningsdomänen överskrider maximal längd."
+
+#: includes/rest/class-bbpa-hit-controller.php
+msgid "Invalid timestamp bucket."
+msgstr "Ogiltig tidsintervallgrupp."
+
+#: includes/rest/class-bbpa-hit-controller.php
+msgid "Invalid visit identifier."
+msgstr "Ogiltig besöksidentifierare."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Local database mode is required to update the GeoIP database."
+msgstr "Lokalt databasläge krävs för att uppdatera GeoIP-databasen."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Unable to create a temporary file for the GeoIP database download."
+msgstr "Det går inte att skapa en tillfällig fil för nedladdning av GeoIP-databasen."
+
+#. translators: %s: HTTP error message returned by wp_remote_get.
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, php-format
+msgid "GeoIP database download failed: %s"
+msgstr "Nedladdning av GeoIP-databasen misslyckades: %s"
+
+#. translators: %d: HTTP status code returned by the GeoIP download request.
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, php-format
+msgid "GeoIP database download failed with HTTP status %d."
+msgstr "Nedladdning av GeoIP-databasen misslyckades med HTTP-status %d."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "GeoIP database download returned an empty response body."
+msgstr "Nedladdningen av GeoIP-databasen returnerade en tom svarstext."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "GeoIP database download size does not match the manifest."
+msgstr ""
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, fuzzy
+msgid "GeoIP database checksum does not match the manifest."
+msgstr "GeoIP-databasen är inte tillgänglig än."
+
+#. translators: %s: HTTP error message returned by wp_remote_get.
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, fuzzy, php-format
+msgid "GeoIP database manifest request failed: %s"
+msgstr "Nedladdning av GeoIP-databasen misslyckades: %s"
+
+#. translators: %d: HTTP status code returned by the GeoIP manifest request.
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, fuzzy, php-format
+msgid "GeoIP database manifest request failed with HTTP status %d."
+msgstr "Nedladdning av GeoIP-databasen misslyckades med HTTP-status %d."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, fuzzy
+msgid "GeoIP database manifest is not valid JSON."
+msgstr "GeoIP-databasfilen kan inte läsas."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, fuzzy
+msgid "GeoIP database manifest metadata is invalid."
+msgstr "GeoIP-databasen är tillgänglig."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "GeoIP database file is not readable."
+msgstr "GeoIP-databasfilen kan inte läsas."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "GeoIP archive file is not readable."
+msgstr "GeoIP-arkivfilen kan inte läsas."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, fuzzy
+msgid "Server is missing required gzip extraction capabilities."
+msgstr "Servern saknar nödvändiga funktioner för arkivextrahering."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Unable to allocate temporary workspace for GeoIP extraction."
+msgstr "Det går inte att allokera en tillfällig arbetsyta för GeoIP-extrahering."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "GeoIP archive is empty or unreadable."
+msgstr "GeoIP-arkivet är tomt eller oläsligt."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "GeoIP archive decompression failed."
+msgstr "Dekomprimering av GeoIP-arkivet misslyckades."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, fuzzy
+msgid "Unable to write decompressed GeoIP MMDB file."
+msgstr "Det går inte att skriva det dekomprimerade GeoIP-arkivet."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+#, fuzzy
+msgid "GeoIP MMDB file is not readable from an allowed temporary directory."
+msgstr "GeoIP MMDB-filen kan inte läsas."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Unable to resolve GeoIP destination path."
+msgstr "Det går inte att lösa GeoIP-målsökvägen."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Unable to create GeoIP destination directory."
+msgstr "Det går inte att skapa GeoIP-målkatalogen."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Unable to read GeoIP MMDB file before storage."
+msgstr "Det går inte att läsa GeoIP MMDB-filen före lagring."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Unable to write GeoIP database temporary file."
+msgstr "Det går inte att skriva den tillfälliga GeoIP-databasfilen."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Unable to replace GeoIP database file atomically."
+msgstr "Det går inte att ersätta GeoIP-databasfilen atomärt."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Unable to create a temporary file for GeoIP operations."
+msgstr "Det går inte att skapa en tillfällig fil för GeoIP-åtgärder."
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "Unable to create temporary workspace for GeoIP extraction."
+msgstr "Det går inte att skapa en tillfällig arbetsyta för GeoIP-extrahering."
+
+#. translators: 1: MaxMind API response code, 2: MaxMind API error details.
+#: includes/services/class-bbpa-maxmind-service.php
+#, php-format
+msgid "MaxMind API error (%1$s): %2$s."
+msgstr "MaxMind API-fel (%1$s): %2$s."
+
+#. translators: %s: MaxMind API response code.
+#: includes/services/class-bbpa-maxmind-service.php
+#, php-format
+msgid "MaxMind API error (%s)."
+msgstr "MaxMind API-fel (%s)."
+
+#: includes/services/class-bbpa-maxmind-service.php
+msgid "Invalid MaxMind API response."
+msgstr "Ogiltigt svar från MaxMind API."
+
+#: includes/settings.php src/admin/panels/SettingsPanel.js
+msgid "MaxMind Account ID is required."
+msgstr "MaxMind-konto-ID krävs."
+
+#: includes/settings.php src/admin/panels/SettingsPanel.js
+msgid "MaxMind Account ID must be numeric."
+msgstr "MaxMind-konto-ID måste vara numeriskt."
+
+#: includes/settings.php src/admin/panels/SettingsPanel.js
+msgid "MaxMind License Key is required."
+msgstr "MaxMind-licensnyckel krävs."
+
+#: includes/settings.php
+msgid "MaxMind credentials are required to enable IP geolocation."
+msgstr "MaxMind-uppgifter krävs för att aktivera IP-geolokalisering."
+
+#: includes/settings.php src/admin/AdminAppCore.js
+msgid "Statistics"
+msgstr "Statistik"
+
+#. translators: %s: active real-time visitor count.
+#: src/admin/AdminAppCore.js
+msgid "%s Visitor"
+msgstr "%s besökare"
+
+#. translators: %s: active real-time visitor count.
+#: src/admin/AdminAppCore.js
+msgid "%s Visitors"
+msgstr "%s besökare"
+
+#: src/admin/AdminAppCore.js
+msgid "Initial configuration completed."
+msgstr "Initial konfiguration slutförd."
+
+#: src/admin/AdminAppCore.js
+msgid "Unable to restart the configuration assistant. Please try again."
+msgstr "Det gick inte att starta om konfigurationsassistenten. Försök igen."
+
+#: src/admin/AdminAppCore.js
+msgid "Missing admin configuration."
+msgstr "Admin-konfiguration saknas."
+
+#: src/admin/AdminAppCore.js
+msgid "Your WordPress session has expired. Reload this page."
+msgstr ""
+
+#: src/admin/AdminAppCore.js
+#, fuzzy
+msgid "Reload page"
+msgstr "Geolokalisering"
+
+#: src/admin/AdminAppCore.js
+msgid "No panel available for this screen."
+msgstr "Ingen panel tillgänglig för den här skärmen."
+
+#: src/admin/AdminAppCore.js
+msgid "Complete the initial configuration"
+msgstr "Slutför den initiala konfigurationen"
+
+#: src/admin/AdminAppCore.js
+msgid "Finish configuring tracking, local geolocation, and optional referrer favicons."
+msgstr "Slutför konfigureringen av spårning, lokal geolokalisering och valfria referensfaviconer."
+
+#: src/admin/AdminAppCore.js
+msgid "Resume configuration"
+msgstr "Återuppta konfigurationen"
+
+#: src/admin/AdminAppCore.js
+msgid "GeoIP database not installed"
+msgstr "GeoIP-databas inte installerad"
+
+#: src/admin/AdminAppCore.js
+msgid "Location reports are unavailable until the local GeoIP database has been downloaded. Download it from the Geolocation settings page."
+msgstr "Platsrapporter är inte tillgängliga förrän den lokala GeoIP-databasen har laddats ner. Ladda ner den från sidan med inställningar för geolokalisering."
+
+#: src/admin/AdminAppCore.js
+msgid "Open geolocation settings"
+msgstr "Öppna geolokaliseringsinställningar"
+
+#: src/admin/api/useAdminEndpoint.js src/admin/panels/SettingsPanel.js
+msgid "API error"
+msgstr "API-fel"
+
+#: src/admin/api/useAdminEndpoint.js
+msgid "unknown endpoint"
+msgstr "okänd endpoint"
+
+#: src/admin/api/useAdminEndpoint.js
+msgid "unknown status"
+msgstr "okänd status"
+
+#: src/admin/api/useAdminEndpoint.js
+msgid "The server returned invalid JSON. Check the endpoint response preview for details."
+msgstr "Servern returnerade ogiltig JSON. Kontrollera förhandsvisningen av endpoint-svaret för detaljer."
+
+#: src/admin/api/useAdminEndpoint.js
+msgid "The server returned an unexpected response. Check the endpoint response preview for details."
+msgstr "Servern returnerade ett oväntat svar. Kontrollera förhandsvisningen av endpoint-svaret för detaljer."
+
+#: src/admin/api/useAdminEndpoint.js
+msgid "Parser error:"
+msgstr "Parserfel:"
+
+#: src/admin/api/useAdminEndpoint.js
+msgid "Empty response body."
+msgstr "Tom svarstext."
+
+#: src/admin/api/useAdminEndpoint.js src/admin/panels/SettingsPanel.js
+msgid "Missing REST configuration."
+msgstr "REST-konfiguration saknas."
+
+#: src/admin/api/useAdminEndpoint.js src/admin/hooks/useRealtimeSnapshot.js
+msgid "Loading error."
+msgstr "Laddningsfel."
+
+#: src/admin/components/AdminErrorBoundary/index.js
+msgid "BimBeau Privacy Analytics cannot load the admin interface."
+msgstr "BimBeau Privacy Analytics kan inte ladda administratörsgränssnittet."
+
+#. translators: %s: current admin panel and page label.
+#: src/admin/components/AdminErrorBoundary/index.js
+msgid "Panel/page: %s"
+msgstr "Panel/sida: %s"
+
+#. translators: %s: React component name detected as undefined.
+#: src/admin/components/AdminErrorBoundary/index.js
+msgid "Component undefined: %s"
+msgstr "Komponent odefinierad: %s"
+
+#. translators: %s: React component name detected as undefined.
+#: src/admin/components/AdminErrorBoundary/index.js
+msgid "Possible Gutenberg/@wordpress/components mismatch: %s undefined"
+msgstr "Möjlig Gutenberg/@wordpress/components-inkompatibilitet: %s odefinierad"
+
+#. translators: %s: comma-separated WordPress script handles checked while debugging.
+#: src/admin/components/AdminErrorBoundary/index.js
+msgid "Script handles checked: %s"
+msgstr "Kontrollerade skripthandtag: %s"
+
+#. translators: %s: comma-separated JavaScript global namespaces checked while debugging.
+#: src/admin/components/AdminErrorBoundary/index.js
+msgid "Global namespaces checked: %s"
+msgstr "Kontrollerade globala namnrymder: %s"
+
+#: src/admin/components/AdvancedConsentTestCard/index.js
+msgid "Enriched tracker diagnostic"
+msgstr "Diagnostik för utökad spårning"
+
+#: src/admin/components/AdvancedConsentTestCard/index.js
+msgid "This diagnostic separates script DOM presence, runtime execution, and enriched payload activity. It never proves user consent."
+msgstr "Den här diagnostiken skiljer scriptets DOM-närvaro, körning och aktivitet i utökad payload åt. Den bevisar aldrig användarens samtycke."
+
+#: src/admin/components/AdvancedConsentTestCard/index.js
+msgid "Available granularities"
+msgstr "Tillgängliga granulariteter"
+
+#: src/admin/components/AdvancedConsentTestCard/index.js
+msgid "Run diagnostic"
+msgstr "Kör diagnostik"
+
+#: src/admin/components/AdvancedConsentTestCard/index.js
+#: src/admin/panels/SettingsPanel.js
+msgid "Status"
+msgstr "Status"
+
+#: src/admin/components/AdvancedConsentTestCard/index.js
+msgid "Reason"
+msgstr "Orsak"
+
+#: src/admin/components/AdvancedConsentTestCard/index.js
+msgid "Detected scripts"
+msgstr "Identifierade skript"
+
+#: src/admin/components/AdvancedConsentTestCard/index.js
+msgid "CMP markers"
+msgstr "CMP-markörer"
+
+#: src/admin/components/AdvancedConsentTestCard/index.js
+msgid "Legal caution: technical diagnostics do not establish legal consent."
+msgstr "Juridisk varning: teknisk diagnostik fastställer inte juridiskt samtycke."
+
+#: src/admin/components/ConsentComplianceNotice/index.js
+msgid "Consent compliance reminder"
+msgstr "Påminnelse om samtyckesefterlevnad"
+
+#: src/admin/components/ConsentComplianceNotice/index.js
+msgid "BimBeau Privacy Analytics provides technical diagnostics only. Your CMP remains the source of truth for consent workflows."
+msgstr "BimBeau Privacy Analytics tillhandahåller endast teknisk diagnostik. Din CMP är fortsatt sanningskällan för samtyckesflöden."
+
+#: src/admin/components/DataState/index.js
+#: src/admin/widgets/OverviewKpis/index.js
+msgid "Loading…"
+msgstr "Laddar…"
+
+#: src/admin/components/DataState/index.js
+msgid "Endpoint:"
+msgstr "Endpoint:"
+
+#: src/admin/components/DataState/index.js
+msgid "Response preview:"
+msgstr "Förhandsvisning av svar:"
+
+#. translators: %s: card title.
+#: src/admin/components/DataTableCard/index.js
+msgid "Loading: %s"
+msgstr "Laddar: %s"
+
+#: src/admin/components/GeoCountriesStatusNotice.js
+msgid "Enable geolocation aggregation"
+msgstr "Aktivera geolokaliseringsaggregering"
+
+#: src/admin/components/GeoCountriesStatusNotice.js
+msgid "Enter the MaxMind credentials"
+msgstr "Ange MaxMind-uppgifter"
+
+#: src/admin/components/GeoCountriesStatusNotice.js
+msgid "Traffic data is pending"
+msgstr "Trafikdata väntar"
+
+#: src/admin/components/HourlyHeatmap/index.js
+msgid "No hourly details available for this page."
+msgstr "Inga timvisa detaljer är tillgängliga för den här sidan."
+
+#: src/admin/components/HourlyHeatmap/index.js
+#, fuzzy
+msgid "Hourly activity heatmap by day and hour"
+msgstr "Global timvis heatmap per dag och timme"
+
+#: src/admin/components/PrivacyRuntimeStateNotice/index.js
+msgid "Privacy runtime diagnostics"
+msgstr "Körningsdiagnostik för integritet"
+
+#: src/admin/components/PrivacyRuntimeStateNotice/index.js
+msgid "Runtime granularity is reported from available granularities."
+msgstr "Körningsgranularitet rapporteras från tillgängliga granulariteter."
+
+#: src/admin/components/PrivacyRuntimeStateNotice/index.js
+msgid "Technical state does not prove consent collection validity."
+msgstr "Teknisk status bevisar inte att samtyckesinsamlingen är giltig."
+
+#: src/admin/components/ReferrerLabel/index.js
+#: src/admin/free-stubs/OverviewPanel.js src/admin/lib/channelLabels.js
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Direct"
+msgstr "Direkttrafik"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Unable to save this choice. Please try again."
+msgstr "Det gick inte att spara detta val. Försök igen."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "The GeoIP database could not be validated after download."
+msgstr "GeoIP-databasen kunde inte valideras efter nedladdning."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Unable to download the GeoIP database. Please try again."
+msgstr "Det går inte att ladda ner GeoIP-databasen. Försök igen."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Unable to finish configuration. Please try again."
+msgstr "Det gick inte att slutföra konfigurationen. Försök igen."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Configure analytics tracking"
+msgstr "Konfigurera analysspårning"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Install the local GeoIP database"
+msgstr "Installera den lokala GeoIP-databasen"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Display referrer favicons"
+msgstr "Visa hänvisningsfavikoner"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Your configuration is ready"
+msgstr "Din konfiguration är klar"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Step"
+msgstr "Steg"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "of 4"
+msgstr "av 4"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "BimBeau Privacy Analytics stores analytics data in your WordPress installation. Optional external features remain inactive until you explicitly enable them."
+msgstr "BimBeau Privacy Analytics lagrar analysdata i din WordPress-installation. Valfria externa funktioner förblir inaktiva tills du uttryckligen aktiverar dem."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Enable advanced statistics"
+msgstr "Aktivera avancerad statistik"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Advanced statistics add device details, screen resolution, active time, and other enriched information when available."
+msgstr "Avancerad statistik lägger till enhetsdetaljer, skärmupplösning, aktiv tid och annan berikad information när den är tillgänglig."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "If your website requires prior analytics consent, your CMP must block the BimBeau Privacy Analytics advanced tracker until the visitor accepts the Analytics or Statistics category. BimBeau Privacy Analytics does not replace your CMP and does not record visitor consent."
+msgstr "Om din webbplats kräver föregående analyssamtycke måste din CMP blockera BimBeau Privacy Analytics avancerade spårare tills besökaren accepterar kategorin Analytics eller Statistik. BimBeau Privacy Analytics ersätter inte din CMP och registrerar inte besökarnas samtycke."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Read the CMP documentation."
+msgstr "Läs CMP-dokumentationen."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "The local GeoIP database allows BimBeau Privacy Analytics to display the geographic origin of visitors while performing IP lookups inside your WordPress installation."
+msgstr "Den lokala GeoIP-databasen tillåter BimBeau Privacy Analytics att visa besökarnas geografiska ursprung medan de utför IP-sökningar i din WordPress-installation."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Downloading the database contacts the documented BimBeau GeoIP Database Service. The service can receive your server IP address and a technical User-Agent. Visitor IP addresses are not sent to BimBeau for local lookups."
+msgstr "Nedladdning av databasen kontaktar den dokumenterade BimBeau GeoIP Database Service. Tjänsten kan ta emot din server IP-adress och en teknisk User-Agent. Besökares IP-adresser skickas inte till BimBeau för lokala sökningar."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "BimBeau Privacy Analytics can contact referrer domains to retrieve their icons and cache validated copies inside your WordPress installation."
+msgstr "BimBeau Privacy Analytics kan kontakta referensdomäner för att hämta deras ikoner och cache-validerade kopior i din WordPress-installation."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "The contacted domains can receive your server IP address and a generic technical User-Agent. No request is sent directly from the administrator's browser, and no WordPress site URL is included in the User-Agent."
+msgstr "De kontaktade domänerna kan ta emot din server IP-adress och en generisk teknisk User-Agent. Ingen förfrågan skickas direkt från administratörens webbläsare, och ingen WordPress-webbplats-URL ingår i User-Agenten."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "This feature is visual only and can be disabled later."
+msgstr "Den här funktionen är endast visuell och kan inaktiveras senare."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Advanced statistics:"
+msgstr "Avancerad statistik:"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Enabled"
+msgstr "Aktiverad"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Disabled"
+msgstr "Inaktiverad"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Local GeoIP database:"
+msgstr "Lokal GeoIP-databas:"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Installed"
+msgstr "Installerad"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Not installed"
+msgstr "Ej installerad"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Automatic GeoIP updates:"
+msgstr "Automatiska GeoIP-uppdateringar:"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Referrer favicons:"
+msgstr "Referensfavikoner:"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings."
+msgstr "Andra inställningar använder de rekommenderade standardinställningarna och kan ändras senare från BimBeau Privacy Analytics-inställningarna."
+
+#: src/admin/components/SetupWizard/index.js
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Previous"
+msgstr "Föregående"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Enable advanced statistics and continue"
+msgstr "Aktivera avancerad statistik och fortsätt"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Continue with essential statistics only"
+msgstr "Fortsätt endast med viktig statistik"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Download the GeoIP database and continue"
+msgstr "Ladda ner GeoIP-databasen och fortsätt"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Continue without local geolocation"
+msgstr "Fortsätt utan lokal geolokalisering"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Allow referrer favicons and continue"
+msgstr "Tillåt referensfaviconer och fortsätt"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Continue without enabling favicons"
+msgstr "Fortsätt utan att aktivera favoritikoner"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Finish configuration"
+msgstr "Avsluta konfigurationen"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Finish later"
+msgstr "Avsluta senare"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Continue without geolocation?"
+msgstr "Fortsätt utan geolokalisering?"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Without a local GeoIP database, BimBeau Privacy Analytics will not be able to determine the geographic origin of visitors."
+msgstr "Utan en lokal GeoIP-databas kommer BimBeau Privacy Analytics inte att kunna fastställa besökarnas geografiska ursprung."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Page views, visits, and traffic sources will continue to be measured, but country, region, and city information will not be available."
+msgstr "Sidvisningar, besök och trafikkällor kommer att fortsätta att mätas, men information om land, region och stad kommer inte att vara tillgänglig."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "You can download the GeoIP database later from the geolocation settings."
+msgstr "Du kan ladda ner GeoIP-databasen senare från geolokaliseringsinställningarna."
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Continue without geolocation"
+msgstr "Fortsätt utan geolokalisering"
+
+#: src/admin/components/SetupWizard/index.js
+msgid "Return to the download"
+msgstr "Återgå till nedladdningen"
+
+#: src/admin/components/WorldMap/index.js
+msgid "Zoom in map"
+msgstr "Zooma in kartan"
+
+#: src/admin/components/WorldMap/index.js
+msgid "Zoom out map"
+msgstr "Zooma ut kartan"
+
+#: src/admin/components/WorldMap/index.js
+msgid "Reset map zoom"
+msgstr "Återställ kartzoom"
+
+#. translators: 1: location label, 2: visit count, 3: approximation suffix.
+#: src/admin/components/WorldMap/index.js
+msgid "%1$s: %2$s visits%3$s"
+msgstr "%1$s: %2$s besök%3$s"
+
+#. translators: %s: approximation scope label.
+#: src/admin/components/WorldMap/index.js
+msgid " (%s)"
+msgstr " (%s)"
+
+#: src/admin/components/WorldMap/index.js
+msgid "approximate country area"
+msgstr "ungefärligt landsområde"
+
+#: src/admin/components/WorldMap/index.js
+msgid "City data is available for the selected period, but none of the cities have usable coordinates yet."
+msgstr "Stadsdata finns för den valda perioden, men inga städer har användbara koordinater ännu."
+
+#: src/admin/components/WorldMap/index.js
+msgid "No geolocated visits are available. Check your geolocation settings to start collecting city data."
+msgstr "Inga geolokaliserade besök är tillgängliga. Kontrollera dina geolokaliseringsinställningar för att börja samla in stadsdata."
+
+#: src/admin/components/WorldMap/index.js
+msgid "No geolocated visits are available. Check your geolocation settings to start collecting country data."
+msgstr "Inga geolokaliserade besök är tillgängliga. Kontrollera dina geolokaliseringsinställningar för att börja samla in landsdata."
+
+#. translators: %s: visitor count.
+#: src/admin/components/WorldMap/index.js
+#, fuzzy
+msgid "%s visitors"
+msgstr "%s besökare"
+
+#. translators: %s: share of total visitors.
+#: src/admin/components/WorldMap/index.js
+#, fuzzy
+msgid "%s of total visitors"
+msgstr "%s av totala besök"
+
+#. translators: %s: visit count.
+#: src/admin/components/WorldMap/index.js
+msgid "%s visits"
+msgstr "%s besök"
+
+#: src/admin/components/WorldMap/index.js
+msgid "World map"
+msgstr "Världskarta"
+
+#: src/admin/components/WorldMap/index.js
+msgid "Loading world map"
+msgstr "Laddar världskarta"
+
+#: src/admin/components/WorldMap/index.js
+msgid "Map zoom controls"
+msgstr "Kartans zoomkontroller"
+
+#: src/admin/components/WorldMap/index.js
+msgid "Reset"
+msgstr "Återställ"
+
+#: src/admin/components/WorldMap/index.js
+msgid "Map legend"
+msgstr "Kartförklaring"
+
+#: src/admin/constants/index.js
+msgid "Today"
+msgstr "I dag"
+
+#: src/admin/constants/index.js
+msgid "Yesterday"
+msgstr "I går"
+
+#: src/admin/constants/index.js
+msgid "7d"
+msgstr "7d"
+
+#: src/admin/constants/index.js
+msgid "7 days"
+msgstr "7 dagar"
+
+#: src/admin/constants/index.js
+msgid "30d"
+msgstr "30d"
+
+#: src/admin/constants/index.js
+msgid "30 days"
+msgstr "30 dagar"
+
+#: src/admin/constants/index.js
+msgid "90d"
+msgstr "90d"
+
+#: src/admin/constants/index.js
+msgid "90 days"
+msgstr "90 dagar"
+
+#: src/admin/constants/index.js
+msgid "6m"
+msgstr "6m"
+
+#: src/admin/constants/index.js
+msgid "6 months"
+msgstr "6 månader"
+
+#: src/admin/constants/index.js
+msgid "12m"
+msgstr "12m"
+
+#: src/admin/constants/index.js
+msgid "12 months"
+msgstr "12 månader"
+
+#: src/admin/constants/index.js
+msgid "24m"
+msgstr "24m"
+
+#: src/admin/constants/index.js
+msgid "24 months"
+msgstr "24 månader"
+
+#: src/admin/free-stubs/OverviewPanel.js src/admin/panels/TopPagesListPanel.js
+msgid "Url"
+msgstr "Url"
+
+#: src/admin/free-stubs/OverviewPanel.js src/admin/panels/TopPagesListPanel.js
+msgid "No popular pages available."
+msgstr "Inga populära sidor tillgängliga."
+
+#: src/admin/free-stubs/OverviewPanel.js
+msgid "Top referrers"
+msgstr "Topp-hänvisare"
+
+#: src/admin/free-stubs/OverviewPanel.js
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Referrer"
+msgstr "Hänvisare"
+
+#: src/admin/free-stubs/OverviewPanel.js
+msgid "No referrers available."
+msgstr "Inga hänvisare tillgängliga."
+
+#: src/admin/free-stubs/OverviewPanel.js
+msgid "Hourly heatmap global"
+msgstr "Global timvis heatmap"
+
+#: src/admin/free-stubs/OverviewPanel.js
+msgid "Global hourly heatmap by day and hour"
+msgstr "Global timvis heatmap per dag och timme"
+
+#: src/admin/free-stubs/OverviewPanel.js
+msgid "No global hourly data available for this period."
+msgstr "Ingen global timdata är tillgänglig för den här perioden."
+
+#: src/admin/free-stubs/OverviewPanel.js
+msgid "Global hourly heatmaps require hourly page aggregation data."
+msgstr "Globala timvisa heatmaps kräver timvis sidaggregeringsdata."
+
+#: src/admin/lib/channelLabels.js
+msgid "Organic Search"
+msgstr "Organisk sökning"
+
+#: src/admin/lib/channelLabels.js
+msgid "Paid Search"
+msgstr "Betald sökning"
+
+#: src/admin/lib/channelLabels.js
+msgid "Referrals"
+msgstr "Hänvisningar"
+
+#: src/admin/lib/channelLabels.js
+msgid "Paid Social"
+msgstr "Betalda sociala medier"
+
+#: src/admin/lib/channelLabels.js
+msgid "Organic Social"
+msgstr "Organiska sociala medier"
+
+#: src/admin/lib/channelLabels.js
+msgid "Email"
+msgstr "E-post"
+
+#: src/admin/lib/channelLabels.js
+msgid "Other Campaigns"
+msgstr "Andra kampanjer"
+
+#: src/admin/lib/channelLabels.js
+msgid "AI Assistants"
+msgstr "AI-assistenter"
+
+#: src/admin/lib/channelLabels.js
+msgid "Other"
+msgstr "Övrigt"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Monday"
+msgstr "Måndag"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Mon"
+msgstr "Mån"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Tuesday"
+msgstr "Tisdag"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Tue"
+msgstr "Tis"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Wednesday"
+msgstr "Onsdag"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Wed"
+msgstr "Ons"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Thursday"
+msgstr "Torsdag"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Thu"
+msgstr "Tor"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Friday"
+msgstr "Fredag"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Fri"
+msgstr "Fre"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Saturday"
+msgstr "Lördag"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Sat"
+msgstr "Lör"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Sunday"
+msgstr "Söndag"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Sun"
+msgstr "Sön"
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Hourly heatmaps are unavailable for pages not found (404)."
+msgstr "Timvisa heatmaps är inte tillgängliga för sidor som inte hittades (404)."
+
+#: src/admin/lib/hourlyHeatmap.js
+#, fuzzy
+msgid "Hourly heatmaps are disabled by the bbpa_hourly_aggregation_enabled filter."
+msgstr "Timvisa heatmaps är inaktiverade av filtret bpa_hourly_aggregation_enabled."
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Hourly heatmaps are unavailable because the hourly aggregation table is missing."
+msgstr "Timvisa heatmaps är inte tillgängliga eftersom tabellen för timvis aggregering saknas."
+
+#: src/admin/lib/hourlyHeatmap.js
+msgid "Hourly heatmaps require hourly page aggregation data for the selected source."
+msgstr "Timvisa heatmaps kräver timvis sidaggregeringsdata för den valda källan."
+
+#. translators: 1: calendar day, 2: hour label, 3: metric label, 4: metric count
+#: src/admin/lib/hourlyHeatmap.js
+msgid "%1$s at %2$s — %3$s: %4$s"
+msgstr "%1$s kl. %2$s — %3$s: %4$s"
+
+#: src/admin/lib/locationLabel.js
+msgid "Approximate position"
+msgstr "Ungefärlig position"
+
+#: src/admin/lib/locationLabel.js
+msgid "Approximate city"
+msgstr "Ungefärlig stad"
+
+#. translators: %d: geolocation accuracy radius in kilometers.
+#: src/admin/lib/locationLabel.js
+msgid "Approx. %d km"
+msgstr "Cirka %d km"
+
+#: src/admin/lib/locationLabel.js src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "No available"
+msgstr "Inte tillgängligt"
+
+#: src/admin/panels/AcquisitionPanel.js
+msgid "Acquisition channels"
+msgstr ""
+
+#: src/admin/panels/AcquisitionPanel.js
+#, fuzzy
+msgid "No acquisition channel data is available for this period."
+msgstr "Ingen besökarprofildata är tillgänglig för den här perioden."
+
+#: src/admin/panels/AcquisitionPanel.js
+#, fuzzy
+msgid "Table: Acquisition channels"
+msgstr "Tabell: Besökare"
+
+#: src/admin/panels/AcquisitionPanel.js src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#, fuzzy
+msgid "Channel"
+msgstr "Ingångssidor"
+
+#: src/admin/panels/AcquisitionPanel.js
+msgid "Traffic share"
+msgstr ""
+
+#. translators: %s: Total visits in the selected range.
+#: src/admin/panels/AcquisitionPanel.js
+#, fuzzy
+msgid "Total visits: %s"
+msgstr "%s av totala besök"
+
+#: src/admin/panels/GeoCountriesPanel.js
+msgid "No country data available for the selected period."
+msgstr "Ingen landsdata är tillgänglig för den valda perioden."
+
+#. translators: 1: country name, 2: visitor count.
+#: src/admin/panels/GeoCountriesPanel.js
+#, fuzzy
+msgid "%1$s — %2$s visitors"
+msgstr "%1$s — %2$s besök"
+
+#. translators: 1: country name, 2: no data label.
+#: src/admin/panels/GeoCountriesPanel.js
+msgid "%1$s — %2$s"
+msgstr "%1$s — %2$s"
+
+#: src/admin/panels/GeoCountriesPanel.js
+msgid "No data"
+msgstr "Ingen data"
+
+#: src/admin/panels/GeoCountriesPanel.js
+msgid "Unknown country flag"
+msgstr "Okänd landsflagga"
+
+#. translators: %s: country name.
+#: src/admin/panels/GeoCountriesPanel.js
+msgid "Flag of %s"
+msgstr "Flagga för %s"
+
+#: src/admin/panels/GeoCountriesPanel.js
+msgid "Top countries"
+msgstr "Toppländer"
+
+#: src/admin/panels/GeoCountriesPanel.js src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Country"
+msgstr ""
+
+#: src/admin/panels/GeoCountriesPanel.js
+#, fuzzy
+msgid "Legacy visits"
+msgstr "Dagliga besökare"
+
+#: src/admin/panels/RealtimePanel.js
+#, fuzzy
+msgid "Visitor origin unavailable"
+msgstr "Ingen besökardata tillgänglig."
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Visitor origin will be available after the local GeoIP database is installed from the plugin geolocation settings."
+msgstr ""
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Unknown page"
+msgstr "Okänd sida"
+
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Visitor ID hash"
+msgstr "Besökar-ID-hash"
+
+#: src/admin/panels/RealtimePanel.js
+msgid "City"
+msgstr ""
+
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Connection time"
+msgstr "Anslutningstid"
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Current page"
+msgstr "Aktuell sida"
+
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "Operating system"
+msgstr "Operativsystem"
+
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "Browser"
+msgstr "Webbläsare"
+
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Browser version"
+msgstr "Webbläsarversion"
+
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "Device"
+msgstr "Enheter"
+
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Resolution"
+msgstr "Upplösning"
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Fullscreen is unavailable in this browser context."
+msgstr "Helskärm är inte tillgängligt i den här webbläsarkontexten."
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Loading real-time data…"
+msgstr "Laddar realtidsdata…"
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Visitor"
+msgstr "Besökare"
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Exit fullscreen"
+msgstr "Avsluta helskärm"
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Fullscreen"
+msgstr "Helskärm"
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Essential-only scope: enriched visit details and precise map markers are unavailable."
+msgstr "Endast väsentligt omfång: utökade besöksdetaljer och exakta kartmarkörer är inte tillgängliga."
+
+#: src/admin/panels/RealtimePanel.js
+msgid "Table: Real-time visitors"
+msgstr "Tabell: Realtidsbesökare"
+
+#: src/admin/panels/RealtimePanel.js
+msgid "No visits in the current activity window."
+msgstr "Inga besök i det aktuella aktivitetsfönstret."
+
+#: src/admin/panels/SearchTermsPanel.js
+msgid "Search terms"
+msgstr "Söktermer"
+
+#: src/admin/panels/SearchTermsPanel.js
+msgid "Search term"
+msgstr "Sökterm"
+
+#: src/admin/panels/SearchTermsPanel.js
+msgid "No search terms available."
+msgstr "Inga söktermer tillgängliga."
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Manual updates only"
+msgstr "Endast nödvändig statistik"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Every 30 days"
+msgstr "Var 60:e dag"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Keep report details for %(days)s days"
+msgstr "Keep report details for %(days)s days"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Keep report details for 1 year"
+msgstr "Keep report details for 1 year"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Keep report details for %(years)s years"
+msgstr "Keep report details for %(years)s years"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Keep totals for 1 year"
+msgstr "Keep totals for 1 year"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Keep totals for %(years)s years"
+msgstr "Keep totals for %(years)s years"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Run every day"
+msgstr "Kör varje dag"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Run every %(days)s days"
+msgstr "Kör var %(days)s:e dag"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Data scope list"
+msgstr "Lista över dataomfattning"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Unable to load the GeoIP database status."
+msgstr "Det går inte att läsa in GeoIP-databasens status."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Settings saved."
+msgstr "Inställningar sparade."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Error while saving."
+msgstr "Fel vid sparning."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Unable to connect to MaxMind."
+msgstr "Det går inte att ansluta till MaxMind."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Unable to update the GeoIP database."
+msgstr "Det går inte att uppdatera GeoIP-databasen."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "No automatic update scheduled"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Pending schedule"
+msgstr "Väntande schema"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Update in progress"
+msgstr "Uppdatera nu"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Error during last update"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Operational"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Unavailable"
+msgstr "Inte tillgängligt"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Database not downloaded"
+msgstr "Nedladdning av GeoIP-databasen misslyckades: %s"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Analytics data purged."
+msgstr "Analysdata har rensats."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Error while purging."
+msgstr "Fel vid rensning."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Aggregated analytics data purged."
+msgstr "Aggregerad analysdata har rensats."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Stats"
+msgstr "Statistik"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Access to dashboards, KPI cards, and analytics reports."
+msgstr "Åtkomst till instrumentpaneler, KPI-kort och analysrapporter."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Access to plugin configuration and administration options."
+msgstr "Åtkomst till tilläggskonfiguration och administrationsalternativ."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Access to the plugin Contact page."
+msgstr "Åtkomst till tilläggets kontaktsida."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "General"
+msgstr "Allmänt"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Tracking & privacy"
+msgstr "Spårning och integritet"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Maintenance"
+msgstr "Underhåll"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Loading settings…"
+msgstr "Laddar inställningar…"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Role access"
+msgstr "Rollåtkomst"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Administrators keep full access. Select additional roles that can open analytics pages, plugin settings, or the Contact page."
+msgstr "Administratörer behåller full åtkomst. Välj ytterligare roller som kan öppna analyssidor, tilläggsinställningar eller kontaktsidan."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "No additional roles available."
+msgstr "Inga ytterligare roller tillgängliga."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Allowed"
+msgstr "Tillåten"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Hidden"
+msgstr "Dold"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Configure the geolocation source and GeoIP database updates."
+msgstr "Styr cron-frekvensen för lokala uppdateringar av GeoIP-databasen."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Geolocation source"
+msgstr "Geolokaliseringskälla"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Local GeoLite database — recommended"
+msgstr "Lokal GeoLite-databas (standard)"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "MaxMind API"
+msgstr "MaxMind-konto-ID"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "The local database works without external requests during tracking. The MaxMind API requires your credentials."
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "MaxMind Account ID"
+msgstr "MaxMind-konto-ID"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Numeric Account ID used for MaxMind API requests."
+msgstr "Numeriskt konto-ID som används för MaxMind API-förfrågningar."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "MaxMind License Key"
+msgstr "MaxMind-licensnyckel"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "License Key used for MaxMind API requests."
+msgstr "Licensnyckel som används för MaxMind API-förfrågningar."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Test MaxMind connection"
+msgstr "Testa MaxMind-anslutning"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Automatic updates"
+msgstr "Automatiska GeoIP-uppdateringar:"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "GeoLite local database download frequency."
+msgstr "Nedladdning av GeoIP-databasen misslyckades: %s"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "No automatic download will be performed."
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Manual update"
+msgstr "Endast nödvändig statistik"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Immediately download the latest GeoLite database."
+msgstr "Det går inte att läsa den lokala GeoLite-databasen."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Update now"
+msgstr "Uppdatera nu"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "GeoIP database status"
+msgstr "GeoIP-databas inte installerad"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "The last GeoIP database update failed."
+msgstr "Automatiska uppdateringar av GeoIP-databasen"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Last updated"
+msgstr "Senaste försök"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Next update"
+msgstr "Nästa sida"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Size"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Technical details"
+msgstr "Enhetsinformation"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Last attempt"
+msgstr "Senaste försök"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Retry count"
+msgstr "Antal omförsök"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Source or service"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "BimBeau GeoIP Database Service"
+msgstr "Den lokala GeoLite-databasen är inte tillgänglig."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Last error code"
+msgstr "Senaste felkod"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Downloads contact an external service and store the database in the WordPress uploads directory."
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Activation remains non-blocking when the local database is temporarily unavailable."
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Privacy"
+msgstr "Integritet"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Advanced stats require consent"
+msgstr "Avancerad statistik kräver samtycke"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Essential stats only"
+msgstr "Endast nödvändig statistik"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Essential stats run without consent. Advanced stats run only after Statistics / Analytics consent."
+msgstr "Nödvändig statistik körs utan samtycke. Avancerad statistik körs endast efter samtycke till statistik/analys."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Essential stats"
+msgstr "Nödvändig statistik"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "No consent required"
+msgstr "Inget samtycke krävs"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse."
+msgstr "Endast begränsad målgruppsstatistik. Inga annonser, ingen spårning mellan webbplatser och ingen återanvändning av tredje part."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Essential data"
+msgstr "Nödvändig data"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Script:"
+msgstr "Skript:"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Advanced stats"
+msgstr "Avancerad statistik"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Requires consent"
+msgstr "Kräver samtycke"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Adds detailed visit insights after consent."
+msgstr "Lägger till detaljerade besöksinsikter efter samtycke."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Enable advanced stats after consent"
+msgstr "Aktivera avancerad statistik efter samtycke"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Your CMP must block it until Statistics / Analytics consent is given."
+msgstr "Din CMP måste blockera den tills samtycke till statistik/analys har getts."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Advanced data"
+msgstr "Avancerad data"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "CMP setup"
+msgstr "CMP-konfiguration"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Block the advanced stats script until Statistics / Analytics consent is given."
+msgstr "Blockera skriptet för avancerad statistik tills samtycke till statistik/analys har getts."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Script to block:"
+msgstr "Skript att blockera:"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Alternative selectors:"
+msgstr "Alternativa selektorer:"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Script ID:"
+msgstr "Skript-ID:"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "WordPress handle:"
+msgstr "WordPress-handle:"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "What is a CMP?"
+msgstr "Vad är en CMP?"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent."
+msgstr "En CMP hanterar cookie-samtycke på din webbplats. Den visar cookie-bannern, lagrar besökarens val och tillåter eller blockerar analysskript baserat på samtycke."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Examples:"
+msgstr "Exempel:"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted."
+msgstr "Blockera BimBeau Privacy Analytics-skriptet för avancerad statistik i din CMP tills ändamålet Statistik eller Analys har accepterats."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Advanced stats are disabled. BimBeau Privacy Analytics will only use essential stats."
+msgstr "Avancerad statistik är inaktiverad. BimBeau Privacy Analytics använder endast nödvändig statistik."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Respect DNT / GPC"
+msgstr "Respektera DNT / GPC"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal."
+msgstr "Stoppa mätning när besökarens webbläsare skickar en Do Not Track- eller Global Privacy Control-signal."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Visit measurement"
+msgstr "Besöksmätning"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Defines how long visitor activity can remain grouped under the same visitor row before a new row is started after inactivity."
+msgstr "Definierar hur länge besökaraktivitet kan förbli grupperad under samma besökarrad innan en ny rad startas efter inaktivitet."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Visitor activity window"
+msgstr "Aktivitetsfönster för besökare"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Defines how long activity from the same visitor can remain grouped into one visitor row. After this period of inactivity, BimBeau Privacy Analytics starts a new visitor row. Range: 300 to 86400 seconds (5 minutes to 24 hours)."
+msgstr "Definierar hur länge aktivitet från samma besökare kan förbli grupperad i en besökarrad. Efter denna period av inaktivitet startar BimBeau Privacy Analytics en ny besökarrad. Intervall: 300 till 86400 sekunder (5 minuter till 24 timmar)."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "URLs & campaigns"
+msgstr "URL:er och kampanjer"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Control URL cleanup behavior and keep only campaign query parameters that should remain available for attribution."
+msgstr "Styr beteendet för URL-rensning och behåll endast kampanjens frågeparametrar som ska vara tillgängliga för attribuering."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Clean URL query parameters"
+msgstr "Rensa URL-frågeparametrar"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Remove query parameters from tracked URLs."
+msgstr "Ta bort frågeparametrar från spårade URL:er."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Allowed query parameters"
+msgstr "Tillåtna frågeparametrar"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation)."
+msgstr "Kommaseparerad lista över tillåtna frågenycklar (används för URL-spårning och UTM-aggregering)."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Data retention"
+msgstr "Datalagring"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs."
+msgstr "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Temporary detailed events retention (days)"
+msgstr "Lagring av tillfälliga detaljerade händelser (dagar)"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Used mainly for real-time and diagnostics. Not related to Debug mode."
+msgstr "Used mainly for real-time and diagnostics. Not related to Debug mode."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Report details retention"
+msgstr "Lagring av rapportdetaljer"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
+msgstr "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Long-term totals retention"
+msgstr "Lagring av långsiktiga totaler"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Keeps anonymous daily totals for dashboard KPIs and the page views/visitors chart after report details expire."
+msgstr "Keeps anonymous daily totals for dashboard KPIs and the page views/visitors chart after report details expire."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
+msgstr "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Automatic cleanup frequency"
+msgstr "Automatisk rensningsfrekvens"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Defines how often WordPress checks for expired analytics data."
+msgstr "Defines how often WordPress checks for expired analytics data."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Exclusions"
+msgstr "Exkluderingar"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Select roles to exclude from tracking. Select all roles to ignore all logged-in users."
+msgstr "Välj roller som ska exkluderas från spårning. Välj alla roller för att ignorera alla inloggade användare."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "No roles available."
+msgstr "Inga roller tillgängliga."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Debug"
+msgstr "Felsökning"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Enable diagnostic output for troubleshooting tracking events, realtime visitor detection, and REST payloads in the browser console and wp-content/debug.log."
+msgstr "Aktivera diagnostikutdata för felsökning av spårningshändelser, realtidsdetektering av besökare och REST-payloads i webbläsarkonsolen och wp-content/debug.log."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Debug mode"
+msgstr "Felsökningsläge"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Writes detailed diagnostic logs to the console and to wp-content/debug.log when WordPress debug logging is enabled."
+msgstr "Skriver detaljerade diagnostikloggar till konsolen och till wp-content/debug.log när WordPress-felsökningsloggning är aktiverad."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Cleanup actions"
+msgstr "Rensningsåtgärder"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Run retention cleanup immediately to remove only data older than the configured retention window."
+msgstr "Kör lagringsrensning omedelbart för att endast ta bort data som är äldre än det konfigurerade lagringsfönstret."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Run cleanup now"
+msgstr "Kör rensning nu"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Delete plugin tables on uninstall"
+msgstr "Ta bort plugintabeller vid avinstallation"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "When enabled, uninstalling BimBeau Privacy Analytics drops all plugin analytics tables from the WordPress database."
+msgstr "När detta är aktiverat tar avinstallation av BimBeau Privacy Analytics bort alla pluginets analystabeller från WordPress-databasen."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Sensitive actions"
+msgstr "Känsliga åtgärder"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Remove all aggregate KPI analytics, visitor-detail analytics, and raw log entries."
+msgstr "Ta bort all aggregerad KPI-analys, besökardetaljanalys och råloggposter."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Delete all analytics data"
+msgstr "Ta bort all analysdata"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Referring site icons"
+msgstr "Hänvisande webbplatser"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Display referring site favicons"
+msgstr "Visa hänvisningsfavikoner"
+
+#: src/admin/panels/SettingsPanel.js
+#, fuzzy
+msgid "Allows BimBeau Privacy Analytics to retrieve referring site favicons, validate them on the server, and display locally cached copies in reports."
+msgstr "Tillåt BimBeau Privacy Analytics att kontakta referensdomäner, hämta validerade ikoner på serversidan och visa cachade lokala kopior i rapporter."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "When disabled, a local generic icon is displayed and no referrer domain is contacted for favicons."
+msgstr "När den är inaktiverad visas en lokal generisk ikon och ingen referensdomän kontaktas för favoritikoner."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Configuration assistant"
+msgstr "Konfigurationsassistent"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Restart the assistant from the first step to review the plugin's main settings. Your current settings are preserved and can be changed during the different steps."
+msgstr "Starta om assistenten från det första steget för att granska tilläggets viktigaste inställningar. Dina nuvarande inställningar behålls och kan ändras under de olika stegen."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Restart the assistant"
+msgstr "Starta om assistenten"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Save settings"
+msgstr "Spara inställningar"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Save"
+msgstr "Spara"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Confirm data purge"
+msgstr "Bekräfta datarensning"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "This action permanently removes all stored analytics and raw logs. Settings remain unchanged."
+msgstr "Den här åtgärden tar permanent bort all lagrad analysdata och alla råloggar. Inställningarna förblir oförändrade."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "I confirm that I want to permanently purge all analytics data."
+msgstr "Jag bekräftar att jag vill rensa all analysdata permanent."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Cancel"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Purge now"
+msgstr "Rensa nu"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Confirm aggregated data purge"
+msgstr "Bekräfta rensning av aggregerad data"
+
+#: src/admin/panels/SettingsPanel.js
+msgid "This action runs retention cleanup immediately and removes only rows older than the configured window."
+msgstr "Den här åtgärden kör lagringsrensning omedelbart och tar endast bort rader som är äldre än det konfigurerade fönstret."
+
+#: src/admin/panels/SettingsPanel.js
+msgid "I confirm that I want to purge only data older than the configured retention window."
+msgstr "Jag bekräftar att jag bara vill rensa data som är äldre än det konfigurerade lagringsfönstret."
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Top pages"
+msgstr "Toppsidor"
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Avg. time on page:"
+msgstr "Genomsnittlig tid på sida:"
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Top 404s"
+msgstr "Topp 404:or"
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "No missing pages available."
+msgstr "Inga saknade sidor tillgängliga."
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Entry pages (approx.)"
+msgstr "Ingångssidor (ca)"
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "No entry pages available."
+msgstr "Inga ingångssidor tillgängliga."
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Entries (approx.)"
+msgstr "Ingångar (ca)"
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Exit pages"
+msgstr "Utgångssidor"
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "No exit pages available."
+msgstr "Inga utgångssidor tillgängliga."
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Exits (approx.)"
+msgstr "Utgångar (ca)"
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Entry pages"
+msgstr "Ingångssidor"
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Pages not found"
+msgstr "Sidor hittades inte"
+
+#: src/admin/panels/VisitorsPanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "No visitor data available."
+msgstr "Ingen besökardata tillgänglig."
+
+#: src/admin/panels/VisitorsPanel.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Loading visitors…"
+msgstr "Laddar besökare…"
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+#: src/admin/widgets/DeviceSplit/index.js
+msgid "Desktop"
+msgstr ""
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+#, fuzzy
+msgid "Smartphone"
+msgstr "Smartphone"
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+#, fuzzy
+msgid "Tablet"
+msgstr "Tabell"
+
+#. translators: %s: page views count.
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "%s page view"
+msgid_plural "%s page views"
+msgstr[0] "%s sidvisning"
+msgstr[1] "%s sidvisningar"
+
+#. translators: %s: percentage value.
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "%1$s%% share"
+msgstr "%1$s%% andel"
+
+#. translators: %s: total page views in the selected range.
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Based on %s tracked page views in the selected range."
+msgstr "Baserat på %s spårade sidvisningar i det valda intervallet."
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "No audience breakdowns available."
+msgstr "Inga målgruppsfördelningar tillgängliga."
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Loading audience breakdowns…"
+msgstr "Laddar målgruppsfördelningar…"
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Browser usage"
+msgstr "Webbläsaranvändning"
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "No browser usage available."
+msgstr "Ingen webbläsaranvändning tillgänglig."
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Most used operating systems"
+msgstr "Mest använda operativsystem"
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "No operating system usage available."
+msgstr "Ingen operativsystemsanvändning tillgänglig."
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Device usage breakdown"
+msgstr "Fördelning av enhetsanvändning"
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "No device usage available."
+msgstr "Ingen enhetsanvändning tillgänglig."
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "No resolution data available."
+msgstr "Ingen upplösningsdata tillgänglig."
+
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "Operating systems"
+msgstr "Operativsystem"
+
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "Browsers"
+msgstr "Webbläsare"
+
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "Screen resolutions"
+msgstr "Skärmupplösningar"
+
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "Browser versions"
+msgstr "Webbläsarversioner"
+
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "Aucune donnée identifiée disponible pour cette période."
+msgstr ""
+
+#. translators: 1: identified page views, 2: coverage percentage, 3: total tracked page views.
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "Basé sur %1$d pages vues identifiées, soit %2$d%% des %3$d pages vues suivies."
+msgstr ""
+
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "Device details"
+msgstr "Enhetsinformation"
+
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "No device details available."
+msgstr "Ingen enhetsinformation tillgänglig."
+
+#: src/admin/widgets/DeviceDetailsCard/index.js
+msgid "Loading device details…"
+msgstr "Laddar enhetsinformation…"
+
+#: src/admin/widgets/DeviceSplit/index.js
+msgid "Device page views"
+msgstr "Sidvisningar per enhet"
+
+#: src/admin/widgets/DeviceSplit/index.js
+msgid "No device data available."
+msgstr "Ingen enhetsdata tillgänglig."
+
+#: src/admin/widgets/DeviceSplit/index.js
+msgid "Loading device breakdown…"
+msgstr "Laddar enhetsfördelning…"
+
+#: src/admin/widgets/DeviceSplit/index.js
+msgid "view"
+msgid_plural "views"
+msgstr[0] "visning"
+msgstr[1] "visningar"
+
+#: src/admin/widgets/OverviewKpis/index.js
+msgid "No overview metrics available."
+msgstr "Inga översiktsmått tillgängliga."
+
+#: src/admin/widgets/OverviewKpis/index.js
+msgid "Loading KPIs…"
+msgstr "Laddar KPI:er…"
+
+#: src/admin/widgets/OverviewKpis/index.js
+msgid "Visitors correspond to bounded visitor activity rows in the selected period."
+msgstr "Besökare motsvarar avgränsade rader med besökaraktivitet under den valda perioden."
+
+#: src/admin/widgets/OverviewKpis/index.js
+msgid "Pages / visit"
+msgstr "Sidor / besök"
+
+#: src/admin/widgets/OverviewKpis/index.js
+msgid "Average number of page views per visit."
+msgstr "Genomsnittligt antal sidvisningar per besök."
+
+#: src/admin/widgets/OverviewKpis/index.js
+msgid "Avg. duration"
+msgstr "Gen. längd"
+
+#: src/admin/widgets/OverviewKpis/index.js
+msgid "Average active time spent during a visit."
+msgstr "Genomsnittlig aktiv tid under ett besök."
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Custom"
+msgstr "Anpassad"
+
+#. translators: 1: start date, 2: end date.
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "%1$s – %2$s"
+msgstr "%1$s – %2$s"
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Quick ranges"
+msgstr "Snabbintervall"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Ascending"
+msgstr "Stigande"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Descending"
+msgstr "Fallande"
+
+#. translators: %s: current sort order label.
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Toggle sort order"
+msgstr "Växla sorteringsordning"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+msgid "Table: Referring sites"
+msgstr "Tabell: Hänvisande webbplatser"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#, fuzzy
+msgid "Referrer unavailable"
+msgstr "Inga hänvisare tillgängliga."
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Sort by"
+msgstr "Sortera efter"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Rows"
+msgstr ""
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "Search"
+msgstr "Betald sökning"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "Search…"
+msgstr "Betald sökning"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+msgid "No referring site data available."
+msgstr "Ingen data om hänvisande webbplatser tillgänglig."
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+msgid "Loading referring sites…"
+msgstr "Laddar hänvisande webbplatser…"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#, fuzzy
+msgid "Previous page"
+msgstr "Tidigare sidvisningar"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#, fuzzy
+msgid "Next page"
+msgstr "Nästa sida"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Next"
+msgstr "Nästa"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "Page"
+msgstr "Sidor"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "of"
+msgstr "av"
+
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "items"
+msgstr "objekt"
+
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Title"
+msgstr "Titel"
+
+#. translators: %s: active first-column label.
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "label"
+msgstr "etikett"
+
+#. translators: %s: table title.
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Table"
+msgstr "Tabell"
+
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Display"
+msgstr "Visa"
+
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "URL"
+msgstr "URL"
+
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Loading"
+msgstr "Laddar"
+
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Open row"
+msgstr "Öppna rad"
+
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Open details"
+msgstr "Öppna detaljer"
+
+#: src/admin/widgets/ReportTableCard/index.js
+msgid "Open"
+msgstr "Öppna"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Previous page views"
+msgstr "Tidigare sidvisningar"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Previous visitors"
+msgstr "Tidigare besökare"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Prev. page views"
+msgstr "Föreg. sidvisningar"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Prev. visitors"
+msgstr "Föreg. besökare"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Daily page views and visitors"
+msgstr "Dagliga sidvisningar och besökare"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Daily page views and visitors line chart"
+msgstr "Linjediagram över dagliga sidvisningar och besökare"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Daily page views"
+msgstr "Dagliga sidvisningar"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Daily page views line chart"
+msgstr "Linjediagram över dagliga sidvisningar"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "page view"
+msgid_plural "page views"
+msgstr[0] "sidvisning"
+msgstr[1] "sidvisningar"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Daily visitors"
+msgstr "Dagliga besökare"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Daily visitors line chart"
+msgstr "Linjediagram över dagliga besökare"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "visitor"
+msgid_plural "visitors"
+msgstr[0] "besökare"
+msgstr[1] "besökare"
+
+#. translators: 1: formatted date, 2: current page views count, 3: current visitors count, 4: previous page views count, 5: previous visitors count
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s"
+msgstr "%1$s: Sidvisningar %2$s, besökare %3$s, tidigare sidvisningar %4$s, tidigare besökare %5$s"
+
+#. translators: 1: formatted date, 2: current metric count, 3: previous metric count
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "%1$s: Current %2$s, Previous %3$s"
+msgstr "%1$s: Aktuellt %2$s, föregående %3$s"
+
+#. translators: 1: formatted date, 2: page view count, 3: visitor count
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "%1$s: %2$s, %3$s"
+msgstr "%1$s: %2$s, %3$s"
+
+#. translators: 1: page view count
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Page views: %1$s"
+msgstr "Sidvisningar: %1$s"
+
+#. translators: 1: visitor count
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Visitors: %1$s"
+msgstr "Besökare: %1$s"
+
+#. translators: 1: previous page view count
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Previous page views: %1$s"
+msgstr "Tidigare sidvisningar: %1$s"
+
+#. translators: 1: previous visitor count
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Previous visitors: %1$s"
+msgstr "Tidigare besökare: %1$s"
+
+#. translators: 1: current metric count
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Current: %1$s"
+msgstr "Aktuellt: %1$s"
+
+#. translators: 1: previous metric count
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Previous: %1$s"
+msgstr "Föregående: %1$s"
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "No data available for this period."
+msgstr "Ingen data är tillgänglig för den här perioden."
+
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Loading chart…"
+msgstr "Laddar diagram…"
+
+#. translators: 1: metric label
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Current %s"
+msgstr "Aktuellt %s"
+
+#. translators: 1: metric label
+#: src/admin/widgets/TimeseriesChart/index.js
+msgid "Previous %s"
+msgstr "Föregående %s"
+
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "0s"
+msgstr "0s"
+
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Active time"
+msgstr "Aktiv tid"
+
+#: src/admin/widgets/VisitorsTableCard/index.js
+#, fuzzy
+msgid "Entry channel"
+msgstr "Ingångssidor"
+
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Private"
+msgstr "Privat"
+
+#: src/admin/widgets/VisitorsTableCard/index.js
+msgid "Table: Visitors"
+msgstr "Tabell: Besökare"
