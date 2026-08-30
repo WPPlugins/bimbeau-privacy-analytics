@@ -3,7 +3,7 @@ Contributors: BimBeau
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable Tag: 8.45.170
+Stable Tag: 8.45.179
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,10 +19,9 @@ BimBeau Privacy Analytics does not make a website GDPR-compliant by itself. Site
 
 Useful links:
 
-* Official plugin website: https://bimbeau.fr/bimbeau-privacy-analytics/en/
-* Pricing Pro: https://bimbeau.fr/bimbeau-privacy-analytics/en/pricing/
-* Getting started guide: https://bimbeau.fr/bimbeau-privacy-analytics/en/getting-started/
-* BimBeau website: https://bimbeau.fr/
+* [Official plugin website](https://bimbeau.fr/bimbeau-privacy-analytics/en/)
+* [Getting started guide](https://bimbeau.fr/bimbeau-privacy-analytics/en/getting-started/)
+* [BimBeau website](https://bimbeau.fr/)
 
 Privacy-oriented analytics:
 
@@ -68,8 +67,8 @@ Depending on the active license, site configuration, consent setup, and availabl
 
 Learn more about Pro:
 
-* Official plugin website: https://bimbeau.fr/bimbeau-privacy-analytics/en/
-* Pricing: https://bimbeau.fr/bimbeau-privacy-analytics/en/pricing/
+* [Pro version overview](https://bimbeau.fr/bimbeau-privacy-analytics/pro/overview/)
+* [Pro pricing](https://bimbeau.fr/bimbeau-privacy-analytics/en/pricing/)
 
 The WordPress.org Free package does not embed Pro-only report surfaces as local feature locks or disabled placeholders. Upgrade links point to the separate Pro edition hosted outside WordPress.org.
 
@@ -94,9 +93,9 @@ The optional local GeoIP database provides country-level geolocation reports whi
 
 The service is contacted only after an administrator clicks the manual database install/update action (including the explicit assistant action), or after an administrator later enables an automatic update frequency. It receives the WordPress server IP address as seen by the service and a technical User-Agent. The updater User-Agent does not include the site URL. Local IP lookups do not transmit visitor IP addresses to BimBeau.
 
-GeoIP service: https://github.com/BimBeau/bimbeau-geoip-database
-BimBeau Terms of Use: https://bimbeau.fr/bimbeau-privacy-analytics/en/legal/terms-of-use/
-BimBeau Privacy Policy: https://bimbeau.fr/bimbeau-privacy-analytics/en/privacy-policy/
+[BimBeau GeoIP Database Service](https://github.com/BimBeau/bimbeau-geoip-database)
+[BimBeau Terms of Use](https://bimbeau.fr/bimbeau-privacy-analytics/en/legal/terms-of-use/)
+[BimBeau Privacy Policy](https://bimbeau.fr/bimbeau-privacy-analytics/en/privacy-policy/)
 
 = Referrer favicon retrieval =
 
@@ -108,8 +107,8 @@ The administrator browser never requests a favicon from a referrer domain. The p
 
 MaxMind API mode is disabled until an administrator manually selects it and supplies a MaxMind Account ID and License Key. A lookup is sent only while that configured mode is resolving an IP address. MaxMind receives the IP address being resolved, the account credentials in an Authorization header, and a technical User-Agent containing only the plugin name and version. The User-Agent contains no site URL or domain. Local database mode does not use the MaxMind API and does not send visitor IP addresses to MaxMind. See the MaxMind GeoLite EULA and privacy policy before configuring this service.
 
-MaxMind GeoLite EULA: https://www.maxmind.com/en/geolite/eula
-MaxMind privacy policy: https://www.maxmind.com/en/privacy-policy
+[MaxMind GeoLite EULA](https://www.maxmind.com/en/geolite/eula)
+[MaxMind privacy policy](https://www.maxmind.com/en/privacy-policy)
 
 == Installation ==
 
@@ -218,6 +217,18 @@ Basic installation does not require coding. More advanced privacy setups, especi
 22. Configure and launch the PWA Stats App from plugin settings.
 
 == Changelog ==
+
+= 8.45.179 =
+Fix and sync WordPress.org screenshot captions in readme.txt.
+Correct WordPress.org screenshot captions and links.
+Localize the analytics date picker with the active WordPress admin interface locale instead of react-day-picker's built-in English locale.
+Use the active interface locale for admin date/time formatting fallbacks.
+Reject pagination translations that accidentally contain placeholders such as `%s`.
+Prevent `Previous` from being fuzzy-remapped to `Previous %s` during the Free-package `msgmerge` pass.
+Preserve `Next`, `Rows`, and `Country` translations in the generated Free runtime JSON across all distributed locales.
+Generate `assets/js/admin-pro.js` translation JSON only when the Premium admin source exists.
+Apply the same package-aware target selection to the runtime i18n audit.
+Use a neutral unified-source marker when selecting runtime translation targets.
 
 = 8.45.170 =
 Improvements — Separate Previous and Next pagination controls across analytics listings.
