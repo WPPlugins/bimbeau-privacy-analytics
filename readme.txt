@@ -2,9 +2,9 @@
 Contributors: BimBeau
 Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.45.182
+Stable Tag: 8.45.183
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -212,6 +212,9 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — White-label the interface, choose visible panels, and configure Quick Stats.
 
 == Changelog ==
+
+= 8.45.183 =
+Fixes — Prevent Free/Pro activation conflicts from being reported as fatal WordPress errors.
 
 = 8.45.182 =
 Improvements — Refresh the WordPress.org listing with clearer, more engaging content focused on self-hosted, privacy-conscious analytics.
