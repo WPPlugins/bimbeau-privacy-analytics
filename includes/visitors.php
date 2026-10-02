@@ -28,7 +28,7 @@ function bbpa_upsert_visitor_activity_daily(array $hit): bool
 
     $timestamp = isset($hit['timestamp_bucket']) ? absint($hit['timestamp_bucket']) : 0;
     if ($timestamp <= 0) {
-        $timestamp = current_time('timestamp');
+        $timestamp = time();
     }
 
     $table = bbpa_resolve_sql_table('bbpa_visitor_activity_daily');
@@ -89,21 +89,16 @@ function bbpa_upsert_visitor_activity_daily(array $hit): bool
 }
 
 /**
- * Upsert a visitor row from a hit payload.
+ * Determine whether a visitor row exists for a visitor identifier.
+ *
+ * Used by the visitor upsert (non page-view events never create a row) and by the /hits enrichment upgrade.
  */
-function bbpa_store_visitor_hit(array $hit): bool
+function bbpa_visitor_row_exists(string $visitor_id): bool
 {
     global $wpdb;
 
-    $visitor_id = isset($hit['visitor_id']) ? sanitize_text_field((string) $hit['visitor_id']) : '';
-    $visit_id = isset($hit['visit_id']) ? sanitize_text_field((string) $hit['visit_id']) : '';
-    if ($visitor_id === '' || $visit_id === '') {
+    if ($visitor_id === '') {
         return false;
-    }
-
-    $timestamp = isset($hit['timestamp_bucket']) ? absint($hit['timestamp_bucket']) : 0;
-    if ($timestamp <= 0) {
-        $timestamp = current_time('timestamp');
     }
 
     $table = bbpa_resolve_sql_table('bbpa_visitors');
@@ -111,16 +106,58 @@ function bbpa_store_visitor_hit(array $hit): bool
         return false;
     }
 
+    return (int) $wpdb->get_var(
+        $wpdb->prepare('SELECT COUNT(*) FROM %i WHERE visitor_id = %s', $table, $visitor_id)
+    ) > 0;
+}
+
+/**
+ * Upsert a visitor row from a hit payload.
+ */
+function bbpa_store_visitor_hit(array $hit): bool
+{
+    $outcome = bbpa_write_visitor_hit($hit);
+
+    return $outcome['stored'];
+}
+
+/**
+ * Upsert a visitor row and report whether the UPSERT inserted a new row.
+ *
+ * The insertion flag comes from the affected-rows count of the single
+ * `INSERT ... ON DUPLICATE KEY UPDATE` statement (1 = inserted, 2 = existing row
+ * updated), so two concurrent hits for the same visitor cannot both be reported as
+ * a new visitor, unlike a `SELECT COUNT(*)` issued before the write.
+ *
+ * @return array{stored:bool,inserted:bool}
+ */
+function bbpa_write_visitor_hit(array $hit): array
+{
+    global $wpdb;
+
+    $not_stored = ['stored' => false, 'inserted' => false];
+
+    $visitor_id = isset($hit['visitor_id']) ? sanitize_text_field((string) $hit['visitor_id']) : '';
+    $visit_id = isset($hit['visit_id']) ? sanitize_text_field((string) $hit['visit_id']) : '';
+    if ($visitor_id === '' || $visit_id === '') {
+        return $not_stored;
+    }
+
+    $timestamp = isset($hit['timestamp_bucket']) ? absint($hit['timestamp_bucket']) : 0;
+    if ($timestamp <= 0) {
+        $timestamp = time();
+    }
+
+    $table = bbpa_resolve_sql_table('bbpa_visitors');
+    if ($table === null) {
+        return $not_stored;
+    }
+
     $event_name = isset($hit['event_name']) ? sanitize_key((string) $hit['event_name']) : 'page_view';
     $view_increment = $event_name === 'page_view' ? 1 : 0;
 
-    if ($view_increment === 0) {
-        $existing_visitor = (int) $wpdb->get_var(
-            $wpdb->prepare("SELECT COUNT(*) FROM `{$table}` WHERE visitor_id = %s", $visitor_id)
-        );
-        if ($existing_visitor === 0) {
-            return false;
-        }
+    if ($view_increment === 0 && !bbpa_visitor_row_exists($visitor_id)) {
+        return $not_stored;
     }
 
     $granularity = (($hit['granularity'] ?? 'base') === 'enriched') ? 'enriched' : 'base';
@@ -129,8 +166,8 @@ function bbpa_store_visitor_hit(array $hit): bool
         'visitor_id' => $visitor_id,
         'first_view_at' => $timestamp,
         'last_view_at' => $timestamp,
-        'entry_page' => isset($hit['page_path']) ? sanitize_text_field((string) $hit['page_path']) : '',
-        'exit_page' => isset($hit['page_path']) ? sanitize_text_field((string) $hit['page_path']) : '',
+        'entry_page' => isset($hit['page_path']) ? bbpa_sanitize_page_path_value((string) $hit['page_path']) : '',
+        'exit_page' => isset($hit['page_path']) ? bbpa_sanitize_page_path_value((string) $hit['page_path']) : '',
         'total_views' => $view_increment,
         'active_time_ms' => isset($hit['active_ms_delta']) ? absint($hit['active_ms_delta']) : 0,
         'country_code' => isset($hit['country_code']) ? sanitize_text_field((string) $hit['country_code']) : '',
@@ -165,8 +202,8 @@ function bbpa_store_visitor_hit(array $hit): bool
             ON DUPLICATE KEY UPDATE
                 total_views = total_views + VALUES(total_views),
                 active_time_ms = active_time_ms + VALUES(active_time_ms),
-                last_view_at = VALUES(last_view_at),
-                exit_page = VALUES(exit_page),
+                exit_page = CASE WHEN VALUES(last_view_at) >= last_view_at THEN VALUES(exit_page) ELSE exit_page END,
+                last_view_at = GREATEST(last_view_at, VALUES(last_view_at)),
                 country_code = CASE WHEN VALUES(country_code) <> '' THEN VALUES(country_code) ELSE country_code END,
                 country = CASE WHEN VALUES(country) <> '' THEN VALUES(country) ELSE country END,
                 referrer_domain = CASE WHEN referrer_domain = '' AND VALUES(referrer_domain) <> '' THEN VALUES(referrer_domain) ELSE referrer_domain END,
@@ -197,11 +234,19 @@ function bbpa_store_visitor_hit(array $hit): bool
         )
     );
 
-    if ($result !== false) {
-        do_action('bbpa_after_store_visitor_hit', $hit, $visitor_id, $timestamp);
+    if ($result === false) {
+        return $not_stored;
     }
 
-    return $result !== false;
+    // Read the affected-rows count before extension callbacks run their own queries.
+    $inserted = (int) $result === 1;
+
+    do_action('bbpa_after_store_visitor_hit', $hit, $visitor_id, $timestamp);
+
+    return [
+        'stored' => true,
+        'inserted' => $inserted,
+    ];
 }
 
 
@@ -212,8 +257,6 @@ function bbpa_store_visitor_hit(array $hit): bool
  */
 function bbpa_store_visitor_hit_with_outcome(array $hit): array
 {
-    global $wpdb;
-
     $visitor_id = isset($hit['visitor_id']) ? sanitize_text_field((string) $hit['visitor_id']) : '';
     $visit_id = isset($hit['visit_id']) ? sanitize_text_field((string) $hit['visit_id']) : '';
     if ($visitor_id === '' || $visit_id === '') {
@@ -225,22 +268,17 @@ function bbpa_store_visitor_hit_with_outcome(array $hit): array
         return ['stored' => false, 'is_new_visitor' => false];
     }
 
-    $existing_visitor = (int) $wpdb->get_var(
-        $wpdb->prepare("SELECT COUNT(*) FROM `{$table}` WHERE visitor_id = %s", $visitor_id)
-    ) > 0;
-
+    // Non page-view events only update an existing visitor row: bbpa_write_visitor_hit()
+    // refuses to create one, so only a page view can report a new visitor.
     $event_name = isset($hit['event_name']) ? sanitize_key((string) $hit['event_name']) : 'page_view';
-    if ($event_name !== 'page_view' && !$existing_visitor) {
-        return ['stored' => false, 'is_new_visitor' => false];
-    }
-
-    $stored = bbpa_store_visitor_hit($hit);
+    $outcome = bbpa_write_visitor_hit($hit);
+    $stored = $outcome['stored'];
     if ($stored) {
         bbpa_upsert_visitor_activity_daily($hit);
     }
 
     return [
         'stored' => $stored,
-        'is_new_visitor' => $stored && !$existing_visitor,
+        'is_new_visitor' => $stored && $event_name === 'page_view' && $outcome['inserted'],
     ];
 }

@@ -8,6 +8,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Settings helpers for BimBeau Privacy Analytics.
  */
 
+/**
+ * Name of the option that stores the plugin settings.
+ */
+const BBPA_SETTINGS_OPTION = 'bbpa_settings';
 const BBPA_MAX_PATH_LENGTH = 2048;
 const BBPA_LEGACY_PRIVACY_OPTIONS_CLEANUP_COMPLETED = 'bbpa_legacy_privacy_options_cleanup_completed';
 const BBPA_VISIT_IDENTIFIER_WINDOW_SECONDS_MIN = 300;
@@ -31,6 +35,11 @@ const BBPA_ACCESS_ROLE_KEYS = [
 const BBPA_DEFAULT_STATS_ACCESS_ROLES = [
     'editor',
 ];
+/**
+ * Placeholder returned by the admin REST API instead of a stored MaxMind license key.
+ * Sending it back to POST /admin/settings keeps the stored key.
+ */
+const BBPA_MAXMIND_LICENSE_KEY_MASK = '********';
 
 /**
  * Return roles eligible for delegated access to stats/settings/contact panels.
@@ -135,8 +144,8 @@ function bbpa_get_default_aggregated_retention_days(): int
  */
 function bbpa_register_settings_option(): void
 {
-    if (get_option('bbpa_settings', null) === null) {
-        add_option('bbpa_settings', bbpa_get_settings_defaults(), '', false);
+    if (get_option(BBPA_SETTINGS_OPTION, null) === null) {
+        add_option(BBPA_SETTINGS_OPTION, bbpa_get_settings_defaults(), '', false);
     }
 
 }
@@ -171,11 +180,12 @@ function bbpa_sanitize_settings($settings): array
         $settings = [];
     }
 
+    $input = $settings;
     $settings = wp_parse_args($settings, $defaults);
 
     unset($settings['plugin_label']);
     $settings['advanced_stats_enabled'] = (bool) rest_sanitize_boolean($settings['advanced_stats_enabled']);
-    $settings['referrer_favicons_enabled'] = (bool) rest_sanitize_boolean($settings['referrer_favicons_enabled'] ?? false);
+    $settings['referrer_favicons_enabled'] = bbpa_sanitize_opt_in_boolean_setting($settings['referrer_favicons_enabled'] ?? false);
     $settings['respect_dnt_gpc'] = (bool) rest_sanitize_boolean($settings['respect_dnt_gpc']);
     $settings['url_strip_query'] = (bool) rest_sanitize_boolean($settings['url_strip_query']);
     $settings['maxmind_account_id'] = trim(sanitize_text_field($settings['maxmind_account_id']));
@@ -195,9 +205,7 @@ function bbpa_sanitize_settings($settings): array
     $settings['geoip_lookup_mode'] = $lookup_mode;
 
     $geoip_update_frequency = sanitize_key((string) ($settings['geoip_update_frequency'] ?? ''));
-    $allowed_geoip_update_frequencies = function_exists('bbpa_get_geoip_update_frequency_options')
-        ? array_keys(bbpa_get_geoip_update_frequency_options())
-        : ['disabled', '15_days', '30_days', '45_days', '60_days', '3_months', '6_months', '1_year', '2_years'];
+    $allowed_geoip_update_frequencies = array_keys(bbpa_get_geoip_update_frequency_options());
     if (!in_array($geoip_update_frequency, $allowed_geoip_update_frequencies, true)) {
         $geoip_update_frequency = $defaults['geoip_update_frequency'];
     }
@@ -217,8 +225,10 @@ function bbpa_sanitize_settings($settings): array
      *
      * @param array<string, mixed> $settings Sanitized settings.
      * @param array<string, mixed> $defaults Settings defaults.
+     * @param array<string, mixed> $input    Settings as received, before the defaults were merged in. Lets a
+     *                                       callback tell a stored value from a default.
      */
-    $settings = apply_filters('bbpa_sanitized_settings', $settings, $defaults);
+    $settings = apply_filters('bbpa_sanitized_settings', $settings, $defaults, $input);
 
     $allowlist = $settings['url_query_allowlist'];
     if (is_string($allowlist)) {
@@ -314,9 +324,12 @@ function bbpa_sanitize_settings($settings): array
     }
     $settings['excluded_paths'] = array_values(array_unique($normalized_paths));
 
-    $settings['post_views_column_post_types'] = [];
-    $settings['post_stats_metabox_post_types'] = [];
-    unset($settings['hidden_dashboard_cards']);
+    // Retired keys: no module reads them, the post views column and key stats metabox use their own post type setting.
+    unset(
+        $settings['post_views_column_post_types'],
+        $settings['post_stats_metabox_post_types'],
+        $settings['hidden_dashboard_cards']
+    );
 
     if (isset($settings['maxmind_api_key'])) {
         unset($settings['maxmind_api_key']);
@@ -325,6 +338,29 @@ function bbpa_sanitize_settings($settings): array
     return $settings;
 }
 
+
+/**
+ * Sanitize an opt-in boolean setting with the same rules as the admin settings screen.
+ *
+ * rest_sanitize_boolean() turns every string except "false" and "0" into true, so "no" or "off" would enable an
+ * opt-in feature. Strings "0", "false", "off", "no" (any case) are false, "1", "true", "on", "yes" are true.
+ *
+ * @param mixed $value Raw setting value.
+ */
+function bbpa_sanitize_opt_in_boolean_setting($value): bool
+{
+    if (is_string($value)) {
+        $normalized = strtolower(trim($value));
+        if (in_array($normalized, ['', '0', 'false', 'off', 'no'], true)) {
+            return false;
+        }
+        if (in_array($normalized, ['1', 'true', 'on', 'yes'], true)) {
+            return true;
+        }
+    }
+
+    return (bool) $value;
+}
 
 /**
  * Sanitize a role list setting value.
@@ -442,15 +478,171 @@ function bbpa_get_plugin_label(): string
 
 /**
  * Get sanitized settings with defaults.
+ *
+ * The sanitized result is memoized for the current request. The memo is reused
+ * only while the raw stored option, the callbacks of the filters used during
+ * sanitization and the site roles are identical to the ones used to build it,
+ * so any write (bbpa_update_settings(), update_option(), an option filter), a
+ * blog switch or a filter registered later in the request rebuilds it.
  */
 function bbpa_get_settings(): array
 {
-    $settings = get_option('bbpa_settings', []);
-    $settings = bbpa_sanitize_settings($settings);
+    $raw_settings = get_option(BBPA_SETTINGS_OPTION, []);
+    $filters_signature = bbpa_get_settings_filters_signature();
+    $roles = bbpa_get_settings_cache_roles();
+    $memo = bbpa_settings_runtime_cache();
+    if (
+        is_array($memo)
+        && $memo['filters'] === $filters_signature
+        && $memo['raw'] === $raw_settings
+        && $memo['roles'] === $roles
+    ) {
+        return $memo['settings'];
+    }
+
+    $settings = bbpa_sanitize_settings($raw_settings);
 
     // Only keys owned by the loaded edition are visible at runtime. Module data
     // remains opaque in the stored option until its owning edition is loaded.
-    return array_intersect_key($settings, bbpa_get_settings_defaults());
+    $settings = array_intersect_key($settings, bbpa_get_settings_defaults());
+
+    bbpa_settings_runtime_cache(
+        false,
+        [
+            'raw' => $raw_settings,
+            'filters' => $filters_signature,
+            'roles' => $roles,
+            'settings' => $settings,
+        ]
+    );
+
+    return $settings;
+}
+
+/**
+ * Read, store or reset the per-request memo used by bbpa_get_settings().
+ *
+ * @internal Read settings with bbpa_get_settings() and reset the memo with bbpa_reset_settings_cache().
+ *
+ * @param bool                      $reset Whether to drop the memoized entry.
+ * @param array<string, mixed>|null $entry Entry to store, or null to only read the current entry.
+ * @return array<string, mixed>|null Current memo entry, or null when nothing is memoized.
+ */
+function bbpa_settings_runtime_cache(bool $reset = false, ?array $entry = null): ?array
+{
+    static $memo = null;
+
+    if ($reset) {
+        $memo = null;
+        return null;
+    }
+
+    if ($entry !== null) {
+        $memo = $entry;
+    }
+
+    return $memo;
+}
+
+/**
+ * Drop the settings memoized for the current request.
+ *
+ * Runs on every write of the `bbpa_settings` option and on blog switches. The
+ * memo also compares the raw option on each read, so these hooks are a safety net.
+ */
+function bbpa_reset_settings_cache(): void
+{
+    bbpa_settings_runtime_cache(true);
+}
+add_action('add_option_bbpa_settings', 'bbpa_reset_settings_cache', 10, 0);
+add_action('update_option_bbpa_settings', 'bbpa_reset_settings_cache', 10, 0);
+add_action('delete_option_bbpa_settings', 'bbpa_reset_settings_cache', 10, 0);
+add_action('switch_blog', 'bbpa_reset_settings_cache', 10, 0);
+
+/**
+ * Build a signature of the filter callbacks that influence settings sanitization.
+ *
+ * @return string Signature that changes when one of these filters gains or loses a callback.
+ */
+function bbpa_get_settings_filters_signature(): string
+{
+    global $wp_filter;
+
+    $hooks = [
+        'bbpa_settings_defaults',
+        'bbpa_sanitized_settings',
+        'bbpa_allowed_disabled_panel_ids',
+        'bbpa_events_kpi_slot_limit',
+        'bbpa_events_registry',
+        'bbpa_event_actions_registry',
+        'bbpa_event_action_payload',
+    ];
+
+    $parts = [];
+    foreach ($hooks as $hook) {
+        if (!isset($wp_filter[$hook]) || !$wp_filter[$hook] instanceof WP_Hook) {
+            continue;
+        }
+
+        foreach ($wp_filter[$hook]->callbacks as $priority => $callbacks) {
+            if (!is_array($callbacks) || $callbacks === []) {
+                continue;
+            }
+
+            $parts[] = $hook . '@' . $priority . ':' . implode(',', array_keys($callbacks));
+        }
+    }
+
+    return implode('|', $parts);
+}
+
+/**
+ * Return the role definitions that settings sanitization depends on.
+ *
+ * @return array<string, mixed>
+ */
+function bbpa_get_settings_cache_roles(): array
+{
+    if (!function_exists('wp_roles')) {
+        return [];
+    }
+
+    $roles = wp_roles();
+
+    return is_array($roles->roles) ? $roles->roles : [];
+}
+
+/**
+ * Determine whether a submitted MaxMind license key is the REST placeholder.
+ *
+ * @param mixed $value Submitted license key.
+ */
+function bbpa_is_masked_maxmind_license_key($value): bool
+{
+    return is_string($value) && trim($value) === BBPA_MAXMIND_LICENSE_KEY_MASK;
+}
+
+/**
+ * Prepare settings for admin REST responses without exposing stored secrets.
+ *
+ * The MaxMind license key keeps its place in the payload but carries
+ * BBPA_MAXMIND_LICENSE_KEY_MASK when a key is stored (an empty string otherwise),
+ * and the additive `maxmind_license_key_set` flag tells clients whether a key is saved.
+ *
+ * @param array<string, mixed> $settings Sanitized settings.
+ * @return array<string, mixed>
+ */
+function bbpa_prepare_settings_for_rest_response(array $settings): array
+{
+    if (!array_key_exists('maxmind_license_key', $settings)) {
+        return $settings;
+    }
+
+    $has_license_key = is_string($settings['maxmind_license_key']) && trim($settings['maxmind_license_key']) !== '';
+    $settings['maxmind_license_key'] = $has_license_key ? BBPA_MAXMIND_LICENSE_KEY_MASK : '';
+    $settings['maxmind_license_key_set'] = $has_license_key;
+
+    return $settings;
 }
 
 /**
@@ -467,6 +659,8 @@ function bbpa_get_deprecated_settings_keys(): array
         'hidden_dashboard_cards',
         'maxmind_api_key',
         'plugin_label',
+        'post_stats_metabox_post_types',
+        'post_views_column_post_types',
         'strict_mode',
     ];
 
@@ -485,10 +679,14 @@ function bbpa_get_deprecated_settings_keys(): array
 
 /**
  * Resolve the session window used for visit identifiers.
+ *
+ * @param array<string, mixed>|null $settings Already sanitized settings, to avoid reading the option again.
  */
-function bbpa_get_visit_identifier_window_seconds(): int
+function bbpa_get_visit_identifier_window_seconds(?array $settings = null): int
 {
-    $settings = bbpa_get_settings();
+    if ($settings === null) {
+        $settings = bbpa_get_settings();
+    }
     $window_seconds = isset($settings['visit_identifier_window_seconds'])
         ? (int) $settings['visit_identifier_window_seconds']
         : BBPA_VISIT_IDENTIFIER_WINDOW_SECONDS_DEFAULT;
@@ -510,18 +708,28 @@ function bbpa_is_debug_mode_enabled(): bool
 
 /**
  * Update settings with sanitization.
+ *
+ * The update is partial: settings keys absent from $settings keep their stored
+ * value, while keys present in $settings are applied, including deliberately
+ * emptied lists. A caller that sends the complete settings object (the settings
+ * screen) therefore replaces every managed value, as before. A MaxMind license
+ * key equal to BBPA_MAXMIND_LICENSE_KEY_MASK is treated as absent.
+ *
+ * @param mixed $settings Settings input (key => value).
+ * @return array<string, mixed>|WP_Error Sanitized settings owned by the loaded edition, or a WP_Error
+ *                                       (HTTP 400 data with `field_errors`) when the MaxMind API mode is
+ *                                       selected with missing or invalid credentials. Nothing is written on error.
  */
-function bbpa_update_settings($settings): array
+function bbpa_update_settings($settings)
 {
-    $requested_lookup_mode = '';
-    if (is_array($settings) && isset($settings['geoip_lookup_mode'])) {
-        $requested_lookup_mode = sanitize_key((string) $settings['geoip_lookup_mode']);
-    }
-    $raw_previous = get_option('bbpa_settings', []);
+    $raw_previous = get_option(BBPA_SETTINGS_OPTION, []);
     if (!is_array($raw_previous)) {
         $raw_previous = [];
     }
     $previous = bbpa_get_settings();
+    if (is_array($settings) && array_key_exists('maxmind_license_key', $settings) && bbpa_is_masked_maxmind_license_key($settings['maxmind_license_key'])) {
+        unset($settings['maxmind_license_key']);
+    }
     $settings = apply_filters('bbpa_settings_input_before_sanitize', $settings, $previous);
     if (!is_array($settings)) {
         $settings = [];
@@ -529,7 +737,11 @@ function bbpa_update_settings($settings): array
 
     // Only defaults registered by the loaded runtime define writable keys.
     // Values owned by absent modules remain opaque and cannot enter sanitizers.
-    $managed_input = array_intersect_key($settings, bbpa_get_settings_defaults());
+    $defaults = bbpa_get_settings_defaults();
+    $managed_input = array_intersect_key($settings, $defaults);
+    // Partial update: managed keys omitted from the input keep their current
+    // value instead of falling back to the defaults.
+    $managed_input = array_merge(array_intersect_key($previous, $defaults), $managed_input);
     $sanitized = bbpa_sanitize_settings($managed_input);
     $sanitized = apply_filters('bbpa_settings_before_update', $sanitized);
     $lookup_mode = (string) ($sanitized['geoip_lookup_mode'] ?? 'local_database');
@@ -550,45 +762,27 @@ function bbpa_update_settings($settings): array
     foreach (bbpa_get_deprecated_settings_keys() as $deprecated_key) {
         unset($persisted[$deprecated_key]);
     }
-    update_option('bbpa_settings', $persisted, false);
+    update_option(BBPA_SETTINGS_OPTION, $persisted, false);
 
-    if (!empty($sanitized['referrer_favicons_enabled']) && empty($previous['referrer_favicons_enabled']) && class_exists('BBPA_Favicon_Resolver')) {
+    if (!empty($sanitized['referrer_favicons_enabled']) && empty($previous['referrer_favicons_enabled'])) {
         BBPA_Favicon_Resolver::invalidate_negative_cache();
     }
 
-    if (function_exists('bbpa_flush_admin_settings_cache')) {
-        bbpa_flush_admin_settings_cache();
-    } elseif (function_exists('bbpa_flush_admin_cache')) {
-        bbpa_flush_admin_cache();
-    } elseif (function_exists('bbpa_bump_admin_cache_version')) {
-        bbpa_bump_admin_cache_version();
-    }
+    bbpa_flush_admin_settings_cache();
 
-    if (
-        $sanitized['raw_logs_retention_days'] !== $previous['raw_logs_retention_days']
-        && function_exists('bbpa_schedule_raw_log_cleanup')
-    ) {
-        bbpa_schedule_raw_log_cleanup(true);
-    } elseif (function_exists('bbpa_schedule_raw_log_cleanup')) {
-        bbpa_schedule_raw_log_cleanup(false);
-    }
+    bbpa_schedule_raw_log_cleanup($sanitized['raw_logs_retention_days'] !== $previous['raw_logs_retention_days']);
 
     $aggregated_retention_changed = ($sanitized['aggregated_data_retention_days'] ?? null) !== ($previous['aggregated_data_retention_days'] ?? null);
-    if ($aggregated_retention_changed && function_exists('bbpa_ensure_aggregation_schedule')) {
+    if ($aggregated_retention_changed) {
         bbpa_ensure_aggregation_schedule();
     }
     $aggregated_retention_frequency_changed = ($sanitized['aggregated_retention_frequency_days'] ?? null) !== ($previous['aggregated_retention_frequency_days'] ?? null);
-    if ($aggregated_retention_frequency_changed && function_exists('bbpa_schedule_aggregated_retention_cleanup')) {
-        bbpa_schedule_aggregated_retention_cleanup(true);
-    } elseif (function_exists('bbpa_schedule_aggregated_retention_cleanup')) {
-        bbpa_schedule_aggregated_retention_cleanup(false);
-    }
+    bbpa_schedule_aggregated_retention_cleanup($aggregated_retention_frequency_changed);
 
-    if (function_exists('bbpa_schedule_geoip_update')) {
-        bbpa_schedule_geoip_update($sanitized['geoip_update_frequency'] !== ($previous['geoip_update_frequency'] ?? null));
-    }
+    bbpa_schedule_geoip_update($sanitized['geoip_update_frequency'] !== ($previous['geoip_update_frequency'] ?? null));
 
-    return $sanitized;
+    // Same projection as bbpa_get_settings(): only keys owned by the loaded edition.
+    return array_intersect_key($sanitized, $defaults);
 }
 
 /**

@@ -30,16 +30,15 @@ msgstr ""
 msgid "BimBeau"
 msgstr ""
 
+#. translators: %s: Number of visitors currently active on the site.
 #: admin/admin.php
-#: admin/admin.php
-#: admin/admin.php
-msgid "Update"
-msgstr ""
+#, php-format
+msgid "%s active visitor"
+msgid_plural "%s active visitors"
+msgstr[0] ""
+msgstr[1] ""
 
 #: admin/admin.php
-msgid "Pro"
-msgstr ""
-
 #: admin/admin.php
 msgid "Upgrade to Pro"
 msgstr ""
@@ -67,43 +66,43 @@ msgid "Technical diagnostics are indicative and remain limited to script attribu
 msgstr ""
 
 #: admin/admin.php
-#: src/admin/constants/index.js
+#: src/admin/lib/adminConstants.js
 msgid "Dashboard"
 msgstr ""
 
 #: admin/admin.php
-#: src/admin/constants/index.js
+#: src/admin/lib/adminConstants.js
 #: src/admin/panels/RealtimePanel.js
 #: src/admin/widgets/OverviewKpis/index.js
 msgid "Real-time"
 msgstr ""
 
 #: admin/admin.php
-#: src/admin/constants/index.js
 #: src/admin/free-stubs/OverviewPanel.js
+#: src/admin/lib/adminConstants.js
 #: src/admin/panels/TopPagesListPanel.js
 msgid "Pages"
 msgstr ""
 
 #: admin/admin.php
-#: src/admin/constants/index.js
+#: src/admin/lib/adminConstants.js
 msgid "Acquisition"
 msgstr ""
 
 #: admin/admin.php
-#: src/admin/constants/index.js
+#: src/admin/lib/adminConstants.js
 #: src/admin/widgets/OverviewKpis/index.js
 #: src/admin/widgets/ReferrerSourcesTableCard/index.js
 msgid "Referring sites"
 msgstr ""
 
 #: admin/admin.php
-#: src/admin/constants/index.js
+#: src/admin/lib/adminConstants.js
 msgid "Internal searches"
 msgstr ""
 
 #: admin/admin.php
-#: src/admin/constants/index.js
+#: src/admin/lib/adminConstants.js
 #: src/admin/panels/SettingsPanel.js
 #: src/admin/panels/SettingsPanel.js
 msgid "Geolocation"
@@ -111,9 +110,8 @@ msgstr ""
 
 #: admin/admin.php
 #: src/admin/AdminAppCore.js
-#: src/admin/constants/index.js
+#: src/admin/lib/adminConstants.js
 #: src/admin/panels/GeoCountriesPanel.js
-#: src/admin/panels/RealtimePanel.js
 #: src/admin/panels/VisitorsPanel.js
 #: src/admin/widgets/OverviewKpis/index.js
 #: src/admin/widgets/TimeseriesChart/index.js
@@ -123,13 +121,12 @@ msgid "Visitors"
 msgstr ""
 
 #: admin/admin.php
-#: src/admin/constants/index.js
-#: src/admin/widgets/DeviceDetailsCard/index.js
+#: src/admin/lib/adminConstants.js
 msgid "Devices"
 msgstr ""
 
 #: admin/admin.php
-#: src/admin/constants/index.js
+#: src/admin/lib/adminConstants.js
 #: src/admin/panels/SettingsPanel.js
 #: src/admin/panels/SettingsPanel.js
 msgid "Settings"
@@ -178,6 +175,7 @@ msgstr ""
 
 #: admin/dashboard-widget.php
 #: src/admin/free-stubs/OverviewPanel.js
+#: src/admin/panels/SettingsPanel.js
 #: src/admin/widgets/OverviewKpis/index.js
 #: src/admin/widgets/ReportTableCard/index.js
 #: src/admin/widgets/TimeseriesChart/index.js
@@ -266,22 +264,24 @@ msgstr ""
 msgid "No geolocation record found for this IP."
 msgstr ""
 
+#. translators: %s: MaxMind API response code.
+#: includes/geolocation.php
+#: includes/services/class-bbpa-maxmind-service.php
+#, php-format
+msgid "MaxMind API error (%s)."
+msgstr ""
+
+#: includes/geolocation.php
+#: src/admin/panels/SettingsPanel.js
+msgid "Unable to connect to MaxMind."
+msgstr ""
+
 #: includes/geolocation.php
 msgid "Unable to determine the visitor IP."
 msgstr ""
 
 #: includes/raw-logs.php
 msgid "BimBeau Privacy Analytics raw log cleanup"
-msgstr ""
-
-#: includes/rest/class-bbpa-admin-controller.php
-#: includes/rest/class-bbpa-report-controller.php
-msgid "This analytics panel is disabled for navigation."
-msgstr ""
-
-#: includes/rest/class-bbpa-admin-controller.php
-#: includes/rest/class-bbpa-report-controller.php
-msgid "Authentication is required to access analytics data."
 msgstr ""
 
 #: includes/rest/class-bbpa-admin-controller.php
@@ -305,6 +305,7 @@ msgstr ""
 #: includes/rest/class-bbpa-admin-controller.php
 #: includes/rest/class-bbpa-admin-controller.php
 #: includes/rest/class-bbpa-admin-controller.php
+#: src/admin/lib/deviceClassLabel.js
 #: src/admin/lib/deviceClassLabel.js
 #: src/admin/panels/RealtimePanel.js
 #: src/admin/panels/RealtimePanel.js
@@ -339,6 +340,19 @@ msgstr ""
 msgid "Unknown country"
 msgstr ""
 
+#: includes/rest/class-bbpa-admin-controller.php
+msgid "Invalid setup wizard step."
+msgstr ""
+
+#: includes/rest/class-bbpa-admin-controller.php
+msgid "Invalid setup wizard choice."
+msgstr ""
+
+#: includes/rest/class-bbpa-admin-controller.php
+msgid "Invalid setup wizard action."
+msgstr ""
+
+#: includes/rest/class-bbpa-hit-controller.php
 #: includes/rest/class-bbpa-hit-controller.php
 msgid "Invalid page path."
 msgstr ""
@@ -359,8 +373,20 @@ msgstr ""
 msgid "Invalid visit identifier."
 msgstr ""
 
+#: includes/rest/class-bbpa-rest-query-helpers.php
+msgid "This analytics panel is disabled for navigation."
+msgstr ""
+
+#: includes/rest/class-bbpa-rest-query-helpers.php
+msgid "Authentication is required to access analytics data."
+msgstr ""
+
 #: includes/services/class-bbpa-geoip-database-updater.php
 msgid "Local database mode is required to update the GeoIP database."
+msgstr ""
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+msgid "WordPress cannot write files directly in the uploads directory, so the GeoIP database cannot be stored. Make the uploads directory writable by PHP or define FS_METHOD as \"direct\" in wp-config.php."
 msgstr ""
 
 #: includes/services/class-bbpa-geoip-database-updater.php
@@ -452,10 +478,6 @@ msgid "Unable to create GeoIP destination directory."
 msgstr ""
 
 #: includes/services/class-bbpa-geoip-database-updater.php
-msgid "Unable to read GeoIP MMDB file before storage."
-msgstr ""
-
-#: includes/services/class-bbpa-geoip-database-updater.php
 msgid "Unable to write GeoIP database temporary file."
 msgstr ""
 
@@ -468,21 +490,18 @@ msgid "Unable to create a temporary file for GeoIP operations."
 msgstr ""
 
 #: includes/services/class-bbpa-geoip-database-updater.php
-#: includes/services/class-bbpa-geoip-database-updater.php
-#: includes/services/class-bbpa-geoip-database-updater.php
 msgid "Unable to create temporary workspace for GeoIP extraction."
+msgstr ""
+
+#: includes/services/class-bbpa-geoip-database-updater.php
+#: src/admin/panels/SettingsPanel.js
+msgid "The last GeoIP database update failed."
 msgstr ""
 
 #. translators: 1: MaxMind API response code, 2: MaxMind API error details.
 #: includes/services/class-bbpa-maxmind-service.php
 #, php-format
 msgid "MaxMind API error (%1$s): %2$s."
-msgstr ""
-
-#. translators: %s: MaxMind API response code.
-#: includes/services/class-bbpa-maxmind-service.php
-#, php-format
-msgid "MaxMind API error (%s)."
 msgstr ""
 
 #: includes/services/class-bbpa-maxmind-service.php
@@ -517,13 +536,9 @@ msgstr ""
 #: src/admin/AdminAppCore.js
 #, js-format
 msgid "%s Visitor"
-msgstr ""
-
-#. translators: %s: active real-time visitor count.
-#: src/admin/AdminAppCore.js
-#, js-format
-msgid "%s Visitors"
-msgstr ""
+msgid_plural "%s Visitors"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/admin/AdminAppCore.js
 msgid "Initial configuration completed."
@@ -573,49 +588,41 @@ msgstr ""
 msgid "Open geolocation settings"
 msgstr ""
 
-#: src/admin/api/useAdminEndpoint.js
-#: src/admin/panels/SettingsPanel.js
-#: src/admin/panels/SettingsPanel.js
-#: src/admin/panels/SettingsPanel.js
-#: src/admin/panels/SettingsPanel.js
-msgid "API error"
-msgstr ""
-
-#: src/admin/api/useAdminEndpoint.js
+#: src/admin/api/adminEndpointClient.js
 msgid "unknown endpoint"
 msgstr ""
 
-#: src/admin/api/useAdminEndpoint.js
+#: src/admin/api/adminEndpointClient.js
 msgid "unknown status"
 msgstr ""
 
-#: src/admin/api/useAdminEndpoint.js
+#: src/admin/api/adminEndpointClient.js
 msgid "The server returned invalid JSON. Check the endpoint response preview for details."
 msgstr ""
 
-#: src/admin/api/useAdminEndpoint.js
+#: src/admin/api/adminEndpointClient.js
 msgid "The server returned an unexpected response. Check the endpoint response preview for details."
 msgstr ""
 
-#: src/admin/api/useAdminEndpoint.js
+#: src/admin/api/adminEndpointClient.js
 msgid "Parser error:"
 msgstr ""
 
-#: src/admin/api/useAdminEndpoint.js
+#: src/admin/api/adminEndpointClient.js
 msgid "Empty response body."
 msgstr ""
 
-#: src/admin/api/useAdminEndpoint.js
-#: src/admin/panels/SettingsPanel.js
-#: src/admin/panels/SettingsPanel.js
-#: src/admin/panels/SettingsPanel.js
-#: src/admin/panels/SettingsPanel.js
-#: src/admin/panels/SettingsPanel.js
+#: src/admin/api/adminEndpointClient.js
+msgid "API error"
+msgstr ""
+
+#: src/admin/api/adminEndpointClient.js
 #: src/admin/panels/SettingsPanel.js
 msgid "Missing REST configuration."
 msgstr ""
 
-#: src/admin/api/useAdminEndpoint.js
+#: src/admin/api/adminEndpointClient.js
+#: src/admin/hooks/useRealtimeSnapshot.js
 #: src/admin/hooks/useRealtimeSnapshot.js
 msgid "Loading error."
 msgstr ""
@@ -714,6 +721,7 @@ msgstr ""
 
 #. translators: %s: card title.
 #: src/admin/components/DataTableCard/index.js
+#: src/admin/widgets/ReportTableCard/index.js
 #, js-format
 msgid "Loading: %s"
 msgstr ""
@@ -794,12 +802,10 @@ msgstr ""
 msgid "Your configuration is ready"
 msgstr ""
 
+#. translators: 1: current step number, 2: number of steps.
 #: src/admin/components/SetupWizard/index.js
-msgid "Step"
-msgstr ""
-
-#: src/admin/components/SetupWizard/index.js
-msgid "of 4"
+#, js-format
+msgid "Step %1$d of %2$d"
 msgstr ""
 
 #: src/admin/components/SetupWizard/index.js
@@ -954,20 +960,16 @@ msgstr ""
 msgid "Reset map zoom"
 msgstr ""
 
-#. translators: 1: location label, 2: visit count, 3: approximation suffix.
+#. translators: 1: location label, 2: visit count.
 #: src/admin/components/WorldMap/index.js
 #, js-format
-msgid "%1$s: %2$s visits%3$s"
+msgid "%1$s: %2$s visits (approximate country area)"
 msgstr ""
 
-#. translators: %s: approximation scope label.
+#. translators: 1: location label, 2: visit count.
 #: src/admin/components/WorldMap/index.js
 #, js-format
-msgid " (%s)"
-msgstr ""
-
-#: src/admin/components/WorldMap/index.js
-msgid "approximate country area"
+msgid "%1$s: %2$s visits"
 msgstr ""
 
 #: src/admin/components/WorldMap/index.js
@@ -1020,64 +1022,6 @@ msgstr ""
 msgid "Map legend"
 msgstr ""
 
-#: src/admin/constants/index.js
-#: src/admin/constants/index.js
-msgid "Today"
-msgstr ""
-
-#: src/admin/constants/index.js
-#: src/admin/constants/index.js
-msgid "Yesterday"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "7d"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "7 days"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "30d"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "30 days"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "90d"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "90 days"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "6m"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "6 months"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "12m"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "12 months"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "24m"
-msgstr ""
-
-#: src/admin/constants/index.js
-msgid "24 months"
-msgstr ""
-
 #: src/admin/free-stubs/OverviewPanel.js
 #: src/admin/panels/TopPagesListPanel.js
 #: src/admin/panels/TopPagesListPanel.js
@@ -1123,6 +1067,64 @@ msgstr ""
 msgid "Global hourly heatmaps require hourly page aggregation data."
 msgstr ""
 
+#: src/admin/lib/adminConstants.js
+#: src/admin/lib/adminConstants.js
+msgid "Today"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+#: src/admin/lib/adminConstants.js
+msgid "Yesterday"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "7d"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "7 days"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "30d"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "30 days"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "90d"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "90 days"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "6m"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "6 months"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "12m"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "12 months"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "24m"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+msgid "24 months"
+msgstr ""
+
 #: src/admin/lib/channelLabels.js
 msgid "Organic Search"
 msgstr ""
@@ -1157,6 +1159,44 @@ msgstr ""
 
 #: src/admin/lib/channelLabels.js
 msgid "Other"
+msgstr ""
+
+#: src/admin/lib/deviceClassLabel.js
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+#: src/admin/widgets/DeviceSplit/index.js
+msgid "Desktop"
+msgstr ""
+
+#: src/admin/lib/deviceClassLabel.js
+msgid "Mobile"
+msgstr ""
+
+#: src/admin/lib/deviceClassLabel.js
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Tablet"
+msgstr ""
+
+#: src/admin/lib/deviceClassLabel.js
+msgid "Bot"
+msgstr ""
+
+#. translators: %d: Number of seconds.
+#: src/admin/lib/formatters.js
+#: src/admin/lib/formatters.js
+#, js-format
+msgid "%ds"
+msgstr ""
+
+#. translators: 1: Number of minutes, 2: Number of seconds.
+#: src/admin/lib/formatters.js
+#, js-format
+msgid "%1$dm %2$ds"
+msgstr ""
+
+#. translators: 1: Number of hours, 2: Number of minutes.
+#: src/admin/lib/formatters.js
+#, js-format
+msgid "%1$dh %2$dm"
 msgstr ""
 
 #: src/admin/lib/hourlyHeatmap.js
@@ -1231,12 +1271,6 @@ msgstr ""
 msgid "Hourly heatmaps require hourly page aggregation data for the selected source."
 msgstr ""
 
-#. translators: 1: calendar day, 2: hour label, 3: metric label, 4: metric count
-#: src/admin/lib/hourlyHeatmap.js
-#, js-format
-msgid "%1$s at %2$s — %3$s: %4$s"
-msgstr ""
-
 #: src/admin/lib/locationLabel.js
 #: src/admin/lib/locationLabel.js
 msgid "Approximate position"
@@ -1257,6 +1291,20 @@ msgstr ""
 #: src/admin/widgets/VisitorsTableCard/index.js
 msgid "No available"
 msgstr ""
+
+#. translators: 1: current page number, 2: total number of pages.
+#: src/admin/lib/paginationLabels.js
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#. translators: %s: number of rows in the table.
+#: src/admin/lib/paginationLabels.js
+#, js-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/admin/panels/AcquisitionPanel.js
 msgid "Acquisition channels"
@@ -1402,7 +1450,9 @@ msgstr ""
 
 #: src/admin/panels/RealtimePanel.js
 msgid "Visitor"
-msgstr ""
+msgid_plural "Visitors"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/admin/panels/RealtimePanel.js
 #: src/admin/panels/RealtimePanel.js
@@ -1446,36 +1496,78 @@ msgstr ""
 msgid "Every 30 days"
 msgstr ""
 
+#. translators: %d: number of days, 30 or more.
 #: src/admin/panels/SettingsPanel.js
-msgid "Keep report details for %(days)s days"
+#, js-format
+msgid "Keep report details for %d days"
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
 msgid "Keep report details for 1 year"
 msgstr ""
 
+#. translators: %d: number of years, 2 or more.
 #: src/admin/panels/SettingsPanel.js
-msgid "Keep report details for %(years)s years"
+#, js-format
+msgid "Keep report details for %d years"
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
 msgid "Keep totals for 1 year"
 msgstr ""
 
+#. translators: %d: number of years, 2 or more.
 #: src/admin/panels/SettingsPanel.js
-msgid "Keep totals for %(years)s years"
+#, js-format
+msgid "Keep totals for %d years"
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
 msgid "Run every day"
 msgstr ""
 
+#. translators: %d: number of days, 2 or more.
 #: src/admin/panels/SettingsPanel.js
-msgid "Run every %(days)s days"
+#, js-format
+msgid "Run every %d days"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Device type"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Reliable counting"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Visit journey"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Engagement time"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Display format"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Interactions"
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Location"
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
 msgid "Data scope list"
+msgstr ""
+
+#. translators: %s: example page path.
+#: src/admin/panels/SettingsPanel.js
+#, js-format
+msgid "Enter page paths such as %s, not full web addresses."
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
@@ -1491,10 +1583,6 @@ msgid "Error while saving."
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
-msgid "Unable to connect to MaxMind."
-msgstr ""
-
-#: src/admin/panels/SettingsPanel.js
 msgid "Unable to update the GeoIP database."
 msgstr ""
 
@@ -1504,6 +1592,12 @@ msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
 msgid "Pending schedule"
+msgstr ""
+
+#. translators: %s: file size in megabytes, for example 58.12.
+#: src/admin/panels/SettingsPanel.js
+#, js-format
+msgid "%s MB"
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
@@ -1626,7 +1720,15 @@ msgid "MaxMind License Key"
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
+msgid "A license key is saved. Leave this field empty to keep it or enter a new key to replace it."
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
 msgid "License Key used for MaxMind API requests."
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Remove the saved license key"
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
@@ -1660,10 +1762,6 @@ msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
 msgid "GeoIP database status"
-msgstr ""
-
-#: src/admin/panels/SettingsPanel.js
-msgid "The last GeoIP database update failed."
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
@@ -1919,6 +2017,20 @@ msgid "No roles available."
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
+msgid "Excluded paths"
+msgstr ""
+
+#. translators: 1: example page path, 2: example page path below the first one.
+#: src/admin/panels/SettingsPanel.js
+#, js-format
+msgid "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s."
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
+msgid "Listed pages are no longer counted after you save. Statistics already recorded do not change."
+msgstr ""
+
+#: src/admin/panels/SettingsPanel.js
 msgid "Debug"
 msgstr ""
 
@@ -2097,30 +2209,30 @@ msgid "Loading visitors…"
 msgstr ""
 
 #: src/admin/widgets/AudienceBreakdownCards/index.js
-#: src/admin/widgets/DeviceSplit/index.js
-msgid "Desktop"
-msgstr ""
-
-#: src/admin/widgets/AudienceBreakdownCards/index.js
 msgid "Smartphone"
-msgstr ""
-
-#: src/admin/widgets/AudienceBreakdownCards/index.js
-msgid "Tablet"
 msgstr ""
 
 #. translators: %s: page views count.
 #: src/admin/widgets/AudienceBreakdownCards/index.js
+#: src/admin/widgets/DeviceSplit/index.js
+#: src/admin/widgets/TimeseriesChart/index.js
+#: src/admin/widgets/TimeseriesChart/index.js
 #, js-format
 msgid "%s page view"
 msgid_plural "%s page views"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: percentage value.
+#. translators: %1$s: percentage value, without the percent sign.
 #: src/admin/widgets/AudienceBreakdownCards/index.js
 #, js-format
 msgid "%1$s%% share"
+msgstr ""
+
+#. translators: 1: page views counted in the breakdown, 2: number of visitors read, 3: number of visitors in the selected range.
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+#, js-format
+msgid "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range."
 msgstr ""
 
 #. translators: %s: total page views in the selected range.
@@ -2165,44 +2277,6 @@ msgstr ""
 msgid "No resolution data available."
 msgstr ""
 
-#: src/admin/widgets/DeviceDetailsCard/index.js
-msgid "Operating systems"
-msgstr ""
-
-#: src/admin/widgets/DeviceDetailsCard/index.js
-msgid "Browsers"
-msgstr ""
-
-#: src/admin/widgets/DeviceDetailsCard/index.js
-msgid "Screen resolutions"
-msgstr ""
-
-#: src/admin/widgets/DeviceDetailsCard/index.js
-msgid "Browser versions"
-msgstr ""
-
-#: src/admin/widgets/DeviceDetailsCard/index.js
-msgid "No identified data is available for this period."
-msgstr ""
-
-#. translators: 1: identified page views, 2: coverage percentage, 3: total tracked page views.
-#: src/admin/widgets/DeviceDetailsCard/index.js
-#, js-format
-msgid "Based on %1$d identified page views, representing %2$d%% of %3$d tracked page views."
-msgstr ""
-
-#: src/admin/widgets/DeviceDetailsCard/index.js
-msgid "Device details"
-msgstr ""
-
-#: src/admin/widgets/DeviceDetailsCard/index.js
-msgid "No device details available."
-msgstr ""
-
-#: src/admin/widgets/DeviceDetailsCard/index.js
-msgid "Loading device details…"
-msgstr ""
-
 #: src/admin/widgets/DeviceSplit/index.js
 msgid "Device page views"
 msgstr ""
@@ -2214,12 +2288,6 @@ msgstr ""
 #: src/admin/widgets/DeviceSplit/index.js
 msgid "Loading device breakdown…"
 msgstr ""
-
-#: src/admin/widgets/DeviceSplit/index.js
-msgid "view"
-msgid_plural "views"
-msgstr[0] ""
-msgstr[1] ""
 
 #: src/admin/widgets/OverviewKpis/index.js
 msgid "No overview metrics available."
@@ -2281,10 +2349,11 @@ msgstr ""
 msgid "Descending"
 msgstr ""
 
-#. translators: %s: current sort order label.
+#. translators: %s: current sort order, "Ascending" or "Descending".
 #: src/admin/widgets/ReferrerSourcesTableCard/index.js
 #: src/admin/widgets/ReportTableCard/index.js
-msgid "Toggle sort order"
+#, js-format
+msgid "Toggle sort order: %s"
 msgstr ""
 
 #: src/admin/widgets/ReferrerSourcesTableCard/index.js
@@ -2337,37 +2406,21 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
-#: src/admin/widgets/ReferrerSourcesTableCard/index.js
-#: src/admin/widgets/ReportTableCard/index.js
-#: src/admin/widgets/VisitorsTableCard/index.js
-msgid "Page"
-msgstr ""
-
-#: src/admin/widgets/ReferrerSourcesTableCard/index.js
-#: src/admin/widgets/ReportTableCard/index.js
-#: src/admin/widgets/VisitorsTableCard/index.js
-msgid "of"
-msgstr ""
-
-#: src/admin/widgets/ReferrerSourcesTableCard/index.js
-#: src/admin/widgets/ReportTableCard/index.js
-#: src/admin/widgets/VisitorsTableCard/index.js
-msgid "items"
-msgstr ""
-
 #: src/admin/widgets/ReportTableCard/index.js
 #: src/admin/widgets/ReportTableCard/index.js
 msgid "Title"
 msgstr ""
 
-#. translators: %s: active first-column label.
+#. translators: %s: header of the first column, for example "Page".
 #: src/admin/widgets/ReportTableCard/index.js
-msgid "label"
+#, js-format
+msgid "%s label"
 msgstr ""
 
 #. translators: %s: table title.
 #: src/admin/widgets/ReportTableCard/index.js
-msgid "Table"
+#, js-format
+msgid "Table: %s"
 msgstr ""
 
 #: src/admin/widgets/ReportTableCard/index.js
@@ -2376,10 +2429,6 @@ msgstr ""
 
 #: src/admin/widgets/ReportTableCard/index.js
 msgid "URL"
-msgstr ""
-
-#: src/admin/widgets/ReportTableCard/index.js
-msgid "Loading"
 msgstr ""
 
 #: src/admin/widgets/ReportTableCard/index.js
@@ -2427,13 +2476,6 @@ msgid "Daily page views line chart"
 msgstr ""
 
 #: src/admin/widgets/TimeseriesChart/index.js
-#: src/admin/widgets/TimeseriesChart/index.js
-msgid "page view"
-msgid_plural "page views"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/admin/widgets/TimeseriesChart/index.js
 msgid "Daily visitors"
 msgstr ""
 
@@ -2441,10 +2483,12 @@ msgstr ""
 msgid "Daily visitors line chart"
 msgstr ""
 
+#. translators: %s: visitors count.
 #: src/admin/widgets/TimeseriesChart/index.js
 #: src/admin/widgets/TimeseriesChart/index.js
-msgid "visitor"
-msgid_plural "visitors"
+#, js-format
+msgid "%s visitor"
+msgid_plural "%s visitors"
 msgstr[0] ""
 msgstr[1] ""
 

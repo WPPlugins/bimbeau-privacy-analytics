@@ -151,6 +151,12 @@ class BBPA_Hit_Controller {
             ]);
         }
 
+        if ($this->is_excluded_page_path($request)) {
+            return $this->create_skip_response('excluded_path', [
+                'source' => 'excluded_paths_setting',
+            ]);
+        }
+
         $hit = $this->sanitize_hit_data($request);
         if (is_wp_error($hit)) {
             $this->log_debug('Hit payload rejected during sanitization.', [
@@ -189,7 +195,7 @@ class BBPA_Hit_Controller {
                 'tracked' => $tracked,
             ]);
             if ($tracked) {
-                bbpa_flush_admin_cache();
+                bbpa_flush_admin_cache_after_tracking_write();
             }
             return new WP_REST_Response(['tracked' => $tracked], $tracked ? 201 : 204);
         }
@@ -212,7 +218,7 @@ class BBPA_Hit_Controller {
         $this->log_event_debug('Hit persistence completed.', $hit, [
             'tracked' => true,
         ]);
-        bbpa_flush_admin_cache();
+        bbpa_flush_admin_cache_after_tracking_write();
 
         return new WP_REST_Response(['tracked' => true], 201);
     }
@@ -231,7 +237,13 @@ class BBPA_Hit_Controller {
     }
 
     /**
-     * Apply a short request limit window for public hit ingestion.
+     * Apply a fixed-window request limit to public hit ingestion.
+     *
+     * The per-client budget (`bbpa_hit_rate_limit_max_requests` per `bbpa_hit_rate_limit_window_seconds`) resets at
+     * the end of each window. Heartbeats use a separate budget of the same size, so a long reading session cannot
+     * starve page views. Clients seen through a private address (NAT, unrecognized proxy) are also keyed by their
+     * visit identifier, so they do not all share one budget. An optional site-wide budget is available through
+     * `bbpa_hit_rate_limit_global_max` (disabled by default).
      */
     private function is_rate_limited(WP_REST_Request $request): bool {
         $window = (int) apply_filters('bbpa_hit_rate_limit_window_seconds', 60);
@@ -242,64 +254,87 @@ class BBPA_Hit_Controller {
 
         $ip = bbpa_get_client_ip();
         $user_agent = sanitize_text_field((string) $request->get_header('User-Agent'));
-        $fingerprint_source = $ip !== '' ? $ip : $user_agent;
+        $fingerprint_source = $ip !== '' ? bbpa_get_rate_limit_ip_fingerprint($ip) : $user_agent;
         if ($fingerprint_source === '') {
             $fingerprint_source = 'unknown';
         }
 
-        $cache_key = 'bbpa_rate_limit_' . md5($fingerprint_source);
-
-        $count = wp_cache_get($cache_key, 'bbpa_rate_limit');
-        if ($count === false) {
-            $count = get_transient($cache_key);
+        if ($ip === '' || !bbpa_is_public_ip($ip)) {
+            $visit_id = $this->clean_visit_id($this->get_param_with_legacy_alias($request, 'visit_id', 'visitId', true));
+            if (is_string($visit_id) && $visit_id !== '') {
+                $fingerprint_source .= '|visit:' . $visit_id;
+            }
         }
 
-        $count = is_numeric($count) ? (int) $count : 0;
-        if ($count >= $max_requests) {
+        $event_name = sanitize_key((string) $request->get_param('event_name'));
+        $scope = $event_name === 'heartbeat' ? 'heartbeat' : 'hits';
+        if ($scope === 'heartbeat') {
+            $fingerprint_source = 'heartbeat|' . $fingerprint_source;
+        }
+
+        $global_max = (int) apply_filters('bbpa_hit_rate_limit_global_max', 0, $window);
+        if ($global_max > 0 && bbpa_rate_limit_exceeded('global', $window, $global_max, 'hits_global')) {
             return true;
         }
 
-        $count++;
-        wp_cache_set($cache_key, $count, 'bbpa_rate_limit', $window);
-        set_transient($cache_key, $count, $window);
-
-        return false;
+        return bbpa_rate_limit_exceeded($fingerprint_source, $window, $max_requests, $scope);
     }
 
     /**
-     * Respect DNT/GPC headers when present.
+     * Apply the collection context, role exclusion and DNT/GPC rules.
+     *
+     * The role and DNT/GPC rules are shared with server-side request tracking
+     * (bbpa_get_tracking_privacy_skip_reason()).
      */
     private function get_skip_tracking_reason(WP_REST_Request $request): string {
         $settings = bbpa_get_settings();
 
-        if (function_exists('bbpa_is_frontend_collection_context') && !bbpa_is_frontend_collection_context($settings, true)) {
+        if (!bbpa_is_frontend_collection_context($settings, true)) {
             return 'non_front_context';
         }
 
-        if (!empty($settings['excluded_roles']) && is_user_logged_in()) {
-            $user = wp_get_current_user();
-            if (!empty($user->roles)) {
-                foreach ($user->roles as $role) {
-                    if (in_array($role, $settings['excluded_roles'], true)) {
-                        return 'excluded_role';
-                    }
-                }
-            }
+        return bbpa_get_tracking_privacy_skip_reason(
+            $settings,
+            $request->get_header('DNT'),
+            $request->get_header('Sec-GPC')
+        );
+    }
+
+    /**
+     * Apply the `excluded_paths` setting to the posted page path.
+     *
+     * Page views, heartbeats and enriched upgrade hits all carry the page path, so the rule covers all of them.
+     * The path is cleaned like the stored one (clean_page_path()) and compared with
+     * bbpa_is_excluded_tracking_path(). The check runs after the rate limit, so an excluded hit still counts
+     * against the client budget like any other request, and before payload validation, geolocation and replay
+     * deduplication, so an excluded hit stores nothing: no aggregate, visitor, realtime, raw log or session row,
+     * and no replay marker. With an empty setting (the default) the page path is not even cleaned.
+     */
+    private function is_excluded_page_path(WP_REST_Request $request): bool {
+        $settings = bbpa_get_settings();
+        if (empty($settings['excluded_paths'])) {
+            return false;
         }
 
-        if (!empty($settings['respect_dnt_gpc'])) {
-            $dnt = $request->get_header('DNT');
-            if ($dnt !== null && (string) $dnt === '1') {
-                return 'dnt_enabled';
-            }
+        $page_path = $this->clean_page_path($request->get_param('page_path'));
 
-            $gpc = $request->get_header('Sec-GPC');
-            if ($gpc !== null && (string) $gpc === '1') {
-                return 'gpc_enabled';
-            }
+        return $page_path !== '' && bbpa_is_excluded_tracking_path($page_path, $settings);
+    }
+
+    /**
+     * Read a request parameter, falling back to its legacy camelCase alias.
+     *
+     * @param bool $empty_string_uses_alias Whether an empty string also falls back to the alias (otherwise only a
+     *                                      missing parameter does).
+     * @return mixed
+     */
+    private function get_param_with_legacy_alias(WP_REST_Request $request, string $name, string $alias, bool $empty_string_uses_alias) {
+        $value = $request->get_param($name);
+        if (($value === null || ($empty_string_uses_alias && $value === '')) && $request->get_param($alias) !== null) {
+            $value = $request->get_param($alias);
         }
 
-        return '';
+        return $value;
     }
 
 
@@ -336,6 +371,25 @@ class BBPA_Hit_Controller {
             return $now;
         }
 
+        /**
+         * Filter how far in the past a client timestamp_bucket is accepted, in seconds.
+         *
+         * The trackers send the current time (rounded down to 5 minutes) and never replay old hits, so older values
+         * come from a wrong client clock or a forged request. They are stored at the reception time instead, like
+         * timestamps more than one day in the future. Integrations that replay an offline queue can raise the limit.
+         *
+         * @param int $max_past_seconds Default one day.
+         */
+        $max_past_seconds = (int) apply_filters('bbpa_hit_max_past_seconds', DAY_IN_SECONDS);
+        if ($max_past_seconds > 0 && $timestamp < ($now - $max_past_seconds)) {
+            $this->log_debug('Hit timestamp_bucket older than the accepted window replaced by the reception time.', [
+                'timestamp_bucket' => $timestamp,
+                'max_past_seconds' => $max_past_seconds,
+            ]);
+
+            return $now;
+        }
+
         return $timestamp;
     }
 
@@ -352,21 +406,50 @@ class BBPA_Hit_Controller {
             return new WP_Error('bbpa_page_path_too_long', __('Page path exceeds maximum length.', 'bimbeau-privacy-analytics'));
         }
 
+        /**
+         * Filter whether a page path posted to /hits may be recorded.
+         *
+         * Each new path creates rows in several daily tables. Sites can restrict ingestion to their own routes
+         * (for example paths that resolve to content) to bound table growth from forged requests.
+         *
+         * @param bool            $allowed   Default true.
+         * @param string          $page_path Normalized page path.
+         * @param WP_REST_Request $request   Hit request.
+         */
+        if (!(bool) apply_filters('bbpa_hit_allowed_page_path', true, $page_path, $request)) {
+            return new WP_Error('bbpa_page_path_not_allowed', __('Invalid page path.', 'bimbeau-privacy-analytics'));
+        }
+
         $post_id = $request->get_param('post_id');
         $post_id = $post_id !== null ? absint($post_id) : null;
 
         $referrer_domain = $this->clean_referrer_domain($request->get_param('referrer_domain'));
-        if ($referrer_domain !== null && function_exists('bbpa_normalize_external_referrer_domain')) {
+        // Entry classification needs to know that the visitor navigated from another page of the
+        // site before the referrer is rewritten to Direct (internal) or scrubbed (essential scope).
+        // Only the site's own host is kept, never an external domain.
+        $internal_referrer_domain = '';
+        if (
+            $referrer_domain !== null
+            && bbpa_is_internal_referrer_domain($referrer_domain)
+            && !$this->exceeds_max_length($referrer_domain, self::MAX_REFERRER_DOMAIN_LENGTH)
+        ) {
+            $internal_referrer_domain = $referrer_domain;
+        }
+        if ($referrer_domain !== null) {
             $referrer_domain = bbpa_normalize_external_referrer_domain($referrer_domain);
         }
         if ($referrer_domain !== null && $this->exceeds_max_length($referrer_domain, self::MAX_REFERRER_DOMAIN_LENGTH)) {
             return new WP_Error('bbpa_referrer_domain_too_long', __('Referrer domain exceeds maximum length.', 'bimbeau-privacy-analytics'));
         }
 
+        // The User-Agent is always checked for crawlers: trackers always send a viewport-based
+        // device class, so JavaScript-rendering bots would otherwise be counted as humans.
+        $user_agent = sanitize_text_field((string) $request->get_header('User-Agent'));
         $device_class = $this->clean_device_class($request->get_param('device_class'));
-        if ($device_class === '') {
-            $user_agent = sanitize_text_field((string) $request->get_header('User-Agent'));
-            $device_class = $this->detect_device_class_from_user_agent($user_agent);
+        if (bbpa_is_bot_user_agent($user_agent)) {
+            $device_class = 'bot';
+        } elseif ($device_class === '') {
+            $device_class = bbpa_detect_device_class_from_user_agent($user_agent);
         }
 
         $timestamp_bucket = $this->normalize_timestamp_bucket($request->get_param('timestamp_bucket'));
@@ -374,11 +457,7 @@ class BBPA_Hit_Controller {
             return new WP_Error('bbpa_invalid_timestamp_bucket', __('Invalid timestamp bucket.', 'bimbeau-privacy-analytics'));
         }
 
-        $visit_id_param = $request->get_param('visit_id');
-        if (($visit_id_param === null || $visit_id_param === '') && $request->get_param('visitId') !== null) {
-            $visit_id_param = $request->get_param('visitId');
-        }
-        $visit_id = $this->clean_visit_id($visit_id_param);
+        $visit_id = $this->clean_visit_id($this->get_param_with_legacy_alias($request, 'visit_id', 'visitId', true));
         $client_provided_visit_id = ($visit_id !== '');
         if ($visit_id === false) {
             return new WP_Error('bbpa_invalid_visit_id', __('Invalid visit identifier.', 'bimbeau-privacy-analytics'));
@@ -403,7 +482,6 @@ class BBPA_Hit_Controller {
         if (
             $visit_id === ''
             && ($tracker_scope === 'base' || $tracker_scope === '')
-            && function_exists('bbpa_get_visit_identifier')
         ) {
             $visit_id = bbpa_get_visit_identifier($timestamp_bucket);
 
@@ -417,11 +495,9 @@ class BBPA_Hit_Controller {
         $active_ms_delta = absint($request->get_param('active_ms_delta'));
         $active_ms_delta = min($active_ms_delta, self::MAX_ACTIVE_MS_DELTA_PER_PING);
         $event_name = $this->clean_event_name($request->get_param('event_name'));
-        $granularity_enrichment_param = $request->get_param('granularity_enrichment');
-        if ($granularity_enrichment_param === null && $request->get_param('granularityEnrichment') !== null) {
-            $granularity_enrichment_param = $request->get_param('granularityEnrichment');
-        }
-        $granularity_enrichment = rest_sanitize_boolean($granularity_enrichment_param);
+        $granularity_enrichment = rest_sanitize_boolean(
+            $this->get_param_with_legacy_alias($request, 'granularity_enrichment', 'granularityEnrichment', false)
+        );
         // Legacy alias kept for backward compatibility (deprecated: use granularity_enrichment).
         $upgrade_existing_hit = rest_sanitize_boolean($request->get_param('upgrade_existing_hit'));
         if (!$granularity_enrichment && $upgrade_existing_hit) {
@@ -444,6 +520,7 @@ class BBPA_Hit_Controller {
             'page_path' => $page_path,
             'post_id' => $post_id ?: null,
             'referrer_domain' => $referrer_domain,
+            'internal_referrer_domain' => $internal_referrer_domain,
             'device_class' => $device_class,
             'timestamp_bucket' => $timestamp_bucket,
             'visit_id' => $visit_id,
@@ -551,7 +628,7 @@ class BBPA_Hit_Controller {
             return $this->advanced_stats_enabled;
         }
 
-        $settings = function_exists('bbpa_get_settings') ? bbpa_get_settings() : [];
+        $settings = bbpa_get_settings();
         $this->advanced_stats_enabled = !isset($settings['advanced_stats_enabled'])
             || rest_sanitize_boolean($settings['advanced_stats_enabled']);
 
@@ -565,12 +642,7 @@ class BBPA_Hit_Controller {
      * server-side fallbacks, User-Agent derived metadata, or IP geolocation.
      */
     private function normalize_tracker_scope(WP_REST_Request $request): string {
-        $tracker_scope_param = $request->get_param('tracker_scope');
-        if (($tracker_scope_param === null || $tracker_scope_param === '') && $request->get_param('trackerScope') !== null) {
-            $tracker_scope_param = $request->get_param('trackerScope');
-        }
-
-        $tracker_scope = sanitize_key((string) $tracker_scope_param);
+        $tracker_scope = sanitize_key((string) $this->get_param_with_legacy_alias($request, 'tracker_scope', 'trackerScope', true));
         if ($tracker_scope === 'essential') {
             return 'base';
         }
@@ -644,12 +716,9 @@ class BBPA_Hit_Controller {
             return false;
         }
 
-        $granularity_enrichment_param = $request->get_param('granularity_enrichment');
-        if ($granularity_enrichment_param === null && $request->get_param('granularityEnrichment') !== null) {
-            $granularity_enrichment_param = $request->get_param('granularityEnrichment');
-        }
-
-        $granularity_enrichment = rest_sanitize_boolean($granularity_enrichment_param);
+        $granularity_enrichment = rest_sanitize_boolean(
+            $this->get_param_with_legacy_alias($request, 'granularity_enrichment', 'granularityEnrichment', false)
+        );
         $upgrade_existing_hit = rest_sanitize_boolean($request->get_param('upgrade_existing_hit'));
 
         return $granularity_enrichment || $upgrade_existing_hit;
@@ -657,23 +726,6 @@ class BBPA_Hit_Controller {
 
     private function has_enriched_identifier(array $hit): bool {
         return !empty($hit['visit_id']) || !empty($hit['visitor_id']);
-    }
-
-    private function visitor_row_exists(string $visitor_id): bool {
-        global $wpdb;
-
-        if ($visitor_id === '') {
-            return false;
-        }
-
-        $table = bbpa_resolve_sql_table('bbpa_visitors');
-        if ($table === null) {
-            return false;
-        }
-
-        return (int) $wpdb->get_var(
-            $wpdb->prepare("SELECT COUNT(*) FROM `{$table}` WHERE visitor_id = %s", $visitor_id)
-        ) > 0;
     }
 
     /**
@@ -794,8 +846,9 @@ class BBPA_Hit_Controller {
 
         $settings = bbpa_get_settings();
 
-        if (function_exists('bbpa_is_frontend_collection_context') && !bbpa_is_frontend_collection_context($settings, true)) {
-            return 'non_front_context';
+        if (!bbpa_is_frontend_collection_context($settings, true)) {
+            // Outside a collection context, keep the path without its query string (never a reason code).
+            return $path;
         }
         $query_args = [];
         wp_parse_str($query, $query_args);
@@ -803,29 +856,16 @@ class BBPA_Hit_Controller {
             return $path;
         }
 
-        $sanitized_args = [];
-        foreach ($query_args as $key => $value) {
-            $key = sanitize_key($key);
-            if ($key === '') {
-                continue;
-            }
-
-            if (is_array($value)) {
-                $value = reset($value);
-            }
-
-            $sanitized_args[$key] = sanitize_text_field((string) $value);
-        }
+        // Unlike server-side request tracking (bbpa_get_request_path()), the /hits route keeps the path case and
+        // applies the query allowlist only when url_strip_query is enabled, so stored page paths do not change.
+        $sanitized_args = bbpa_sanitize_tracking_query_args($query_args);
 
         $strip_query = !empty($settings['url_strip_query']);
         if ($strip_query) {
-            $allowlist = $settings['url_query_allowlist'] ?? [];
-            if ($allowlist) {
-                $allowlist = array_fill_keys($allowlist, true);
-                $sanitized_args = array_intersect_key($sanitized_args, $allowlist);
-            } else {
-                $sanitized_args = [];
-            }
+            $sanitized_args = bbpa_filter_tracking_query_args_by_allowlist(
+                $sanitized_args,
+                $settings['url_query_allowlist'] ?? []
+            );
 
             if ($path === '/wp-admin/admin.php' && isset($query_args['page'])) {
                 $admin_page = sanitize_key((string) $query_args['page']);
@@ -852,22 +892,12 @@ class BBPA_Hit_Controller {
             return null;
         }
 
-        $referrer_domain = trim($referrer_domain);
-        if ($referrer_domain === '') {
+        $host = bbpa_extract_referrer_host($referrer_domain);
+        if ($host === '') {
             return null;
         }
 
-        $candidate = $referrer_domain;
-        if (!str_contains($candidate, '://')) {
-            $candidate = 'https://' . $candidate;
-        }
-
-        $parsed = wp_parse_url($candidate);
-        if (empty($parsed['host'])) {
-            return null;
-        }
-
-        return bbpa_lowercase(sanitize_text_field($parsed['host']));
+        return bbpa_lowercase(sanitize_text_field($host));
     }
 
     /**
@@ -889,27 +919,6 @@ class BBPA_Hit_Controller {
         return in_array($device_class, $allowed, true) ? $device_class : '';
     }
 
-
-    private function detect_device_class_from_user_agent(string $user_agent): string {
-        $normalized_user_agent = strtolower($user_agent);
-        if ($normalized_user_agent === '') {
-            return 'unknown';
-        }
-
-        if (preg_match('/bot|crawl|spider|slurp|bingpreview|headless/i', $normalized_user_agent) === 1) {
-            return 'bot';
-        }
-
-        if (preg_match('/ipad|tablet|kindle|silk|playbook/i', $normalized_user_agent) === 1) {
-            return 'tablet';
-        }
-
-        if (preg_match('/mobile|iphone|android|phone|opera mini|iemobile/i', $normalized_user_agent) === 1) {
-            return 'mobile';
-        }
-
-        return 'desktop';
-    }
 
     /**
      * Validate a client-side visit identifier.
@@ -958,7 +967,7 @@ class BBPA_Hit_Controller {
             );
         }
 
-        if ($granularity === 'base' && function_exists('bbpa_get_visit_identifier')) {
+        if ($granularity === 'base') {
             return sanitize_text_field((string) bbpa_get_visit_identifier($timestamp_bucket));
         }
 
@@ -1039,13 +1048,7 @@ class BBPA_Hit_Controller {
      * Determine whether plugin debug mode is enabled.
      */
     private function is_debug_mode_enabled(): bool {
-        if (function_exists('bbpa_is_debug_mode_enabled')) {
-            return bbpa_is_debug_mode_enabled();
-        }
-
-        $settings = function_exists('bbpa_get_settings') ? bbpa_get_settings() : [];
-
-        return !empty($settings['debug_enabled']);
+        return bbpa_is_debug_mode_enabled();
     }
 
     /**
@@ -1183,11 +1186,19 @@ class BBPA_Hit_Controller {
                 return false;
             }
 
-            $dedupe_marker = md5(implode('|', [
+            $marker_parts = [
                 (string) $timestamp,
                 $visit_id,
                 $idempotency_key,
-            ]));
+            ];
+            if ($idempotency_key === '') {
+                // Without an idempotency key, distinct pages and events of one visit in the same 5-minute bucket must
+                // not collapse into one. The marker is unchanged when the key is sent (official trackers).
+                $marker_parts[] = isset($hit['page_path']) ? (string) $hit['page_path'] : '';
+                $marker_parts[] = isset($hit['event_name']) ? (string) $hit['event_name'] : '';
+            }
+
+            $dedupe_marker = md5(implode('|', $marker_parts));
         }
 
         $cache_key = 'bbpa_dedupe_' . $dedupe_marker;
@@ -1239,6 +1250,7 @@ class BBPA_Hit_Controller {
             $base_hit = [
                 'page_path' => $hit['page_path'] ?? '',
                 'referrer_domain' => $hit['referrer_domain'] ?? '',
+                'internal_referrer_domain' => $hit['internal_referrer_domain'] ?? '',
                 'device_class' => $hit['device_class'] ?? '',
                 'timestamp_bucket' => $hit['timestamp_bucket'] ?? 0,
                 'active_ms_delta' => $hit['active_ms_delta'] ?? 0,
@@ -1249,7 +1261,7 @@ class BBPA_Hit_Controller {
                 'idempotency_key' => $hit['idempotency_key'] ?? '',
             ];
             bbpa_store_aggregate_hit($base_hit, $utm_params);
-            if ($is_page_view_event && function_exists('bbpa_remember_visit_attribution')) {
+            if ($is_page_view_event) {
                 bbpa_remember_visit_attribution($hit, $utm_params);
             }
             $this->log_debug('Aggregate hit persisted.', [
@@ -1268,7 +1280,7 @@ class BBPA_Hit_Controller {
                     'country_code' => (string) ($hit['country_code'] ?? ''),
                 ]);
             }
-        } elseif ($is_enriched_event_upgrade) {
+        } elseif ($is_enriched_event_upgrade && !$is_bot_hit) {
             if ($is_enriched_hit) {
                 bbpa_store_geo_aggregate_hit($hit);
             }
@@ -1290,7 +1302,9 @@ class BBPA_Hit_Controller {
             $visitor_write_succeeded = !empty($visitor_store_result['stored']);
             $is_new_visitor = !empty($visitor_store_result['is_new_visitor']);
             $is_existing_hit_enrichment = $this->is_existing_hit_enrichment($hit);
-            if ($is_new_visitor && !$is_existing_hit_enrichment) {
+            // Bot visitor rows stay available for the bot visitors filter, but they must
+            // not increment the human visit and visitor aggregates.
+            if ($is_new_visitor && !$is_existing_hit_enrichment && !$is_bot_hit) {
                 $date_bucket = wp_date('Y-m-d', absint($hit['timestamp_bucket'] ?? current_time('timestamp')));
                 bbpa_increment_visits_daily(
                     $date_bucket,
@@ -1352,21 +1366,9 @@ class BBPA_Hit_Controller {
             return;
         }
 
-        $hits = get_option('bbpa_hits', []);
-        if (!is_array($hits)) {
-            $hits = [];
-        }
-
         $hit['aggregated'] = true;
         $hit['aggregated_at'] = current_time('timestamp');
-        $hits[] = $hit;
-
-        $max_hits = apply_filters('bbpa_max_hits', 1000);
-        if (count($hits) > $max_hits) {
-            $hits = array_slice($hits, -$max_hits);
-        }
-
-        update_option('bbpa_hits', $hits, false);
+        bbpa_append_hit_log_row('raw', $hit);
         $raw_enriched_log_written = true;
 
         $this->maybe_persist_enriched_granularity(
@@ -1448,11 +1450,6 @@ class BBPA_Hit_Controller {
 
         $granularity = (($hit['granularity'] ?? 'base') === 'enriched') ? 'enriched' : 'base';
 
-        $realtime_hits = get_option('bbpa_realtime_visitors', []);
-        if (!is_array($realtime_hits)) {
-            $realtime_hits = [];
-        }
-
         $row = [
             'timestamp_bucket' => $timestamp_bucket,
             'granularity' => $granularity,
@@ -1480,7 +1477,7 @@ class BBPA_Hit_Controller {
                 $row['visit_id'] = $visit_id;
             }
 
-            $page_path = isset($hit['page_path']) ? sanitize_text_field((string) $hit['page_path']) : '';
+            $page_path = isset($hit['page_path']) ? bbpa_sanitize_page_path_value((string) $hit['page_path']) : '';
             if ($page_path !== '') {
                 $row['page_path'] = $page_path;
             }
@@ -1497,14 +1494,7 @@ class BBPA_Hit_Controller {
             }
         }
 
-        $realtime_hits[] = $row;
-
-        $max_hits = apply_filters('bbpa_max_hits', 1000);
-        if (count($realtime_hits) > $max_hits) {
-            $realtime_hits = array_slice($realtime_hits, -$max_hits);
-        }
-
-        return update_option('bbpa_realtime_visitors', $realtime_hits, false) !== false;
+        return bbpa_append_hit_log_row('realtime', $row);
     }
 
 
@@ -1577,7 +1567,7 @@ class BBPA_Hit_Controller {
         }
         if (!isset($visitor_hit['source_category']) || (string) $visitor_hit['source_category'] === '') {
             $visitor_hit['source_category'] = (string) ($existing_context['source_category'] ?? '');
-            if ((string) $visitor_hit['source_category'] === '' && function_exists('bbpa_get_source_category_from_tracking_context')) {
+            if ((string) $visitor_hit['source_category'] === '') {
                 $context_url = (string) ($existing_context['page_path'] ?? $visitor_hit['page_path'] ?? '');
                 $utm_params = $this->extract_utm_params($context_url, $visitor_hit);
                 $visitor_hit['source_category'] = bbpa_get_source_category_from_tracking_context(
@@ -1592,7 +1582,9 @@ class BBPA_Hit_Controller {
         if (absint($visitor_hit['timestamp_bucket'] ?? 0) <= 0) {
             $visitor_hit['timestamp_bucket'] = absint($existing_context['timestamp_bucket'] ?? 0);
         }
-        $visitor_exists = $this->visitor_row_exists((string) ($visitor_hit['visitor_id'] ?? ''));
+        $visitor_exists = bbpa_visitor_row_exists((string) ($visitor_hit['visitor_id'] ?? ''));
+        $creates_upgraded_visitor_row = false;
+        $base_visitor_id = '';
         if (($visitor_hit['event_name'] ?? '') === 'page_view') {
             if ($has_stored_base_context && $visitor_exists) {
                 $visitor_hit['event_name'] = 'enrichment_update';
@@ -1601,9 +1593,32 @@ class BBPA_Hit_Controller {
             $visitor_hit['upgrade_existing_hit'] = true;
             if (!$visitor_exists) {
                 $visitor_hit['event_name'] = 'page_view';
+                $base_visitor_id = $has_stored_base_context ? (string) ($existing_context['visitor_id'] ?? '') : '';
+                $creates_upgraded_visitor_row = $base_visitor_id !== ''
+                    && $base_visitor_id !== (string) ($visitor_hit['visitor_id'] ?? '')
+                    && bbpa_visitor_row_exists($base_visitor_id);
             }
         }
-        $visitor_store_result = bbpa_store_visitor_hit_with_outcome($visitor_hit);
+        if ($creates_upgraded_visitor_row) {
+            // The stored base hit already counted this page view and its visitor (under the identity it had before
+            // consent). Writing the enriched visitor row without a daily activity row keeps the unique visitor count
+            // at one.
+            $visitor_write_outcome = bbpa_write_visitor_hit($visitor_hit);
+            if (!empty($visitor_write_outcome['stored'])) {
+                // Carry the consented details (country, enriched flag, Pro city through the activity hook) to the
+                // base visitor's activity row of the day; a non page-view event adds no page view to it.
+                bbpa_upsert_visitor_activity_daily(array_merge($visitor_hit, [
+                    'visitor_id' => $base_visitor_id,
+                    'event_name' => 'enrichment_update',
+                ]));
+            }
+            $visitor_store_result = [
+                'stored' => !empty($visitor_write_outcome['stored']),
+                'is_new_visitor' => !empty($visitor_write_outcome['stored']) && !empty($visitor_write_outcome['inserted']),
+            ];
+        } else {
+            $visitor_store_result = bbpa_store_visitor_hit_with_outcome($visitor_hit);
+        }
         $visitor_write_succeeded = !empty($visitor_store_result['stored']);
         $is_new_visitor = !empty($visitor_store_result['is_new_visitor']);
         if ($is_new_visitor) {
@@ -1634,51 +1649,24 @@ class BBPA_Hit_Controller {
         $merged = false;
 
         if ($raw_logs_enabled) {
-            $hits = get_option('bbpa_hits', []);
-            if (is_array($hits) && $hits !== []) {
-                $candidate_keys = [
+            $changes = [
+                'enriched_upgrade' => true,
+                'enriched_upgrade_at' => current_time('timestamp'),
+            ];
+            foreach (['visit_id', 'visitor_id', 'browser_version', 'screen_resolution'] as $field) {
+                if (!empty($hit[$field])) {
+                    $changes[$field] = sanitize_text_field((string) $hit[$field]);
+                }
+            }
+
+            $merged = bbpa_merge_raw_log_row(
+                [
                     'page_path' => (string) ($existing_context['page_path'] ?? ''),
                     'timestamp_bucket' => absint($existing_context['timestamp_bucket'] ?? 0),
                     'device_class' => (string) ($existing_context['device_class'] ?? ''),
-                ];
-
-                foreach ($hits as &$stored_hit) {
-                    if (!is_array($stored_hit)) {
-                        continue;
-                    }
-
-                    if (
-                        ((string) ($stored_hit['page_path'] ?? '')) !== $candidate_keys['page_path']
-                        || absint($stored_hit['timestamp_bucket'] ?? 0) !== $candidate_keys['timestamp_bucket']
-                        || ((string) ($stored_hit['device_class'] ?? '')) !== $candidate_keys['device_class']
-                    ) {
-                        continue;
-                    }
-
-                    $stored_hit['enriched_upgrade'] = true;
-                    $stored_hit['enriched_upgrade_at'] = current_time('timestamp');
-                    if (!empty($hit['visit_id'])) {
-                        $stored_hit['visit_id'] = sanitize_text_field((string) $hit['visit_id']);
-                    }
-                    if (!empty($hit['visitor_id'])) {
-                        $stored_hit['visitor_id'] = sanitize_text_field((string) $hit['visitor_id']);
-                    }
-                    if (!empty($hit['browser_version'])) {
-                        $stored_hit['browser_version'] = sanitize_text_field((string) $hit['browser_version']);
-                    }
-                    if (!empty($hit['screen_resolution'])) {
-                        $stored_hit['screen_resolution'] = sanitize_text_field((string) $hit['screen_resolution']);
-                    }
-
-                    $merged = true;
-                    break;
-                }
-                unset($stored_hit);
-
-                if ($merged) {
-                    update_option('bbpa_hits', $hits, false);
-                }
-            }
+                ],
+                $changes
+            );
         }
 
         $upgrade_persisted = $visitor_write_succeeded || ($raw_logs_enabled && $merged);
@@ -1789,7 +1777,7 @@ class BBPA_Hit_Controller {
     private function extract_utm_params($page_path, array $hit = []): array {
         $settings = bbpa_get_settings();
 
-        if (function_exists('bbpa_is_frontend_collection_context') && !bbpa_is_frontend_collection_context($settings, true)) {
+        if (!bbpa_is_frontend_collection_context($settings, true)) {
             return [];
         }
 

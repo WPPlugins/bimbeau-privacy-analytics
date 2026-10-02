@@ -10,11 +10,11 @@
         "lang": "sv_SE",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
-      " (%s)": [
-        " (%s)"
+      "%1$dh %2$dm": [
+        "%1$dh %2$dm"
       ],
-      "%1$s at %2$s — %3$s: %4$s": [
-        "%1$s kl. %2$s — %3$s: %4$s"
+      "%1$dm %2$ds": [
+        "%1$dm %2$ds"
       ],
       "%1$s – %2$s": [
         "%1$s – %2$s"
@@ -28,8 +28,11 @@
       "%1$s%% share": [
         "%1$s%% andel"
       ],
-      "%1$s: %2$s visits%3$s": [
-        "%1$s: %2$s besök%3$s"
+      "%1$s: %2$s visits": [
+        "%1$s: %2$s besök"
+      ],
+      "%1$s: %2$s visits (approximate country area)": [
+        "%1$s: %2$s besök (ungefärligt landsområde)"
       ],
       "%1$s: %2$s, %3$s": [
         "%1$s: %2$s, %3$s"
@@ -40,11 +43,22 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s: Sidvisningar %2$s, besökare %3$s, tidigare sidvisningar %4$s, tidigare besökare %5$s"
       ],
+      "%ds": [
+        "%ds"
+      ],
+      "%s MB": [
+        "%s MB"
+      ],
       "%s Visitor": [
+        "%s besökare",
         "%s besökare"
       ],
-      "%s Visitors": [
-        "%s besökare"
+      "%s item": [
+        "%s objekt",
+        "%s objekt"
+      ],
+      "%s label": [
+        "Etikett (%s)"
       ],
       "%s of total visitors": [
         "%s av totala besök"
@@ -52,6 +66,10 @@
       "%s page view": [
         "%s sidvisning",
         "%s sidvisningar"
+      ],
+      "%s visitor": [
+        "%s besökare",
+        "%s besökare"
       ],
       "%s visitors": [
         "%s besökare"
@@ -100,6 +118,9 @@
       ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "En CMP hanterar cookie-samtycke på din webbplats. Den visar cookie-bannern, lagrar besökarens val och tillåter eller blockerar analysskript baserat på samtycke."
+      ],
+      "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
+        "En licensnyckel är sparad. Lämna fältet tomt för att behålla den eller ange en ny nyckel för att ersätta den."
       ],
       "AI Assistants": [
         "AI-assistenter"
@@ -209,8 +230,8 @@
       "Avg. time on page:": [
         "Genomsnittlig tid på sida:"
       ],
-      "Based on %1$d identified page views, representing %2$d%% of %3$d tracked page views.": [
-        "Baserat på %1$d identifierade sidvisningar, vilket motsvarar %2$d%% av %3$d spårade sidvisningar."
+      "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
+        "Baserat på %1$s sidvisningar från de %2$s mest aktiva besökarna, av totalt %3$s besökare i det valda intervallet."
       ],
       "Based on %s tracked page views in the selected range.": [
         "Baserat på %s spårade sidvisningar i det valda intervallet."
@@ -236,6 +257,9 @@
       "Block the advanced stats script until Statistics / Analytics consent is given.": [
         "Blockera skriptet för avancerad statistik tills samtycke till statistik/analys har getts."
       ],
+      "Bot": [
+        "Bot"
+      ],
       "Browser": [
         "Webbläsare"
       ],
@@ -244,12 +268,6 @@
       ],
       "Browser version": [
         "Webbläsarversion"
-      ],
-      "Browser versions": [
-        "Webbläsarversioner"
-      ],
-      "Browsers": [
-        "Webbläsare"
       ],
       "CMP markers": [
         "CMP-markörer"
@@ -410,11 +428,11 @@
       "Device": [
         "Enhet"
       ],
-      "Device details": [
-        "Enhetsinformation"
-      ],
       "Device page views": [
         "Sidvisningar per enhet"
+      ],
+      "Device type": [
+        "Enhetstyp"
       ],
       "Device usage breakdown": [
         "Fördelning av enhetsanvändning"
@@ -430,6 +448,9 @@
       ],
       "Display": [
         "Visa"
+      ],
+      "Display format": [
+        "Visningsformat"
       ],
       "Display referrer favicons": [
         "Visa hänvisningsfavikoner"
@@ -473,8 +494,14 @@
       "Endpoint:": [
         "Endpoint:"
       ],
+      "Engagement time": [
+        "Engagemangstid"
+      ],
       "Enriched tracker diagnostic": [
         "Diagnostik för utökad spårning"
+      ],
+      "Enter page paths such as %s, not full web addresses.": [
+        "Ange sid-sökvägar som %s, inte fullständiga webbadresser."
       ],
       "Enter the MaxMind credentials": [
         "Ange MaxMind-uppgifter"
@@ -541,6 +568,9 @@
       ],
       "Examples:": [
         "Exempel:"
+      ],
+      "Excluded paths": [
+        "Exkluderade sökvägar"
       ],
       "Exclusions": [
         "Exkluderingar"
@@ -653,20 +683,23 @@
       "Installed": [
         "Installerad"
       ],
+      "Interactions": [
+        "Interaktioner"
+      ],
       "Internal searches": [
         "Interna sökningar"
       ],
-      "Keep report details for %(days)s days": [
-        "Keep report details for %(days)s days"
+      "Keep report details for %d days": [
+        "Keep report details for %d days"
       ],
-      "Keep report details for %(years)s years": [
-        "Keep report details for %(years)s years"
+      "Keep report details for %d years": [
+        "Keep report details for %d years"
       ],
       "Keep report details for 1 year": [
         "Keep report details for 1 year"
       ],
-      "Keep totals for %(years)s years": [
-        "Keep totals for %(years)s years"
+      "Keep totals for %d years": [
+        "Keep totals for %d years"
       ],
       "Keep totals for 1 year": [
         "Keep totals for 1 year"
@@ -698,8 +731,8 @@
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "Endast begränsad målgruppsstatistik. Inga annonser, ingen spårning mellan webbplatser och ingen återanvändning av tredje part."
       ],
-      "Loading": [
-        "Laddar"
+      "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
+        "Listade sidor räknas inte längre efter att du har sparat. Statistik som redan har registrerats ändras inte."
       ],
       "Loading KPIs…": [
         "Laddar KPI:er…"
@@ -712,9 +745,6 @@
       ],
       "Loading device breakdown…": [
         "Laddar enhetsfördelning…"
-      ],
-      "Loading device details…": [
-        "Laddar enhetsinformation…"
       ],
       "Loading error.": [
         "Laddningsfel."
@@ -745,6 +775,9 @@
       ],
       "Local GeoLite database — recommended": [
         "Lokal GeoLite-databas (standard)"
+      ],
+      "Location": [
+        "Plats"
       ],
       "Location reports are unavailable until the local GeoIP database has been downloaded. Download it from the Geolocation settings page.": [
         "Platsrapporter är inte tillgängliga förrän den lokala GeoIP-databasen har laddats ner. Ladda ner den från sidan med inställningar för geolokalisering."
@@ -793,6 +826,9 @@
       ],
       "Missing admin configuration.": [
         "Admin-konfiguration saknas."
+      ],
+      "Mobile": [
+        "Mobil"
       ],
       "Mon": [
         "Mån"
@@ -848,9 +884,6 @@
       "No device data available.": [
         "Ingen enhetsdata tillgänglig."
       ],
-      "No device details available.": [
-        "Ingen enhetsinformation tillgänglig."
-      ],
       "No device usage available.": [
         "Ingen enhetsanvändning tillgänglig."
       ],
@@ -871,9 +904,6 @@
       ],
       "No hourly details available for this page.": [
         "Inga timvisa detaljer är tillgängliga för den här sidan."
-      ],
-      "No identified data is available for this period.": [
-        "Ingen data är tillgänglig för den här perioden."
       ],
       "No missing pages available.": [
         "Inga saknade sidor tillgängliga."
@@ -917,6 +947,9 @@
       "Numeric Account ID used for MaxMind API requests.": [
         "Numeriskt konto-ID som används för MaxMind API-förfrågningar."
       ],
+      "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
+        "En sid-sökväg per rad, till exempel %1$s. Versaler och gemener, ett avslutande snedstreck och frågesträngen ignoreras. Det finns inga jokertecken: %1$s exkluderar inte %2$s."
+      ],
       "Open": [
         "Öppna"
       ],
@@ -930,9 +963,6 @@
         "Öppna rad"
       ],
       "Operating system": [
-        "Operativsystem"
-      ],
-      "Operating systems": [
         "Operativsystem"
       ],
       "Operational": [
@@ -953,8 +983,8 @@
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Andra inställningar använder de rekommenderade standardinställningarna och kan ändras senare från BimBeau Privacy Analytics-inställningarna."
       ],
-      "Page": [
-        "Sida"
+      "Page %1$d of %2$d": [
+        "Sida %1$d av %2$d"
       ],
       "Page views": [
         "Sidvisningar"
@@ -1064,6 +1094,9 @@
       "Referring sites": [
         "Hänvisande webbplatser"
       ],
+      "Reliable counting": [
+        "Tillförlitlig räkning"
+      ],
       "Reload page": [
         "Geolokalisering"
       ],
@@ -1072,6 +1105,9 @@
       ],
       "Remove query parameters from tracked URLs.": [
         "Ta bort frågeparametrar från spårade URL:er."
+      ],
+      "Remove the saved license key": [
+        "Ta bort den sparade licensnyckeln"
       ],
       "Report details retention": [
         "Lagring av rapportdetaljer"
@@ -1121,8 +1157,8 @@
       "Run diagnostic": [
         "Kör diagnostik"
       ],
-      "Run every %(days)s days": [
-        "Kör var %(days)s:e dag"
+      "Run every %d days": [
+        "Kör var %d:e dag"
       ],
       "Run every day": [
         "Kör varje dag"
@@ -1144,9 +1180,6 @@
       ],
       "Save settings": [
         "Spara inställningar"
-      ],
-      "Screen resolutions": [
-        "Skärmupplösningar"
       ],
       "Script ID:": [
         "Skript-ID:"
@@ -1205,8 +1238,8 @@
       "Status": [
         "Status"
       ],
-      "Step": [
-        "Steg"
+      "Step %1$d of %2$d": [
+        "Steg %1$d av %2$d"
       ],
       "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal.": [
         "Stoppa mätning när besökarens webbläsare skickar en Do Not Track- eller Global Privacy Control-signal."
@@ -1217,8 +1250,8 @@
       "Sunday": [
         "Söndag"
       ],
-      "Table": [
-        "Tabell"
+      "Table: %s": [
+        "Tabell: %s"
       ],
       "Table: Acquisition channels": [
         "Tabell: Besökare"
@@ -1292,8 +1325,8 @@
       "Today": [
         "I dag"
       ],
-      "Toggle sort order": [
-        "Växla sorteringsordning"
+      "Toggle sort order: %s": [
+        "Växla sorteringsordning: %s"
       ],
       "Top 404s": [
         "Topp 404:or"
@@ -1379,10 +1412,14 @@
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
       ],
+      "Visit journey": [
+        "Besöksflöde"
+      ],
       "Visit measurement": [
         "Besöksmätning"
       ],
       "Visitor": [
+        "Besökare",
         "Besökare"
       ],
       "Visitor ID hash": [
@@ -1457,38 +1494,11 @@
       "Zoom out map": [
         "Zooma ut kartan"
       ],
-      "approximate country area": [
-        "ungefärligt landsområde"
-      ],
-      "items": [
-        "objekt"
-      ],
-      "label": [
-        "etikett"
-      ],
-      "of": [
-        "av"
-      ],
-      "of 4": [
-        "av 4"
-      ],
-      "page view": [
-        "sidvisning",
-        "sidvisningar"
-      ],
       "unknown endpoint": [
         "okänd endpoint"
       ],
       "unknown status": [
         "okänd status"
-      ],
-      "view": [
-        "visning",
-        "visningar"
-      ],
-      "visitor": [
-        "besökare",
-        "besökare"
       ]
     }
   }

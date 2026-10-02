@@ -10,11 +10,11 @@
         "lang": "nl_NL",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
-      " (%s)": [
-        " (%s)"
+      "%1$dh %2$dm": [
+        "%1$du %2$dm"
       ],
-      "%1$s at %2$s — %3$s: %4$s": [
-        "%1$s om %2$s — %3$s: %4$s"
+      "%1$dm %2$ds": [
+        "%1$dm %2$ds"
       ],
       "%1$s – %2$s": [
         "%1$s – %2$s"
@@ -28,8 +28,11 @@
       "%1$s%% share": [
         "%1$s%% aandeel"
       ],
-      "%1$s: %2$s visits%3$s": [
-        "%1$s: %2$s bezoeken%3$s"
+      "%1$s: %2$s visits": [
+        "%1$s: %2$s bezoeken"
+      ],
+      "%1$s: %2$s visits (approximate country area)": [
+        "%1$s: %2$s bezoeken (geschat landgebied)"
       ],
       "%1$s: %2$s, %3$s": [
         "%1$s: %2$s, %3$s"
@@ -40,11 +43,22 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s: Paginaweergaven %2$s, bezoekers %3$s, vorige paginaweergaven %4$s, vorige bezoekers %5$s"
       ],
-      "%s Visitor": [
-        "%s bezoeker"
+      "%ds": [
+        "%ds"
       ],
-      "%s Visitors": [
+      "%s MB": [
+        "%s MB"
+      ],
+      "%s Visitor": [
+        "%s bezoeker",
         "%s bezoekers"
+      ],
+      "%s item": [
+        "%s item",
+        "%s items"
+      ],
+      "%s label": [
+        "Label (%s)"
       ],
       "%s of total visitors": [
         "%s van alle bezoeken"
@@ -52,6 +66,10 @@
       "%s page view": [
         "%s paginaweergave",
         "%s paginaweergaven"
+      ],
+      "%s visitor": [
+        "%s bezoeker",
+        "%s bezoekers"
       ],
       "%s visitors": [
         "%s bezoekers"
@@ -100,6 +118,9 @@
       ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "Een CMP beheert cookietoestemming op uw website. Het toont de cookiebanner, bewaart bezoekerskeuzes en staat analytics-scripts toe of blokkeert ze op basis van toestemming."
+      ],
+      "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
+        "Er is een licentiesleutel opgeslagen. Laat dit veld leeg om deze te behouden of voer een nieuwe sleutel in om deze te vervangen."
       ],
       "AI Assistants": [
         "AI-assistenten"
@@ -209,8 +230,8 @@
       "Avg. time on page:": [
         "Gem. tijd op pagina:"
       ],
-      "Based on %1$d identified page views, representing %2$d%% of %3$d tracked page views.": [
-        "Gebaseerd op %1$d geïdentificeerde paginaweergaven, oftewel %2$d%% van %3$d bijgehouden paginaweergaven."
+      "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
+        "Gebaseerd op %1$s paginaweergaven van de %2$s actiefste bezoekers, van in totaal %3$s bezoekers in het geselecteerde bereik."
       ],
       "Based on %s tracked page views in the selected range.": [
         "Gebaseerd op %s gevolgde paginaweergaven in het geselecteerde bereik."
@@ -236,6 +257,9 @@
       "Block the advanced stats script until Statistics / Analytics consent is given.": [
         "Blokkeer het script voor geavanceerde statistieken totdat toestemming voor Statistieken / Analytics is gegeven."
       ],
+      "Bot": [
+        "Bot"
+      ],
       "Browser": [
         "Browser"
       ],
@@ -244,12 +268,6 @@
       ],
       "Browser version": [
         "Browserversie"
-      ],
-      "Browser versions": [
-        "Browserversies"
-      ],
-      "Browsers": [
-        "Browsers"
       ],
       "CMP markers": [
         "CMP-markeringen"
@@ -410,11 +428,11 @@
       "Device": [
         "Apparaat"
       ],
-      "Device details": [
-        "Apparaatdetails"
-      ],
       "Device page views": [
         "Paginaweergaven per apparaat"
+      ],
+      "Device type": [
+        "Apparaattype"
       ],
       "Device usage breakdown": [
         "Verdeling van apparaatgebruik"
@@ -430,6 +448,9 @@
       ],
       "Display": [
         "Weergeven"
+      ],
+      "Display format": [
+        "Weergaveformaat"
       ],
       "Display referrer favicons": [
         "Geef verwijzende favicons weer"
@@ -473,8 +494,14 @@
       "Endpoint:": [
         "Endpoint:"
       ],
+      "Engagement time": [
+        "Betrokkenheidstijd"
+      ],
       "Enriched tracker diagnostic": [
         "Diagnose van verrijkte tracking"
+      ],
+      "Enter page paths such as %s, not full web addresses.": [
+        "Voer paginapaden in zoals %s, geen volledige webadressen."
       ],
       "Enter the MaxMind credentials": [
         "Voer de MaxMind-inloggegevens in"
@@ -541,6 +568,9 @@
       ],
       "Examples:": [
         "Voorbeelden:"
+      ],
+      "Excluded paths": [
+        "Uitgesloten paden"
       ],
       "Exclusions": [
         "Uitsluitingen"
@@ -653,20 +683,23 @@
       "Installed": [
         "Geïnstalleerd"
       ],
+      "Interactions": [
+        "Interacties"
+      ],
       "Internal searches": [
         "Interne zoekopdrachten"
       ],
-      "Keep report details for %(days)s days": [
-        "Keep report details for %(days)s days"
+      "Keep report details for %d days": [
+        "Keep report details for %d days"
       ],
-      "Keep report details for %(years)s years": [
-        "Keep report details for %(years)s years"
+      "Keep report details for %d years": [
+        "Keep report details for %d years"
       ],
       "Keep report details for 1 year": [
         "Keep report details for 1 year"
       ],
-      "Keep totals for %(years)s years": [
-        "Keep totals for %(years)s years"
+      "Keep totals for %d years": [
+        "Keep totals for %d years"
       ],
       "Keep totals for 1 year": [
         "Keep totals for 1 year"
@@ -698,8 +731,8 @@
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "Alleen beperkte publieksstatistieken. Geen advertenties, geen cross-site tracking, geen hergebruik door derden."
       ],
-      "Loading": [
-        "Laden"
+      "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
+        "Vermelde pagina's worden na het opslaan niet meer geteld. Al vastgelegde statistieken veranderen niet."
       ],
       "Loading KPIs…": [
         "KPI's laden…"
@@ -712,9 +745,6 @@
       ],
       "Loading device breakdown…": [
         "Apparaatverdeling laden…"
-      ],
-      "Loading device details…": [
-        "Apparaatdetails laden…"
       ],
       "Loading error.": [
         "Fout bij laden."
@@ -745,6 +775,9 @@
       ],
       "Local GeoLite database — recommended": [
         "Lokale GeoLite-database (standaard)"
+      ],
+      "Location": [
+        "Locatie"
       ],
       "Location reports are unavailable until the local GeoIP database has been downloaded. Download it from the Geolocation settings page.": [
         "Locatierapporten zijn pas beschikbaar nadat de lokale GeoIP-database is gedownload. Download het van de pagina Geolocatie-instellingen."
@@ -793,6 +826,9 @@
       ],
       "Missing admin configuration.": [
         "Beheerconfiguratie ontbreekt."
+      ],
+      "Mobile": [
+        "Mobiel"
       ],
       "Mon": [
         "Ma"
@@ -848,9 +884,6 @@
       "No device data available.": [
         "Geen apparaatgegevens beschikbaar."
       ],
-      "No device details available.": [
-        "Geen apparaatdetails beschikbaar."
-      ],
       "No device usage available.": [
         "Geen apparaatgebruik beschikbaar."
       ],
@@ -871,9 +904,6 @@
       ],
       "No hourly details available for this page.": [
         "Geen uurlijkse details beschikbaar voor deze pagina."
-      ],
-      "No identified data is available for this period.": [
-        "Geen gegevens beschikbaar voor deze periode."
       ],
       "No missing pages available.": [
         "Geen ontbrekende pagina's beschikbaar."
@@ -917,6 +947,9 @@
       "Numeric Account ID used for MaxMind API requests.": [
         "Numeriek account-ID dat wordt gebruikt voor MaxMind API-verzoeken."
       ],
+      "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
+        "Eén paginapad per regel, bijvoorbeeld %1$s. Hoofdletters, een afsluitende schuine streep en de querystring worden genegeerd. Er zijn geen jokertekens: %1$s sluit %2$s niet uit."
+      ],
       "Open": [
         "Openen"
       ],
@@ -931,9 +964,6 @@
       ],
       "Operating system": [
         "Besturingssysteem"
-      ],
-      "Operating systems": [
-        "Besturingssystemen"
       ],
       "Operational": [
         "Operationeel"
@@ -953,8 +983,8 @@
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Andere instellingen gebruiken de aanbevolen standaardwaarden en kunnen later worden gewijzigd via de BimBeau Privacy Analytics-instellingen."
       ],
-      "Page": [
-        "Pagina"
+      "Page %1$d of %2$d": [
+        "Pagina %1$d van %2$d"
       ],
       "Page views": [
         "Paginaweergaven"
@@ -1064,6 +1094,9 @@
       "Referring sites": [
         "Verwijzende sites"
       ],
+      "Reliable counting": [
+        "Betrouwbare telling"
+      ],
       "Reload page": [
         "Geolocatie"
       ],
@@ -1072,6 +1105,9 @@
       ],
       "Remove query parameters from tracked URLs.": [
         "Verwijder queryparameters uit gevolgde URL's."
+      ],
+      "Remove the saved license key": [
+        "Opgeslagen licentiesleutel verwijderen"
       ],
       "Report details retention": [
         "Bewaartermijn rapportdetails"
@@ -1121,8 +1157,8 @@
       "Run diagnostic": [
         "Diagnose uitvoeren"
       ],
-      "Run every %(days)s days": [
-        "Elke %(days)s dagen uitvoeren"
+      "Run every %d days": [
+        "Elke %d dagen uitvoeren"
       ],
       "Run every day": [
         "Elke dag uitvoeren"
@@ -1144,9 +1180,6 @@
       ],
       "Save settings": [
         "Instellingen opslaan"
-      ],
-      "Screen resolutions": [
-        "Schermresoluties"
       ],
       "Script ID:": [
         "Script-ID:"
@@ -1205,8 +1238,8 @@
       "Status": [
         "Status"
       ],
-      "Step": [
-        "Stap"
+      "Step %1$d of %2$d": [
+        "Stap %1$d van %2$d"
       ],
       "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal.": [
         "Stop met meten wanneer de browser van de bezoeker een Do Not Track- of Global Privacy Control-signaal verzendt."
@@ -1217,8 +1250,8 @@
       "Sunday": [
         "Zondag"
       ],
-      "Table": [
-        "Tabel"
+      "Table: %s": [
+        "Tabel: %s"
       ],
       "Table: Acquisition channels": [
         "Tabel: bezoekers"
@@ -1292,8 +1325,8 @@
       "Today": [
         "Vandaag"
       ],
-      "Toggle sort order": [
-        "Sorteervolgorde wisselen"
+      "Toggle sort order: %s": [
+        "Sorteervolgorde wisselen: %s"
       ],
       "Top 404s": [
         "Top 404's"
@@ -1379,11 +1412,15 @@
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
       ],
+      "Visit journey": [
+        "Bezoekpad"
+      ],
       "Visit measurement": [
         "Bezoekmeting"
       ],
       "Visitor": [
-        "Bezoeker"
+        "Bezoeker",
+        "Bezoekers"
       ],
       "Visitor ID hash": [
         "Hash van bezoekers-ID"
@@ -1457,38 +1494,11 @@
       "Zoom out map": [
         "Uitzoomen op kaart"
       ],
-      "approximate country area": [
-        "geschat landgebied"
-      ],
-      "items": [
-        "items"
-      ],
-      "label": [
-        "label"
-      ],
-      "of": [
-        "van"
-      ],
-      "of 4": [
-        "van 4"
-      ],
-      "page view": [
-        "paginaweergave",
-        "paginaweergaven"
-      ],
       "unknown endpoint": [
         "onbekend endpoint"
       ],
       "unknown status": [
         "onbekende status"
-      ],
-      "view": [
-        "weergave",
-        "weergaven"
-      ],
-      "visitor": [
-        "bezoeker",
-        "bezoekers"
       ]
     }
   }

@@ -3,7 +3,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
 /**
  * Front-end tracking helpers for BimBeau Privacy Analytics.
@@ -22,10 +21,6 @@ function bbpa_tracking_upsert_counter(string $table_suffix, array $columns, arra
     $table = bbpa_resolve_sql_table($table_suffix);
     if ($table === null) {
         bbpa_safe_log('Storage', 'warning', 'SQL guard blocked unknown tracking table', ['table_suffix' => $table_suffix]);
-        return;
-    }
-
-    if (function_exists('bbpa_is_table_write_allowed') && !bbpa_is_table_write_allowed($table)) {
         return;
     }
 
@@ -56,16 +51,18 @@ function bbpa_tracking_upsert_counter(string $table_suffix, array $columns, arra
     $sql = "INSERT INTO `{$table}` (" . implode(', ', $validated_columns) . ') VALUES ('
         . implode(', ', $placeholders) . ') ON DUPLICATE KEY UPDATE ' . implode(', ', $updates);
 
+    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table from bbpa_resolve_sql_table(), columns validated above, values bound to placeholders.
     $prepared_sql = $wpdb->prepare($sql, ...$values);
     if ($prepared_sql === false) {
         bbpa_safe_log('Storage', 'error', 'Failed to prepare tracking UPSERT query', ['table_suffix' => $table_suffix]);
         return;
     }
 
+    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Prepared above.
     $wpdb->query($prepared_sql);
 
     if ($wpdb->last_error === '') {
-        bbpa_flush_admin_cache();
+        bbpa_flush_admin_cache_after_tracking_write();
     }
 }
 
@@ -129,8 +126,12 @@ function bbpa_track_request(): void
         return;
     }
 
-    $timestamp = current_time('timestamp');
+    $timestamp = time();
     $date_bucket = wp_date('Y-m-d', $timestamp);
+
+    if ((is_404() || is_search()) && bbpa_should_skip_server_request_tracking()) {
+        return;
+    }
 
     if (is_404()) {
         bbpa_increment_404s_daily($date_bucket, $path);
@@ -166,30 +167,47 @@ function bbpa_track_request(): void
  */
 function bbpa_should_skip_tracking(array $settings): bool
 {
+    $dnt = isset($_SERVER['HTTP_DNT']) ? bbpa_request_get_string($_SERVER, 'HTTP_DNT') : null;
+    $gpc = isset($_SERVER['HTTP_SEC_GPC']) ? bbpa_request_get_string($_SERVER, 'HTTP_SEC_GPC') : null;
+
+    return bbpa_get_tracking_privacy_skip_reason($settings, $dnt, $gpc) !== '';
+}
+
+/**
+ * Apply the role exclusion and Do Not Track / Global Privacy Control rules shared by every collection path.
+ *
+ * Used by server-side request tracking (headers read from `$_SERVER`) and by the `/hits` route (headers read
+ * from the REST request), so both apply the same rules in the same order.
+ *
+ * @param array<string, mixed> $settings Plugin settings (`excluded_roles`, `respect_dnt_gpc`).
+ * @param mixed                $dnt      `DNT` request header value, null when absent.
+ * @param mixed                $gpc      `Sec-GPC` request header value, null when absent.
+ * @return string `excluded_role`, `dnt_enabled`, `gpc_enabled`, or an empty string when tracking may proceed.
+ */
+function bbpa_get_tracking_privacy_skip_reason(array $settings, $dnt = null, $gpc = null): string
+{
     if (!empty($settings['excluded_roles']) && is_user_logged_in()) {
         $user = wp_get_current_user();
         if (!empty($user->roles)) {
             foreach ($user->roles as $role) {
                 if (in_array($role, $settings['excluded_roles'], true)) {
-                    return true;
+                    return 'excluded_role';
                 }
             }
         }
     }
 
     if (!empty($settings['respect_dnt_gpc'])) {
-        $dnt = isset($_SERVER['HTTP_DNT']) ? bbpa_request_get_string($_SERVER, 'HTTP_DNT') : null;
         if ($dnt !== null && (string) $dnt === '1') {
-            return true;
+            return 'dnt_enabled';
         }
 
-        $gpc = isset($_SERVER['HTTP_SEC_GPC']) ? bbpa_request_get_string($_SERVER, 'HTTP_SEC_GPC') : null;
         if ($gpc !== null && (string) $gpc === '1') {
-            return true;
+            return 'gpc_enabled';
         }
     }
 
-    return false;
+    return '';
 }
 
 /**
@@ -225,6 +243,34 @@ function bbpa_get_request_path(array $settings): string
         return bbpa_trim_value($path, BBPA_MAX_PATH_LENGTH);
     }
 
+    // Unlike the /hits route, server-side tracking lowercases the path, truncates it and always applies the
+    // query allowlist. Both keep their rule so that stored page paths do not change.
+    $sanitized_args = bbpa_filter_tracking_query_args_by_allowlist(
+        bbpa_sanitize_tracking_query_args($query_args),
+        $settings['url_query_allowlist'] ?? []
+    );
+
+    if ($sanitized_args === []) {
+        return bbpa_trim_value($path, BBPA_MAX_PATH_LENGTH);
+    }
+
+    $query_string = http_build_query($sanitized_args, '', '&', PHP_QUERY_RFC3986);
+    $full_path = $query_string !== '' ? $path . '?' . $query_string : $path;
+
+    return bbpa_trim_value($full_path, BBPA_MAX_PATH_LENGTH);
+}
+
+/**
+ * Sanitize parsed query arguments of a tracked URL.
+ *
+ * Keys go through sanitize_key() (empty keys are dropped), the first item of an array value is kept and values go
+ * through sanitize_text_field().
+ *
+ * @param array<mixed, mixed> $query_args Arguments parsed by wp_parse_str().
+ * @return array<string, string>
+ */
+function bbpa_sanitize_tracking_query_args(array $query_args): array
+{
     $sanitized_args = [];
     foreach ($query_args as $key => $value) {
         $key = sanitize_key($key);
@@ -239,26 +285,31 @@ function bbpa_get_request_path(array $settings): string
         $sanitized_args[$key] = sanitize_text_field((string) $value);
     }
 
-    $allowlist = $settings['url_query_allowlist'] ?? [];
-    if ($allowlist) {
-        $allowlist = array_fill_keys($allowlist, true);
-        $sanitized_args = array_intersect_key($sanitized_args, $allowlist);
-    } else {
-        $sanitized_args = [];
+    return $sanitized_args;
+}
+
+/**
+ * Keep only the query arguments listed in the URL query allowlist.
+ *
+ * @param array<string, string> $sanitized_args Arguments from bbpa_sanitize_tracking_query_args().
+ * @param mixed                 $allowlist      The `url_query_allowlist` setting; an empty value keeps no argument.
+ * @return array<string, string>
+ */
+function bbpa_filter_tracking_query_args_by_allowlist(array $sanitized_args, $allowlist): array
+{
+    if (!$allowlist) {
+        return [];
     }
 
-    if ($sanitized_args === []) {
-        return bbpa_trim_value($path, BBPA_MAX_PATH_LENGTH);
-    }
-
-    $query_string = http_build_query($sanitized_args, '', '&', PHP_QUERY_RFC3986);
-    $full_path = $query_string !== '' ? $path . '?' . $query_string : $path;
-
-    return bbpa_trim_value($full_path, BBPA_MAX_PATH_LENGTH);
+    return array_intersect_key($sanitized_args, array_fill_keys($allowlist, true));
 }
 
 /**
  * Check excluded paths list.
+ *
+ * Matches an entry of the `excluded_paths` setting exactly, either the whole path (with its query string) or the
+ * path without its query string. `$path` must already be normalized like the setting (lowercase path, one leading
+ * slash, no trailing slash), as bbpa_get_request_path() returns it; see bbpa_is_excluded_tracking_path() otherwise.
  */
 function bbpa_is_excluded_path(string $path, array $settings): bool
 {
@@ -276,6 +327,38 @@ function bbpa_is_excluded_path(string $path, array $settings): bool
     }
 
     return in_array($base_path, $settings['excluded_paths'], true);
+}
+
+/**
+ * Check a page path that keeps its original case against the `excluded_paths` setting.
+ *
+ * Used by the `/hits` route, whose stored page paths keep the case sent by the browser
+ * (`BBPA_Hit_Controller::clean_page_path()`). The setting stores lowercased paths with one leading slash and no
+ * trailing slash (bbpa_normalize_path_value()), so the path part is normalized the same way before the shared
+ * exact-match rule of bbpa_is_excluded_path() runs: `/Contact/` and `/Contact?utm_source=x` match `/contact`.
+ * The query string is compared as sent, like server-side request tracking does. There is no prefix or wildcard
+ * matching. Server-side request tracking calls bbpa_is_excluded_path() directly, because bbpa_get_request_path()
+ * already returns a normalized path.
+ *
+ * @param string               $path     Page path, optionally followed by a query string.
+ * @param array<string, mixed> $settings Plugin settings (`excluded_paths`).
+ */
+function bbpa_is_excluded_tracking_path(string $path, array $settings): bool
+{
+    if (empty($settings['excluded_paths'])) {
+        return false;
+    }
+
+    $query_position = strpos($path, '?');
+    $base_path = $query_position === false ? $path : substr($path, 0, $query_position);
+    $query = $query_position === false ? '' : substr($path, $query_position);
+
+    $base_path = bbpa_normalize_path_value($base_path);
+    if ($base_path === '') {
+        return false;
+    }
+
+    return bbpa_is_excluded_path($base_path . $query, $settings);
 }
 
 /**
@@ -309,19 +392,15 @@ function bbpa_get_referrer_info(): array
         ];
     }
 
-    $candidate = trim($referrer);
-    if (!str_contains($candidate, '://')) {
-        $candidate = 'https://' . $candidate;
-    }
-    $parsed = wp_parse_url($candidate);
-    if (empty($parsed['host'])) {
+    $host = bbpa_extract_referrer_host($referrer);
+    if ($host === '') {
         return [
             'domain' => '',
             'category' => 'Unknown',
         ];
     }
 
-    $domain = sanitize_text_field(bbpa_lowercase($parsed['host']));
+    $domain = sanitize_text_field(bbpa_lowercase($host));
     $domain = bbpa_trim_value($domain, BBPA_MAX_REFERRER_LENGTH);
 
     if (bbpa_is_internal_referrer_domain($domain)) {
@@ -335,6 +414,33 @@ function bbpa_get_referrer_info(): array
         'domain' => $domain,
         'category' => bbpa_get_source_category_from_referrer($domain),
     ];
+}
+
+/**
+ * Extract the host of a referrer URL or of a scheme-less referrer value.
+ *
+ * Shared by server-side request tracking and the /hits route. The host is returned as parsed: each caller keeps
+ * its own lowercasing, sanitization and length rules.
+ *
+ * @return string The host, or an empty string when the value is empty or has no usable host.
+ */
+function bbpa_extract_referrer_host(string $referrer): string
+{
+    $candidate = trim($referrer);
+    if ($candidate === '') {
+        return '';
+    }
+
+    if (!str_contains($candidate, '://')) {
+        $candidate = 'https://' . $candidate;
+    }
+
+    $parsed = wp_parse_url($candidate);
+    if (!is_array($parsed) || empty($parsed['host'])) {
+        return '';
+    }
+
+    return (string) $parsed['host'];
 }
 
 /**
@@ -443,13 +549,13 @@ function bbpa_remember_visit_attribution(array $hit, array $utm_params = []): vo
         // Visit attribution is first-touch. Direct is only the absence of a new
         // acquisition signal, so it may be upgraded but cannot replace (or be
         // used to replace) an acquisition already identified for this visit.
+        // The remembered value is kept as is: rewriting an unchanged transient on every page view cost two options
+        // writes per hit. Its two-day lifetime already exceeds the longest visit window (one day).
         if ($remembered_source_category !== '' && $remembered_source_category !== 'Direct') {
-            set_transient($transient_key, $remembered_attribution, 2 * DAY_IN_SECONDS);
             return;
         }
 
         if ($remembered_source_category === 'Direct' && $source_category === 'Direct') {
-            set_transient($transient_key, $remembered_attribution, 2 * DAY_IN_SECONDS);
             return;
         }
     }
@@ -480,6 +586,219 @@ function bbpa_is_entry_hit(string $page_path, ?string $referrer_domain): bool
     $is_entry = !bbpa_is_internal_referrer_domain($referrer_domain);
 
     return (bool) apply_filters('bbpa_is_entry_hit', $is_entry, $page_path, $referrer_domain);
+}
+
+/**
+ * Resolve the referrer domain used to classify a stored hit as an entry.
+ *
+ * Hit ingestion rewrites internal referrers to an empty string so acquisition
+ * reports classify internal navigation as Direct, and the essential scope scrubs
+ * referrers entirely. Both rewrites would turn every internal navigation into an
+ * entry, so ingestion keeps the internal referrer host (the site's own domain,
+ * never an external domain) in `internal_referrer_domain` for this purpose only.
+ * Hits stored by older versions do not carry that key and keep the previous
+ * classification.
+ */
+function bbpa_get_entry_referrer_domain(array $hit): string
+{
+    $referrer_domain = isset($hit['referrer_domain']) && is_scalar($hit['referrer_domain'])
+        ? trim((string) $hit['referrer_domain'])
+        : '';
+    if ($referrer_domain !== '') {
+        return $referrer_domain;
+    }
+
+    $internal_referrer_domain = isset($hit['internal_referrer_domain']) && is_scalar($hit['internal_referrer_domain'])
+        ? trim((string) $hit['internal_referrer_domain'])
+        : '';
+    if ($internal_referrer_domain === '' || !bbpa_is_internal_referrer_domain($internal_referrer_domain)) {
+        return '';
+    }
+
+    return $internal_referrer_domain;
+}
+
+/**
+ * Determine whether a User-Agent belongs to a crawler, a headless browser or an automated client.
+ *
+ * The match is applied to every hit, even when the tracker already sent a device class,
+ * because crawlers that execute JavaScript (Googlebot rendering, SEO audit tools, headless
+ * monitoring probes) otherwise report a desktop or mobile viewport. The `bot` token is only
+ * matched when it is not followed by a letter and not preceded by `cu`, so phone models such
+ * as "CUBOT" keep their device class.
+ */
+function bbpa_is_bot_user_agent(string $user_agent): bool
+{
+    $user_agent = trim($user_agent);
+    $is_bot = false;
+
+    if ($user_agent !== '') {
+        $is_bot = preg_match(
+            '/(?<!cu)bot(?![a-z])|crawl|spider|slurp|bingpreview|headless|lighthouse|phantomjs|facebookexternalhit|inspectiontool|mediapartners-google|gtmetrix|pingdom|ptst\/|python-requests|python-urllib|curl\/|wget\/|go-http-client|libwww-perl|scrapy|node-fetch|axios\/|okhttp|apache-httpclient/i',
+            $user_agent
+        ) === 1;
+    }
+
+    /**
+     * Filter whether a /hits request User-Agent is classified as a bot.
+     *
+     * Bot hits are stored with `device_class = 'bot'` and stay out of human page-view,
+     * visit and visitor aggregates.
+     *
+     * @param bool   $is_bot     Whether the built-in patterns matched.
+     * @param string $user_agent Request User-Agent.
+     */
+    return (bool) apply_filters('bbpa_is_bot_user_agent', $is_bot, $user_agent);
+}
+
+/**
+ * Classify a User-Agent as `bot`, `tablet`, `mobile` or `desktop` (`unknown` when it is empty).
+ *
+ * Used when a hit or an event signal carries no valid device class. The /hits route recognizes crawlers with
+ * bbpa_is_bot_user_agent() (signature list and `bbpa_is_bot_user_agent` filter). Event signals pass
+ * `$use_bot_signatures = false` to keep their shorter built-in crawler pattern, so the device classes they store
+ * do not change.
+ */
+function bbpa_detect_device_class_from_user_agent(string $user_agent, bool $use_bot_signatures = true): string
+{
+    $normalized_user_agent = strtolower($user_agent);
+    if ($normalized_user_agent === '') {
+        return 'unknown';
+    }
+
+    $is_bot = $use_bot_signatures
+        ? bbpa_is_bot_user_agent($user_agent)
+        : preg_match('/bot|crawl|spider|slurp|bingpreview|headless/i', $normalized_user_agent) === 1;
+    if ($is_bot) {
+        return 'bot';
+    }
+
+    if (preg_match('/ipad|tablet|kindle|silk|playbook/i', $normalized_user_agent) === 1) {
+        return 'tablet';
+    }
+
+    if (preg_match('/mobile|iphone|android|phone|opera mini|iemobile/i', $normalized_user_agent) === 1) {
+        return 'mobile';
+    }
+
+    return 'desktop';
+}
+
+/**
+ * Count one request against a fixed-window rate limit and report whether it is over the limit.
+ *
+ * The window is aligned on `floor(time() / $window_seconds)`: the counter starts at the first request of a window
+ * and resets when the next window starts, whatever the traffic (a sliding expiry would never reset under a steady
+ * flow). With a persistent object cache the counter is an atomic `wp_cache_incr()`; otherwise it is stored in the
+ * `bbpa_rate_limit_{md5(fingerprint)}` transient together with its window number.
+ *
+ * @param string $fingerprint    Client key (IP, network, ...). Never logged.
+ * @param int    $window_seconds Window length.
+ * @param int    $max_requests   Requests allowed per window.
+ * @param string $scope          Short label used in the debug log.
+ * @return bool True when the request exceeds the limit.
+ */
+function bbpa_rate_limit_exceeded(string $fingerprint, int $window_seconds, int $max_requests, string $scope = 'hits'): bool
+{
+    $window_seconds = max(1, $window_seconds);
+    $max_requests = max(1, $max_requests);
+    $window_index = (int) floor(time() / $window_seconds);
+    $cache_key = 'bbpa_rate_limit_' . md5($fingerprint);
+    $limited = false;
+    $first_block = false;
+
+    if (wp_using_ext_object_cache()) {
+        $window_key = $cache_key . '_' . $window_index;
+        wp_cache_add($window_key, 0, 'bbpa_rate_limit', $window_seconds);
+        $count = wp_cache_incr($window_key, 1, 'bbpa_rate_limit');
+        if ($count !== false) {
+            $limited = (int) $count > $max_requests;
+            $first_block = (int) $count === $max_requests + 1;
+        }
+    } else {
+        $state = get_transient($cache_key);
+        if (!is_array($state) || (int) ($state['window'] ?? -1) !== $window_index) {
+            $state = ['window' => $window_index, 'count' => 0];
+        }
+
+        $count = (int) ($state['count'] ?? 0);
+        if ($count >= $max_requests) {
+            $limited = true;
+            if (empty($state['logged'])) {
+                $first_block = true;
+                $state['logged'] = 1;
+                set_transient($cache_key, $state, $window_seconds);
+            }
+        } else {
+            $state['count'] = $count + 1;
+            set_transient($cache_key, $state, $window_seconds);
+        }
+    }
+
+    if ($first_block && function_exists('bbpa_safe_log')) {
+        bbpa_safe_log('Ingestion', 'warning', 'Request rate limit reached; further requests are skipped until the window ends.', [
+            'scope' => $scope,
+            'window_seconds' => $window_seconds,
+            'max_requests' => $max_requests,
+        ]);
+    }
+
+    return $limited;
+}
+
+/**
+ * Build the rate-limit fingerprint of a client IP.
+ *
+ * IPv6 clients are keyed by their /64 network (one subscriber), so rotating addresses inside it does not grant
+ * fresh counters.
+ */
+function bbpa_get_rate_limit_ip_fingerprint(string $ip): string
+{
+    if ($ip === '' || strpos($ip, ':') === false) {
+        return $ip;
+    }
+
+    $packed = @inet_pton($ip); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Invalid input returns false.
+    if ($packed === false || strlen($packed) !== 16) {
+        return $ip;
+    }
+
+    $network = inet_ntop(substr($packed, 0, 8) . str_repeat("\0", 8));
+
+    return is_string($network) ? $network . '/64' : $ip;
+}
+
+/**
+ * Whether server-side 404 and search tracking should skip the current request.
+ *
+ * Crawlers and vulnerability scanners request many missing URLs and random searches. Requests with a bot or empty
+ * User-Agent are not recorded, and each client may record at most `bbpa_server_tracking_rate_limit_max_requests`
+ * 404/search rows per minute (default 30).
+ */
+function bbpa_should_skip_server_request_tracking(): bool
+{
+    $user_agent = bbpa_request_get_string($_SERVER, 'HTTP_USER_AGENT');
+    $is_bot = trim($user_agent) === '' || bbpa_is_bot_user_agent($user_agent);
+
+    /**
+     * Filter whether a bot request is excluded from the server-side 404 and search reports.
+     *
+     * @param bool   $skip       Default true for bot or empty User-Agents.
+     * @param string $user_agent Request User-Agent.
+     */
+    if ((bool) apply_filters('bbpa_skip_bot_server_request_tracking', $is_bot, $user_agent)) {
+        return true;
+    }
+
+    $max_requests = (int) apply_filters('bbpa_server_tracking_rate_limit_max_requests', 30);
+    if ($max_requests <= 0) {
+        return false;
+    }
+
+    $ip = function_exists('bbpa_get_client_ip') ? bbpa_get_client_ip() : '';
+    $fingerprint = 'server|' . ($ip !== '' ? bbpa_get_rate_limit_ip_fingerprint($ip) : $user_agent);
+
+    return bbpa_rate_limit_exceeded($fingerprint, MINUTE_IN_SECONDS, $max_requests, 'server_tracking');
 }
 
 /**
@@ -848,10 +1167,12 @@ function bbpa_increment_page_time_daily(string $date_bucket, string $page_path, 
         ['active_ms_total', 'visits_with_time']
     );
 
-    $rows_written = (int) get_option('bbpa_page_time_daily_rows_written', 0);
-    update_option('bbpa_page_time_daily_rows_written', $rows_written + 1, false);
-
+    // The `bbpa_page_time_daily_rows_written` diagnostic counter is only maintained in debug mode: it is read by
+    // nothing else and cost one options read and write per active-time ping.
     if (bbpa_is_debug_mode_enabled()) {
+        $rows_written = (int) get_option('bbpa_page_time_daily_rows_written', 0);
+        update_option('bbpa_page_time_daily_rows_written', $rows_written + 1, false);
+
         bbpa_safe_log('Storage', 'debug', 'Page-time daily row upserted (forward-only)', [
             'date_bucket' => $date_bucket,
             'page_path' => $page_path,

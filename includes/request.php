@@ -61,9 +61,49 @@ function bbpa_sanitize_rest_page_path_arg($value): string
         return '';
     }
 
-    $value = wp_check_invalid_utf8((string) wp_unslash($value));
+    return bbpa_sanitize_page_path_value((string) wp_unslash($value));
+}
+
+/**
+ * Sanitize an already unslashed page path without altering encoded URL octets.
+ *
+ * Unlike sanitize_text_field(), percent-encoded octets such as `%C3%A9` are kept
+ * so the path matches the value stored in the aggregate tables.
+ *
+ * @param mixed $value Page path value.
+ */
+function bbpa_sanitize_page_path_value($value): string
+{
+    if (!is_scalar($value)) {
+        return '';
+    }
+
+    $value = wp_check_invalid_utf8((string) $value);
     $value = trim($value);
 
     return preg_replace('/[\x00-\x1F\x7F]+/', '', $value) ?? '';
+}
+
+/**
+ * Uppercase the hexadecimal digits of the percent-encoded octets of a page path.
+ *
+ * `/caf%c3%a9` (WordPress permalinks emit lowercase digits) and `/caf%C3%A9` (typed or shared URLs) encode
+ * the same octets, and the default case-insensitive collations of the page_path columns treat them as
+ * equal. The rest of the path is kept as is. Use the result only as a comparison key: stored page paths
+ * and the labels returned by reports keep their original spelling.
+ */
+function bbpa_normalize_percent_encoding_case(string $page_path): string
+{
+    if (strpos($page_path, '%') === false) {
+        return $page_path;
+    }
+
+    return preg_replace_callback(
+        '/%[0-9a-fA-F]{2}/',
+        static function (array $matches): string {
+            return strtoupper($matches[0]);
+        },
+        $page_path
+    ) ?? $page_path;
 }
 

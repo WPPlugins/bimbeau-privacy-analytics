@@ -11,8 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 class BBPA_Admin_Controller extends WP_REST_Controller {
-    private const REALTIME_INFO_LOG_EVERY_N_REQUESTS = 30;
-
     private ?BBPA_Analytics_Repository $analytics_repository = null;
 
     private function analytics_repository(): BBPA_Analytics_Repository {
@@ -351,75 +349,11 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
     /**
      * Permission check for panel-scoped admin analytics endpoints.
+     *
+     * @return true|WP_Error
      */
     private function check_permissions_for_panel(WP_REST_Request $request, string $panel) {
-        if (!$this->has_valid_request_nonce($request)) {
-            return $this->build_authentication_error();
-        }
-
-        if (!is_user_logged_in()) {
-            return $this->build_authentication_error();
-        }
-
-        if ($this->is_panel_endpoint_blocked($panel)) {
-            return new WP_Error(
-                'bbpa_admin_panel_disabled',
-                __('This analytics panel is disabled for navigation.', 'bimbeau-privacy-analytics'),
-                ['status' => 403]
-            );
-        }
-
-        if (!$this->current_user_can_access_panel($panel)) {
-            return $this->build_authentication_error();
-        }
-
-        return true;
-    }
-
-    /**
-     * Determine whether requests should be blocked for disabled panel routes.
-     */
-    private function is_panel_endpoint_blocked(string $panel): bool {
-        if ($panel === '' || $panel === 'dashboard') {
-            return false;
-        }
-
-        $should_block = (bool) apply_filters(
-            'bbpa_block_disabled_panel_endpoints',
-            false,
-            $panel
-        );
-
-        if (!$should_block || !function_exists('bbpa_get_settings')) {
-            return false;
-        }
-
-        $settings = bbpa_get_settings();
-        $hidden_by_policy = apply_filters('bbpa_user_hidden_panels', [], $settings);
-        $hidden_by_policy = is_array($hidden_by_policy) ? $hidden_by_policy : [];
-
-        return in_array($panel, $hidden_by_policy, true);
-    }
-
-    /**
-     * Validate request nonce for REST or app-session context.
-     */
-    private function has_valid_request_nonce(WP_REST_Request $request): bool {
-        return bbpa_rest_request_has_valid_nonce($request);
-    }
-
-    /**
-     * Build a normalized authentication response used by app clients.
-     */
-    private function build_authentication_error(): WP_Error {
-        return new WP_Error(
-            'bbpa_auth_required',
-            __('Authentication is required to access analytics data.', 'bimbeau-privacy-analytics'),
-            [
-                'status' => 401,
-                'auth' => 'required',
-            ]
-        );
+        return BBPA_REST_Query_Helpers::check_panel_permissions($request, $panel);
     }
 
     /**
@@ -435,7 +369,12 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
         $rows = $this->analytics_repository()->get_kpis_rows($range['start'], $range['end']);
         $page_views = (int) $rows['page_views'];
-        $visits = isset($rows['aggregated_visits']) ? (int) $rows['aggregated_visits'] : 0;
+        // Canonical visits when overview rows exist, otherwise the entry totals used by the overview and the daily
+        // timeseries, and only then the per-page visits of bbpa_daily.
+        $visits = isset($rows['entries']) ? (int) $rows['entries'] : 0;
+        if ($visits <= 0) {
+            $visits = isset($rows['aggregated_visits']) ? (int) $rows['aggregated_visits'] : 0;
+        }
 
         $data = [
             'entries' => $visits,
@@ -478,9 +417,11 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
     /**
      * Return current settings.
+     *
+     * The stored MaxMind license key is never returned: see bbpa_prepare_settings_for_rest_response().
      */
     public function get_settings(WP_REST_Request $request): WP_REST_Response {
-        $settings = bbpa_get_settings();
+        $settings = bbpa_prepare_settings_for_rest_response(bbpa_get_settings());
 
         return $this->build_admin_response(
             [
@@ -496,8 +437,12 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
     /**
      * Update settings.
+     *
+     * Partial update: keys omitted from the JSON body keep their stored value.
+     *
+     * @return WP_REST_Response|WP_Error WP_Error (HTTP 400 with `field_errors`) when validation fails.
      */
-    public function update_settings(WP_REST_Request $request): WP_REST_Response {
+    public function update_settings(WP_REST_Request $request) {
         $payload = $request->get_json_params();
         if (!is_array($payload)) {
             $payload = [];
@@ -510,7 +455,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
         return $this->build_admin_response(
             [
-                'settings' => $settings,
+                'settings' => bbpa_prepare_settings_for_rest_response($settings),
                 'availableGranularities' => $this->get_available_granularities(),
                 'cacheVersion' => bbpa_get_admin_cache_version(),
                 'fieldVisibilityMatrix' => function_exists('bbpa_get_ui_field_visibility_matrix') ? bbpa_get_ui_field_visibility_matrix() : [],
@@ -544,12 +489,16 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             $payload = [];
         }
 
-        $account_id = isset($payload['maxmind_account_id'])
+        // Omitted credentials (and the masked license key returned by GET /admin/settings)
+        // fall back to the stored values, so the saved key never has to leave the server.
+        $stored_settings = bbpa_get_settings();
+        $account_id = array_key_exists('maxmind_account_id', $payload) && is_scalar($payload['maxmind_account_id'])
             ? trim(sanitize_text_field((string) $payload['maxmind_account_id']))
-            : '';
-        $license_key = isset($payload['maxmind_license_key'])
+            : trim((string) ($stored_settings['maxmind_account_id'] ?? ''));
+        $license_key = array_key_exists('maxmind_license_key', $payload) && is_scalar($payload['maxmind_license_key'])
+            && !bbpa_is_masked_maxmind_license_key($payload['maxmind_license_key'])
             ? trim(sanitize_text_field((string) $payload['maxmind_license_key']))
-            : '';
+            : trim((string) ($stored_settings['maxmind_license_key'] ?? ''));
 
         $errors = bbpa_validate_maxmind_credentials($account_id, $license_key);
         if ($errors) {
@@ -563,7 +512,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             );
         }
 
-        $service = new BBPA_MaxMind_Service();
+        $service = bbpa_get_maxmind_service();
         $result = $service->lookup('8.8.8.8', $account_id, $license_key);
         if (!empty($result['error'])) {
             return new WP_Error(
@@ -589,7 +538,8 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
      * Update the local GeoIP database from MaxMind.
      */
     public function update_geoip_database(WP_REST_Request $request): WP_REST_Response {
-        $updater = new BBPA_GeoIP_Database_Updater();
+        // Same updater as the scheduled update (filter `bbpa_geoip_database_updater`).
+        $updater = bbpa_get_geoip_database_updater();
         $result = $updater->update_database();
 
         if (is_wp_error($result)) {
@@ -619,7 +569,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
      * Return GeoIP database status payload for admin UI.
      */
     public function get_geoip_database_status(WP_REST_Request $request): WP_REST_Response {
-        $updater = new BBPA_GeoIP_Database_Updater();
+        $updater = bbpa_get_geoip_database_updater();
         $database_status = $updater->get_database_status();
 
         $payload = [
@@ -661,10 +611,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
      */
     public function get_raw_logs(WP_REST_Request $request): WP_REST_Response {
         $limit = $this->normalize_limit($request->get_param('limit'));
-        $hits = get_option('bbpa_hits', []);
-        if (!is_array($hits)) {
-            $hits = [];
-        }
+        $hits = bbpa_get_raw_log_rows(0, $limit);
         $hits = array_values(
             array_filter(
                 $hits,
@@ -686,7 +633,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
                 return [
                     'timestamp_bucket' => $timestamp,
-                    'page_path' => isset($hit['page_path']) ? sanitize_text_field((string) $hit['page_path']) : '',
+                    'page_path' => isset($hit['page_path']) ? bbpa_sanitize_page_path_value((string) $hit['page_path']) : '',
                     'referrer_domain' => isset($hit['referrer_domain'])
                         ? sanitize_text_field((string) $hit['referrer_domain'])
                         : '',
@@ -723,11 +670,9 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
         $window_start = max(0, $now - $window_seconds);
         $privacy_threshold = 10;
 
-        $hits = get_option('bbpa_hits', []);
-        if (!is_array($hits)) {
-            $hits = [];
-        }
-        $realtime_visitors = $this->get_realtime_visitor_rows_in_window($window_start, $now);
+        // Bot hits stay out of visitor totals: the counter, the visit rows and the map only show human visits.
+        $hits = $this->exclude_bot_realtime_rows(bbpa_get_raw_log_rows((int) $window_start));
+        $realtime_visitors = $this->exclude_bot_realtime_rows($this->get_realtime_visitor_rows_in_window($window_start, $now));
 
         $has_enriched_granularity = $this->realtime_has_enriched_data($hits, $window_start, $now);
         if (!$has_enriched_granularity && $this->realtime_has_enriched_data($realtime_visitors, $window_start, $now)) {
@@ -735,7 +680,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             $hits = $realtime_visitors;
         }
 
-        $active_visitors_total = $this->count_active_visitors_from_realtime_source($window_start, $now);
+        $active_visitors_total = $this->count_active_visitors_from_realtime_source($realtime_visitors, $window_start, $now);
 
 
         if (!$has_enriched_granularity) {
@@ -825,7 +770,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
                 }
 
                 $page_path = isset($hit['page_path'])
-                    ? sanitize_text_field((string) $hit['page_path'])
+                    ? bbpa_sanitize_page_path_value((string) $hit['page_path'])
                     : '';
                 if ($page_path !== '') {
                     if (!isset($page_counts[$page_path])) {
@@ -934,7 +879,10 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
                     }
 
                     $items[] = [
-                        $label_key => sanitize_text_field((string) $label),
+                        // Page paths keep their percent-encoded octets (`/caf%C3%A9`), which sanitize_text_field() strips.
+                        $label_key => $label_key === 'url'
+                            ? bbpa_sanitize_page_path_value((string) $label)
+                            : sanitize_text_field((string) $label),
                         'count' => $count,
                     ];
                 }
@@ -1068,7 +1016,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
                 ? $this->normalize_screen_resolution_for_reports(sanitize_text_field((string) $hit['screen_resolution']))
                 : '';
             $page_path = isset($hit['page_path'])
-                ? sanitize_text_field((string) $hit['page_path'])
+                ? bbpa_sanitize_page_path_value((string) $hit['page_path'])
                 : '';
             $extension_fields = apply_filters('bbpa_realtime_visit_extension_fields', [], $hit);
             if (!is_array($extension_fields)) {
@@ -1139,7 +1087,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
                 $visits[$visitor_bucket_id]['country'] = $country_name;
             }
             if ($extension_fields !== []) {
-                $visits[$visitor_bucket_id] = array_merge($visits[$visitor_bucket_id], $extension_fields);
+                $visits[$visitor_bucket_id] = $this->merge_known_realtime_extension_fields($visits[$visitor_bucket_id], $extension_fields);
             }
             if ($referrer_domain !== '') {
                 $visits[$visitor_bucket_id]['referrer_domain'] = $referrer_domain;
@@ -1164,8 +1112,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             }
         }
 
-        $window_realtime_visitors = $this->get_realtime_visitor_rows_in_window($window_start, $now);
-        foreach ($window_realtime_visitors as $visitor_index => $realtime_row) {
+        foreach ($realtime_visitors as $visitor_index => $realtime_row) {
             if (!is_array($realtime_row)) {
                 continue;
             }
@@ -1193,7 +1140,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
                 'visitor_id' => $fallback_visitor_id,
                 'country_code' => isset($realtime_row['country_code']) ? strtoupper(sanitize_text_field((string) $realtime_row['country_code'])) : '',
                 'country' => isset($realtime_row['country']) ? sanitize_text_field((string) $realtime_row['country']) : '',
-                'current_page' => isset($realtime_row['page_path']) ? sanitize_text_field((string) $realtime_row['page_path']) : '',
+                'current_page' => isset($realtime_row['page_path']) ? bbpa_sanitize_page_path_value((string) $realtime_row['page_path']) : '',
                 'page_views' => 1,
                 'referrer_domain' => isset($realtime_row['referrer_domain']) ? sanitize_text_field((string) $realtime_row['referrer_domain']) : '',
                 'source_category' => isset($realtime_row['source_category']) ? sanitize_text_field((string) $realtime_row['source_category']) : '',
@@ -1254,9 +1201,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
                     }
                 }
 
-                foreach ($fallback_extension_fields as $field => $value) {
-                    $visits[$visitor_bucket][$field] = $value;
-                }
+                $visits[$visitor_bucket] = $this->merge_known_realtime_extension_fields($visits[$visitor_bucket], $fallback_extension_fields);
             }
         }
 
@@ -1358,13 +1303,6 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             return ($right['hits'] ?? 0) <=> ($left['hits'] ?? 0);
         });
 
-        $realtime_poll_iteration = $this->increment_realtime_poll_iteration_counter();
-        $this->log_info('Realtime snapshot polling summary.', [
-            'iteration' => $realtime_poll_iteration,
-            'active_visitors' => $active_visitors_total,
-            'visits_count' => count($visits),
-            'points_count' => count($points),
-        ], self::REALTIME_INFO_LOG_EVERY_N_REQUESTS);
         $this->log_debug('Realtime map point summary.', array_merge([
             'visits_received' => count($visits),
             'raw_coordinates' => 0,
@@ -1408,6 +1346,26 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
         );
     }
 
+    /**
+     * Merge realtime extension fields into a visit without letting an empty value erase a known one.
+     *
+     * A later row of the same visit may lack geolocation (for example a hit sent before the lookup finished): its
+     * empty city or null coordinates must not remove the values of an earlier row, or the map marker disappears.
+     *
+     * @param array<string, mixed> $visit  Visit being built.
+     * @param array<string, mixed> $fields Extension fields of the current row.
+     * @return array<string, mixed>
+     */
+    private function merge_known_realtime_extension_fields(array $visit, array $fields): array {
+        foreach ($fields as $field => $value) {
+            if (($value === null || $value === '') && array_key_exists($field, $visit)) {
+                continue;
+            }
+            $visit[$field] = $value;
+        }
+
+        return $visit;
+    }
 
     /**
      * Resolve a stable realtime visitor bucket identifier from accepted hit fields.
@@ -1543,9 +1501,10 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
     /**
      * Count unique active visitors directly from realtime visitor rows.
+     *
+     * @param array<int, array<string, mixed>> $realtime_visitors Normalized rows from get_realtime_visitor_rows_in_window().
      */
-    private function count_active_visitors_from_realtime_source(int $window_start, int $now): int {
-        $realtime_visitors = $this->get_realtime_visitor_rows_in_window($window_start, $now);
+    private function count_active_visitors_from_realtime_source(array $realtime_visitors, int $window_start, int $now): int {
         $active_keys = [];
 
         foreach ($realtime_visitors as $normalized_row) {
@@ -1614,13 +1573,22 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
     }
 
     /**
+     * Remove the rows recorded for bots (see bbpa_is_bot_realtime_row()).
+     *
+     * @param array<int|string, mixed> $rows Realtime visitor rows or raw log rows.
+     * @return array<int, mixed>
+     */
+    private function exclude_bot_realtime_rows(array $rows): array {
+        return array_values(array_filter($rows, static function ($row): bool {
+            return !is_array($row) || !bbpa_is_bot_realtime_row($row);
+        }));
+    }
+
+    /**
      * Return normalized realtime visitor rows within the active window.
      */
     private function get_realtime_visitor_rows_in_window(int $window_start, int $now): array {
-        $rows = get_option('bbpa_realtime_visitors', []);
-        if (!is_array($rows)) {
-            return [];
-        }
+        $rows = bbpa_get_realtime_log_rows($window_start);
 
         $window_rows = [];
         foreach ($rows as $row) {
@@ -1716,45 +1684,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
      * Normalize legacy exact viewport values into coarse viewport buckets.
      */
     private function normalize_screen_resolution_for_reports(string $screen_resolution): string {
-        $screen_resolution = trim($screen_resolution);
-        if ($screen_resolution === '') {
-            return '';
-        }
-
-        $allowed_buckets = [
-            '0-480px',
-            '481-768px',
-            '769-1024px',
-            '1025-1440px',
-            '1441px+',
-        ];
-        if (in_array($screen_resolution, $allowed_buckets, true)) {
-            return $screen_resolution;
-        }
-
-        if (!preg_match('/^(\d{1,5})x(\d{1,5})$/', $screen_resolution, $matches)) {
-            return $screen_resolution;
-        }
-
-        $width = absint($matches[1]);
-        if ($width <= 0) {
-            return '';
-        }
-
-        if ($width <= 480) {
-            return '0-480px';
-        }
-        if ($width <= 768) {
-            return '481-768px';
-        }
-        if ($width <= 1024) {
-            return '769-1024px';
-        }
-        if ($width <= 1440) {
-            return '1025-1440px';
-        }
-
-        return '1441px+';
+        return BBPA_REST_Query_Helpers::normalize_screen_resolution_bucket($screen_resolution);
     }
 
     /**
@@ -1891,7 +1821,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             ],
         ];
 
-        $this->set_cached_payload($cache_key, $payload);
+        $this->set_cached_payload($cache_key, $payload, $search === '');
 
         return new WP_REST_Response($payload, 200);
     }
@@ -1912,7 +1842,8 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
         $bucket_indexes = array_flip($buckets);
         $labels = [];
         foreach ($items as $item) {
-            $label = isset($item['_series_label']) ? sanitize_text_field((string) $item['_series_label']) : sanitize_text_field((string) ($item['label'] ?? ''));
+            // Page paths keep their percent-encoded octets, which sanitize_text_field() would strip.
+            $label = bbpa_sanitize_page_path_value($item['_series_label'] ?? ($item['label'] ?? ''));
             if ($label !== '') {
                 $labels[$label] = true;
             }
@@ -1930,7 +1861,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             );
         }
 
-        $in_clause = bbpa_build_in_clause(array_keys($labels), 'string');
+        $in_clause = bbpa_build_in_clause(array_keys($labels), 'page_path');
         if (!empty($in_clause['empty'])) {
             return array_map(
                 static function (array $item) use ($empty_series): array {
@@ -1945,8 +1876,13 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
         $table = bbpa_sql_table_name('bbpa_daily');
         $series_by_label = [];
+        $label_by_key = [];
         foreach (array_keys($labels) as $label) {
             $series_by_label[$label] = $empty_series;
+            $label_key = bbpa_normalize_percent_encoding_case((string) $label);
+            if (!isset($label_by_key[$label_key])) {
+                $label_by_key[$label_key] = (string) $label;
+            }
         }
 
         $query = $wpdb->prepare(
@@ -1961,7 +1897,12 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
         foreach ($rows as $row) {
             $bucket = isset($row['date_bucket']) ? (string) $row['date_bucket'] : '';
-            $label = isset($row['page_path']) ? sanitize_text_field((string) $row['page_path']) : '';
+            $label = bbpa_sanitize_page_path_value($row['page_path'] ?? '');
+            if (!isset($series_by_label[$label])) {
+                // Case-insensitive collations match and group `/caf%c3%a9` with a `/caf%C3%A9` row, and
+                // return either spelling: such a row belongs to the row of the other spelling.
+                $label = $label_by_key[bbpa_normalize_percent_encoding_case($label)] ?? '';
+            }
             if (!isset($bucket_indexes[$bucket]) || !isset($series_by_label[$label])) {
                 continue;
             }
@@ -1971,7 +1912,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
         return array_map(
             static function (array $item) use ($series_by_label, $empty_series): array {
-                $label = isset($item['_series_label']) ? sanitize_text_field((string) $item['_series_label']) : sanitize_text_field((string) ($item['label'] ?? ''));
+                $label = bbpa_sanitize_page_path_value($item['_series_label'] ?? ($item['label'] ?? ''));
                 $item['views_series'] = $series_by_label[$label] ?? $empty_series;
                 unset($item['_series_label']);
 
@@ -2011,17 +1952,28 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
         );
     }
 
-    /** Resolve a bounded, deduplicated set of observed hosts in one authenticated request. */
+    /**
+     * Resolve a bounded, deduplicated set of observed hosts in one authenticated request.
+     *
+     * Network work shares a 20-second budget. Hosts left when the budget is spent
+     * only get their already stored favicon, or the status "pending" so a later
+     * request can resolve them.
+     */
     public function get_favicons(WP_REST_Request $request): WP_REST_Response {
         $domains = array_slice(array_values(array_unique(array_filter(array_map('trim', explode(',', (string) $request->get_param('domains')))))), 0, 20);
         $resolver = new BBPA_Favicon_Resolver();
+        $resolver->set_time_budget(20.0);
         $favicons = [];
         foreach ($domains as $domain) {
             $host = $resolver->normalize_observed_host($domain);
             if ($host === '' || isset($favicons[$host])) continue;
-            $favicon = $resolver->resolve_favicon_for_domain($host);
+            $budget_exhausted = $resolver->is_time_budget_exhausted();
+            $favicon = $budget_exhausted
+                ? $resolver->get_cached_favicon_for_domain($host)
+                : $resolver->resolve_favicon_for_domain($host);
             $is_local = isset($favicon['url'], $favicon['path']);
-            $favicons[$host] = ['url' => $is_local ? (string) $favicon['url'] : '', 'is_local' => $is_local, 'status' => $is_local ? 'available' : 'unavailable'];
+            $status = $is_local ? 'available' : ($budget_exhausted ? 'pending' : 'unavailable');
+            $favicons[$host] = ['url' => $is_local ? (string) $favicon['url'] : '', 'is_local' => $is_local, 'status' => $status];
         }
         return new WP_REST_Response(['favicons' => $favicons], 200);
     }
@@ -2049,14 +2001,51 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
         $state = bbpa_get_setup_wizard_state();
         $user_id = get_current_user_id();
         $timestamp = current_time('mysql', true);
-        if ($action === 'start') { $state['status'] = 'in_progress'; $state['started_at'] = $state['started_at'] ?: $timestamp; }
-        elseif ($action === 'set_step') { $step = sanitize_key((string) $request->get_param('step')); if (!in_array($step, ['tracking', 'geolocation', 'referrers', 'complete'], true)) return new WP_Error('bbpa_invalid_setup_wizard_transition', '', ['status' => 400]); $state['current_step'] = $step; }
-        elseif ($action === 'set_choice') { $choice = sanitize_key((string) $request->get_param('choice')); if (!in_array($choice, ['advanced_stats', 'geoip_database', 'referrer_favicons'], true)) return new WP_Error('bbpa_invalid_setup_wizard_choice', '', ['status' => 400]); $state['choices'][$choice] = (bool) rest_sanitize_boolean($request->get_param('value')); }
-        elseif ($action === 'mark_auto_opened') { $state['auto_opened'] = true; }
-        elseif ($action === 'mark_geoip_downloaded') { $state['authorizations']['geoip_downloaded_at'] = $timestamp; $state['authorizations']['geoip_downloaded_by'] = $user_id; }
-        elseif ($action === 'mark_favicons_enabled') { $state['authorizations']['favicons_enabled_at'] = $timestamp; $state['authorizations']['favicons_enabled_by'] = $user_id; }
-        elseif ($action === 'complete') { $state['status'] = 'completed'; $state['current_step'] = 'complete'; $state['completed_at'] = $timestamp; $state['completed_by'] = $user_id; }
-        else return new WP_Error('bbpa_invalid_setup_wizard_action', '', ['status' => 400]);
+
+        if ($action === 'start') {
+            $state['status'] = 'in_progress';
+            $state['started_at'] = $state['started_at'] ?: $timestamp;
+        } elseif ($action === 'set_step') {
+            $step = sanitize_key((string) $request->get_param('step'));
+            if (!in_array($step, ['tracking', 'geolocation', 'referrers', 'complete'], true)) {
+                return new WP_Error(
+                    'bbpa_invalid_setup_wizard_transition',
+                    __('Invalid setup wizard step.', 'bimbeau-privacy-analytics'),
+                    ['status' => 400]
+                );
+            }
+            $state['current_step'] = $step;
+        } elseif ($action === 'set_choice') {
+            $choice = sanitize_key((string) $request->get_param('choice'));
+            if (!in_array($choice, ['advanced_stats', 'geoip_database', 'referrer_favicons'], true)) {
+                return new WP_Error(
+                    'bbpa_invalid_setup_wizard_choice',
+                    __('Invalid setup wizard choice.', 'bimbeau-privacy-analytics'),
+                    ['status' => 400]
+                );
+            }
+            $state['choices'][$choice] = (bool) rest_sanitize_boolean($request->get_param('value'));
+        } elseif ($action === 'mark_auto_opened') {
+            $state['auto_opened'] = true;
+        } elseif ($action === 'mark_geoip_downloaded') {
+            $state['authorizations']['geoip_downloaded_at'] = $timestamp;
+            $state['authorizations']['geoip_downloaded_by'] = $user_id;
+        } elseif ($action === 'mark_favicons_enabled') {
+            $state['authorizations']['favicons_enabled_at'] = $timestamp;
+            $state['authorizations']['favicons_enabled_by'] = $user_id;
+        } elseif ($action === 'complete') {
+            $state['status'] = 'completed';
+            $state['current_step'] = 'complete';
+            $state['completed_at'] = $timestamp;
+            $state['completed_by'] = $user_id;
+        } else {
+            return new WP_Error(
+                'bbpa_invalid_setup_wizard_action',
+                __('Invalid setup wizard action.', 'bimbeau-privacy-analytics'),
+                ['status' => 400]
+            );
+        }
+
         return new WP_REST_Response(['state' => bbpa_update_setup_wizard_state($state)], 200);
     }
 
@@ -2073,6 +2062,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             [
                 'range' => $range,
                 'limit' => $limit,
+                'contract' => 2,
             ]
         );
         $cached = $this->get_cached_payload($cache_key);
@@ -2102,10 +2092,8 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
         $items = array_map(
             function (array $row) use ($advanced_enabled): array {
-                $label = $this->normalize_json_text($row['label'] ?? '');
                 $item = [
-                    'label' => $label,
-                    '_series_label' => $label,
+                    'label' => $this->normalize_json_text($row['label'] ?? ''),
                     'hits' => (int) $row['hits'],
                 ];
 
@@ -2307,7 +2295,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             $entries = $entries_by_bucket[$bucket] ?? 0;
             $items[] = [
                 'bucket' => $bucket,
-                'pageViews' => $has_canonical_bucket ? ($overview_pageviews_by_bucket[$bucket] ?? 0) : ($pageviews_by_bucket[$bucket] ?? 0),
+                'pageViews' => $pageviews_by_bucket[$bucket] ?? 0,
                 'entries' => $entries,
                 'visits' => $entries,
                 'visitors' => $has_visitor_level_data
@@ -2422,7 +2410,13 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
         global $wpdb;
 
         $range = $this->get_day_range($request);
-        $cache_key = $this->get_cache_key('device-split', $range);
+        $cache_key = $this->get_cache_key(
+            'device-split',
+            [
+                'range' => $range,
+                'contract' => 2,
+            ]
+        );
         $cached = $this->get_cached_payload($cache_key);
         if ($cached !== null) {
             return new WP_REST_Response($cached, 200);
@@ -2447,14 +2441,12 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
         $items = array_map(
             function (array $row) use ($advanced_enabled): array {
-                $label = $this->normalize_json_text($row['label'] ?? '');
                 $item = [
-                    'label' => $label,
-                    '_series_label' => $label,
+                    'label' => $this->normalize_json_text($row['label'] ?? ''),
                     'hits' => (int) $row['hits'],
                 ];
 
-                if (function_exists('bbpa_is_ui_field_visible') && !bbpa_is_ui_field_visible('referrers', 'label', $advanced_enabled)) {
+                if (function_exists('bbpa_is_ui_field_visible') && !bbpa_is_ui_field_visible('devices', 'label', $advanced_enabled)) {
                     $item['label'] = '';
                 }
 
@@ -2507,36 +2499,14 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
      * Common date range args for day aggregation.
      */
     protected function get_date_range_args(): array {
-        return [
-            'start' => [
-                'required' => false,
-                'type' => 'string',
-                'sanitize_callback' => 'sanitize_text_field',
-            ],
-            'end' => [
-                'required' => false,
-                'type' => 'string',
-                'sanitize_callback' => 'sanitize_text_field',
-            ],
-        ];
+        return BBPA_REST_Query_Helpers::get_date_range_args();
     }
 
     /**
-     * Common datetime range args for hour aggregation.
+     * Common datetime range args for hour aggregation (same schema as day ranges).
      */
     private function get_datetime_range_args(): array {
-        return [
-            'start' => [
-                'required' => false,
-                'type' => 'string',
-                'sanitize_callback' => 'sanitize_text_field',
-            ],
-            'end' => [
-                'required' => false,
-                'type' => 'string',
-                'sanitize_callback' => 'sanitize_text_field',
-            ],
-        ];
+        return BBPA_REST_Query_Helpers::get_date_range_args();
     }
 
     /**
@@ -2553,86 +2523,19 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
 
     /**
      * Resolve day range with defaults.
+     *
+     * Delegates to the shared report helper so admin routes apply the same validation and
+     * the same maximum range length as the public report routes.
      */
     protected function get_day_range(WP_REST_Request $request): array {
-        $now = current_time('timestamp');
-        $default_end = wp_date('Y-m-d', $now);
-        $default_start = wp_date('Y-m-d', $now - (29 * DAY_IN_SECONDS));
-
-        $start = sanitize_text_field((string) $request->get_param('start'));
-        $end = sanitize_text_field((string) $request->get_param('end'));
-
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $start) || !$this->is_valid_day_value($start)) {
-            $start = $default_start;
-        }
-
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $end) || !$this->is_valid_day_value($end)) {
-            $end = $default_end;
-        }
-
-        if (strtotime($start) > strtotime($end)) {
-            $start = $default_start;
-            $end = $default_end;
-        }
-
-        return [
-            'start' => $start,
-            'end' => $end,
-        ];
+        return BBPA_REST_Query_Helpers::normalize_day_range($request);
     }
 
     /**
      * Resolve hour range with defaults.
      */
     private function get_hour_range(WP_REST_Request $request): array {
-        $now = current_time('timestamp');
-        $default_end = wp_date('Y-m-d H:00:00', $now);
-        $default_start = wp_date('Y-m-d H:00:00', $now - (23 * HOUR_IN_SECONDS));
-
-        $start = sanitize_text_field((string) $request->get_param('start'));
-        $end = sanitize_text_field((string) $request->get_param('end'));
-
-        if (!preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $start) || !$this->is_valid_hour_value($start)) {
-            $start = $default_start;
-        }
-
-        if (!preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $end) || !$this->is_valid_hour_value($end)) {
-            $end = $default_end;
-        }
-
-        if (strtotime($start) > strtotime($end)) {
-            $start = $default_start;
-            $end = $default_end;
-        }
-
-        return [
-            'start' => $start,
-            'end' => $end,
-        ];
-    }
-
-    /**
-     * Check whether a day value is a valid calendar date.
-     */
-    private function is_valid_day_value(string $value): bool {
-        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value, wp_timezone());
-        $errors = DateTimeImmutable::getLastErrors();
-
-        return $date instanceof DateTimeImmutable
-            && $date->format('Y-m-d') === $value
-            && (!is_array($errors) || ($errors['warning_count'] === 0 && $errors['error_count'] === 0));
-    }
-
-    /**
-     * Check whether a datetime value is valid.
-     */
-    private function is_valid_hour_value(string $value): bool {
-        $date = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $value, wp_timezone());
-        $errors = DateTimeImmutable::getLastErrors();
-
-        return $date instanceof DateTimeImmutable
-            && $date->format('Y-m-d H:i:s') === $value
-            && (!is_array($errors) || ($errors['warning_count'] === 0 && $errors['error_count'] === 0));
+        return BBPA_REST_Query_Helpers::normalize_hour_range($request);
     }
 
 
@@ -2665,8 +2568,6 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
             return null;
         }
 
-        $overview_pageviews_by_bucket = [];
-        $overview_visits_by_bucket = [];
         $visitors_by_bucket = [];
         $counted_visitors = [];
         foreach ($rows as $row) {
@@ -2696,22 +2597,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
      * Build an array of daily buckets for a range.
      */
     protected function get_day_buckets(string $start, string $end): array {
-        $timezone = wp_timezone();
-        $start_date = new DateTimeImmutable($start, $timezone);
-        $end_date = new DateTimeImmutable($end, $timezone);
-
-        $period = new DatePeriod(
-            $start_date,
-            new DateInterval('P1D'),
-            $end_date->modify('+1 day')
-        );
-
-        $buckets = [];
-        foreach ($period as $date) {
-            $buckets[] = $date->format('Y-m-d');
-        }
-
-        return $buckets;
+        return BBPA_REST_Query_Helpers::get_day_buckets($start, $end);
     }
 
     /**
@@ -2740,11 +2626,7 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
      * Determine if a database table exists.
      */
     protected function table_exists(string $table): bool {
-        global $wpdb;
-
-        $result = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table));
-
-        return $result === $table;
+        return BBPA_REST_Query_Helpers::table_exists($table);
     }
 
     /**
@@ -2772,51 +2654,18 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
      * Fetch cached response payload.
      */
     protected function get_cached_payload(string $cache_key): ?array {
-        $cached = wp_cache_get($cache_key, 'bbpa_admin');
-        if (is_array($cached)) {
-            return $cached;
-        }
-
-        $cached = get_transient($cache_key);
-
-        return is_array($cached) ? $cached : null;
+        return BBPA_REST_Query_Helpers::get_cached_payload($cache_key, 'bbpa_admin');
     }
 
     /**
      * Store cached response payload.
+     *
+     * @param bool $persist Whether the payload is also stored as a transient. Free-text
+     *                      searches only use the object cache, so they cannot fill the
+     *                      options table with one transient per typed term.
      */
-    protected function set_cached_payload(string $cache_key, array $payload): void {
-        $ttl = $this->get_cache_ttl();
-        if ($ttl <= 0) {
-            return;
-        }
-
-        wp_cache_set($cache_key, $payload, 'bbpa_admin', $ttl);
-        set_transient($cache_key, $payload, $ttl);
-    }
-
-    /**
-     * Resolve required capability.
-     */
-    private function get_required_capability(string $panel = 'dashboard'): string {
-        if (function_exists('bbpa_get_panel_capability')) {
-            $capability = bbpa_get_panel_capability($panel);
-        } else {
-            $capability = apply_filters('bbpa_admin_capability', 'manage_options');
-        }
-
-        return is_string($capability) && $capability !== '' ? $capability : 'manage_options';
-    }
-
-    /**
-     * Check current user access against global + panel capability policy.
-     */
-    private function current_user_can_access_panel(string $panel): bool {
-        if (function_exists('bbpa_current_user_can_access_panel')) {
-            return bbpa_current_user_can_access_panel($panel);
-        }
-
-        return current_user_can($this->get_required_capability($panel));
+    protected function set_cached_payload(string $cache_key, array $payload, bool $persist = true): void {
+        BBPA_REST_Query_Helpers::set_cached_payload($cache_key, $payload, 'bbpa_admin', $this->get_cache_ttl(), $persist);
     }
 
     /**
@@ -2834,111 +2683,31 @@ class BBPA_Admin_Controller extends WP_REST_Controller {
      * Determine whether plugin debug mode is enabled.
      */
     private function is_debug_mode_enabled(): bool {
-        if (function_exists('bbpa_is_debug_mode_enabled')) {
-            return bbpa_is_debug_mode_enabled();
-        }
-
-        $settings = function_exists('bbpa_get_settings') ? bbpa_get_settings() : [];
-
-        return !empty($settings['debug_enabled']);
-    }
-
-
-    /**
-     * Resolve runtime log level for admin endpoints.
-     */
-    private function get_log_level(): string {
-        return $this->is_debug_mode_enabled() ? 'debug' : 'info';
+        return BBPA_REST_Query_Helpers::is_debug_mode_enabled();
     }
 
     /**
-     * Determine whether strict debug logging is enabled for the current request.
-     */
-    private function is_strict_debug_mode_enabled(WP_REST_Request $request): bool {
-        if ($this->get_log_level() !== 'debug') {
-            return false;
-        }
-
-        $debug_header = sanitize_text_field((string) $request->get_header('X-BBPA-Debug'));
-        return $debug_header === '1';
-    }
-
-    /**
-     * Increment polling counter used by periodic aggregated logs.
-     */
-    private function increment_realtime_poll_iteration_counter(): int {
-        $cache_key = 'bbpa_realtime_poll_iteration';
-        $iteration = wp_cache_get($cache_key, 'bbpa_admin');
-        if (!is_int($iteration) || $iteration <= 0) {
-            $iteration = (int) get_transient($cache_key);
-        }
-
-        $iteration = max(0, $iteration) + 1;
-        wp_cache_set($cache_key, $iteration, 'bbpa_admin', HOUR_IN_SECONDS);
-        set_transient($cache_key, $iteration, HOUR_IN_SECONDS);
-
-        return $iteration;
-    }
-
-
-    /**
-     * Control repetitive debug logs for identical realtime contexts.
-     */
-    private function should_emit_debug_log(string $log_key, int $ttl): bool {
-        $ttl = max(1, $ttl);
-        $hashed_key = md5($log_key);
-        $cache_key = 'bbpa_admin_debug_log_' . $hashed_key;
-        $cached = wp_cache_get($cache_key, 'bbpa_admin');
-        if ($cached === 1) {
-            return false;
-        }
-
-        if (get_transient($cache_key) === '1') {
-            wp_cache_set($cache_key, 1, 'bbpa_admin', $ttl);
-            return false;
-        }
-
-        wp_cache_set($cache_key, 1, 'bbpa_admin', $ttl);
-        set_transient($cache_key, '1', $ttl);
-
-        return true;
-    }
-
-
-    /**
-     * Write compact info logs for actionable production monitoring.
-     */
-    private function log_info(string $message, array $context = [], int $every_n_iterations = 1): void {
-        if ($this->get_log_level() !== 'info') {
-            return;
-        }
-
-        $iteration = isset($context['iteration']) ? (int) $context['iteration'] : 0;
-        $period = max(1, $every_n_iterations);
-        if ($iteration <= 0 || ($iteration % $period) !== 0) {
-            return;
-        }
-
-        BBPA_Logger::channel('Admin')->info($message, $context);
-    }
-
-    /**
-     * Write structured debug logs for admin analytics endpoints.
+     * Write structured debug logs for admin analytics endpoints (debug level, written only in debug mode).
      */
     protected function log_debug(string $message, array $context = []): void {
         if (!$this->is_debug_mode_enabled()) {
             return;
         }
 
-        BBPA_Logger::channel('Admin')->info($message, $context);
+        BBPA_Logger::channel('Admin')->debug($message, $context);
     }
-    /** Add durable local favicons to the visible top-referrer rows only. */
+    /**
+     * Add durable local favicons to the visible top-referrer rows only.
+     *
+     * Rows whose label is masked by the field visibility matrix keep no favicon, so the
+     * favicon cannot reveal the hidden referrer domain.
+     */
     private function add_cached_referrer_favicons(array $items): array {
         $settings = function_exists('bbpa_get_settings') ? bbpa_get_settings() : [];
         if (empty($settings['referrer_favicons_enabled'])) { return $items; }
         $resolver = new BBPA_Favicon_Resolver();
         foreach ($items as &$item) {
-            $domain = trim((string) ($item['_series_label'] ?? $item['label'] ?? ''));
+            $domain = trim((string) ($item['label'] ?? ''));
             if ($domain === '') { continue; }
             $favicon = $resolver->get_cached_favicon_for_domain($domain);
             if (!empty($favicon['url']) && !empty($favicon['path'])) {

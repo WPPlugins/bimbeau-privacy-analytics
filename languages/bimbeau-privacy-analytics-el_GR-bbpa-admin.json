@@ -10,11 +10,11 @@
         "lang": "el_GR",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
-      " (%s)": [
-        " (%s)"
+      "%1$dh %2$dm": [
+        "%1$dω %2$dλ"
       ],
-      "%1$s at %2$s — %3$s: %4$s": [
-        "%1$s στις %2$s — %3$s: %4$s"
+      "%1$dm %2$ds": [
+        "%1$dλ %2$dδ"
       ],
       "%1$s – %2$s": [
         "%1$s – %2$s"
@@ -28,8 +28,11 @@
       "%1$s%% share": [
         "%1$s%% μερίδιο"
       ],
-      "%1$s: %2$s visits%3$s": [
-        "%1$s: %2$s επισκέψεις%3$s"
+      "%1$s: %2$s visits": [
+        "%1$s: %2$s επισκέψεις"
+      ],
+      "%1$s: %2$s visits (approximate country area)": [
+        "%1$s: %2$s επισκέψεις (κατά προσέγγιση περιοχή χώρας)"
       ],
       "%1$s: %2$s, %3$s": [
         "%1$s: %2$s, %3$s"
@@ -40,11 +43,22 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s: Προβολές σελίδων %2$s, επισκέπτες %3$s, προηγούμενες προβολές σελίδων %4$s, προηγούμενοι επισκέπτες %5$s"
       ],
-      "%s Visitor": [
-        "%s επισκέπτης"
+      "%ds": [
+        "%dδ"
       ],
-      "%s Visitors": [
+      "%s MB": [
+        "%s MB"
+      ],
+      "%s Visitor": [
+        "%s επισκέπτης",
         "%s επισκέπτες"
+      ],
+      "%s item": [
+        "%s στοιχείο",
+        "%s στοιχεία"
+      ],
+      "%s label": [
+        "Ετικέτα (%s)"
       ],
       "%s of total visitors": [
         "%s των συνολικών επισκέψεων"
@@ -52,6 +66,10 @@
       "%s page view": [
         "%s προβολή σελίδας",
         "%s προβολές σελίδας"
+      ],
+      "%s visitor": [
+        "%s επισκέπτης",
+        "%s επισκέπτες"
       ],
       "%s visitors": [
         "%s επισκέπτες"
@@ -100,6 +118,9 @@
       ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "Ένα CMP διαχειρίζεται τη συναίνεση cookies στον ιστότοπό σας. Εμφανίζει το banner cookies, αποθηκεύει τις επιλογές των επισκεπτών και επιτρέπει ή αποκλείει scripts αναλυτικών βάσει συναίνεσης."
+      ],
+      "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
+        "Υπάρχει αποθηκευμένο κλειδί άδειας. Αφήστε αυτό το πεδίο κενό για να το διατηρήσετε ή εισαγάγετε νέο κλειδί για να το αντικαταστήσετε."
       ],
       "AI Assistants": [
         "Βοηθοί ΤΝ"
@@ -209,8 +230,8 @@
       "Avg. time on page:": [
         "Μέσος χρόνος στη σελίδα:"
       ],
-      "Based on %1$d identified page views, representing %2$d%% of %3$d tracked page views.": [
-        "Βάσει %1$d αναγνωρισμένων προβολών σελίδας, που αντιπροσωπεύουν το %2$d%% από %3$d καταγεγραμμένες προβολές σελίδας."
+      "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
+        "Βάσει %1$s προβολών σελίδας των %2$s πιο ενεργών επισκεπτών, από σύνολο %3$s επισκεπτών στο επιλεγμένο εύρος."
       ],
       "Based on %s tracked page views in the selected range.": [
         "Βάσει %s καταγεγραμμένων προβολών σελίδας στο επιλεγμένο εύρος."
@@ -236,6 +257,9 @@
       "Block the advanced stats script until Statistics / Analytics consent is given.": [
         "Αποκλείστε το script προηγμένων στατιστικών μέχρι να δοθεί συναίνεση για Στατιστικά / Αναλυτικά."
       ],
+      "Bot": [
+        "Bot"
+      ],
       "Browser": [
         "Περιηγητής"
       ],
@@ -244,12 +268,6 @@
       ],
       "Browser version": [
         "Έκδοση περιηγητή"
-      ],
-      "Browser versions": [
-        "Εκδόσεις περιηγητή"
-      ],
-      "Browsers": [
-        "Περιηγητές"
       ],
       "CMP markers": [
         "Δείκτες CMP"
@@ -410,11 +428,11 @@
       "Device": [
         "Συσκευή"
       ],
-      "Device details": [
-        "Λεπτομέρειες συσκευής"
-      ],
       "Device page views": [
         "Προβολές σελίδας ανά συσκευή"
+      ],
+      "Device type": [
+        "Τύπος συσκευής"
       ],
       "Device usage breakdown": [
         "Κατανομή χρήσης συσκευών"
@@ -430,6 +448,9 @@
       ],
       "Display": [
         "Εμφάνιση"
+      ],
+      "Display format": [
+        "Μορφή οθόνης"
       ],
       "Display referrer favicons": [
         "Εμφάνιση favicon παραπομπής"
@@ -473,8 +494,14 @@
       "Endpoint:": [
         "Endpoint:"
       ],
+      "Engagement time": [
+        "Χρόνος αλληλεπίδρασης"
+      ],
       "Enriched tracker diagnostic": [
         "Διαγνωστικός έλεγχος εμπλουτισμένου tracker"
+      ],
+      "Enter page paths such as %s, not full web addresses.": [
+        "Εισαγάγετε διαδρομές σελίδων όπως %s, όχι πλήρεις διευθύνσεις ιστού."
       ],
       "Enter the MaxMind credentials": [
         "Εισαγάγετε τα διαπιστευτήρια MaxMind"
@@ -541,6 +568,9 @@
       ],
       "Examples:": [
         "Παραδείγματα:"
+      ],
+      "Excluded paths": [
+        "Εξαιρούμενες διαδρομές"
       ],
       "Exclusions": [
         "Εξαιρέσεις"
@@ -653,20 +683,23 @@
       "Installed": [
         "Εγκατεστημένο"
       ],
+      "Interactions": [
+        "Αλληλεπιδράσεις"
+      ],
       "Internal searches": [
         "Εσωτερικές αναζητήσεις"
       ],
-      "Keep report details for %(days)s days": [
-        "Keep report details for %(days)s days"
+      "Keep report details for %d days": [
+        "Keep report details for %d days"
       ],
-      "Keep report details for %(years)s years": [
-        "Keep report details for %(years)s years"
+      "Keep report details for %d years": [
+        "Keep report details for %d years"
       ],
       "Keep report details for 1 year": [
         "Keep report details for 1 year"
       ],
-      "Keep totals for %(years)s years": [
-        "Keep totals for %(years)s years"
+      "Keep totals for %d years": [
+        "Keep totals for %d years"
       ],
       "Keep totals for 1 year": [
         "Keep totals for 1 year"
@@ -698,8 +731,8 @@
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "Μόνο περιορισμένα στατιστικά κοινού. Χωρίς διαφημίσεις, χωρίς παρακολούθηση μεταξύ ιστότοπων, χωρίς επαναχρησιμοποίηση από τρίτους."
       ],
-      "Loading": [
-        "Φόρτωση"
+      "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
+        "Οι σελίδες της λίστας δεν μετρώνται πλέον μετά την αποθήκευση. Τα στατιστικά που έχουν ήδη καταγραφεί δεν αλλάζουν."
       ],
       "Loading KPIs…": [
         "Φόρτωση KPI…"
@@ -712,9 +745,6 @@
       ],
       "Loading device breakdown…": [
         "Φόρτωση κατανομής συσκευών…"
-      ],
-      "Loading device details…": [
-        "Φόρτωση λεπτομερειών συσκευής…"
       ],
       "Loading error.": [
         "Σφάλμα φόρτωσης."
@@ -745,6 +775,9 @@
       ],
       "Local GeoLite database — recommended": [
         "Τοπική βάση GeoLite (προεπιλογή)"
+      ],
+      "Location": [
+        "Τοποθεσία"
       ],
       "Location reports are unavailable until the local GeoIP database has been downloaded. Download it from the Geolocation settings page.": [
         "Οι αναφορές τοποθεσίας δεν είναι διαθέσιμες έως ότου ολοκληρωθεί η λήψη της τοπικής βάσης δεδομένων GeoIP. Κατεβάστε το από τη σελίδα ρυθμίσεων γεωγραφικής τοποθεσίας."
@@ -793,6 +826,9 @@
       ],
       "Missing admin configuration.": [
         "Λείπει ρύθμιση διαχειριστή."
+      ],
+      "Mobile": [
+        "Κινητό"
       ],
       "Mon": [
         "Δευ"
@@ -848,9 +884,6 @@
       "No device data available.": [
         "Δεν υπάρχουν διαθέσιμα δεδομένα συσκευών."
       ],
-      "No device details available.": [
-        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες συσκευής."
-      ],
       "No device usage available.": [
         "Δεν υπάρχουν διαθέσιμα δεδομένα χρήσης συσκευών."
       ],
@@ -871,9 +904,6 @@
       ],
       "No hourly details available for this page.": [
         "Δεν υπάρχουν διαθέσιμες ωριαίες λεπτομέρειες για αυτήν τη σελίδα."
-      ],
-      "No identified data is available for this period.": [
-        "Δεν υπάρχουν διαθέσιμα δεδομένα για αυτήν την περίοδο."
       ],
       "No missing pages available.": [
         "Δεν υπάρχουν διαθέσιμες σελίδες που λείπουν."
@@ -917,6 +947,9 @@
       "Numeric Account ID used for MaxMind API requests.": [
         "Αριθμητικό ID λογαριασμού που χρησιμοποιείται για αιτήματα API MaxMind."
       ],
+      "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
+        "Μία διαδρομή σελίδας ανά γραμμή, για παράδειγμα %1$s. Τα κεφαλαία και πεζά γράμματα, η τελική κάθετος και η συμβολοσειρά query αγνοούνται. Δεν υπάρχουν χαρακτήρες μπαλαντέρ: η %1$s δεν εξαιρεί την %2$s."
+      ],
       "Open": [
         "Άνοιγμα"
       ],
@@ -931,9 +964,6 @@
       ],
       "Operating system": [
         "Λειτουργικό σύστημα"
-      ],
-      "Operating systems": [
-        "Λειτουργικά συστήματα"
       ],
       "Operational": [
         "Λειτουργικό"
@@ -953,8 +983,8 @@
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Άλλες ρυθμίσεις χρησιμοποιούν τις προτεινόμενες προεπιλογές και μπορούν να αλλάξουν αργότερα από τις ρυθμίσεις του BimBeau Privacy Analytics."
       ],
-      "Page": [
-        "Σελίδα"
+      "Page %1$d of %2$d": [
+        "Σελίδα %1$d από %2$d"
       ],
       "Page views": [
         "Προβολές σελίδας"
@@ -1064,6 +1094,9 @@
       "Referring sites": [
         "Ιστότοποι παραπομπής"
       ],
+      "Reliable counting": [
+        "Αξιόπιστη καταμέτρηση"
+      ],
       "Reload page": [
         "Γεωεντοπισμός"
       ],
@@ -1072,6 +1105,9 @@
       ],
       "Remove query parameters from tracked URLs.": [
         "Αφαίρεση παραμέτρων query από τα παρακολουθούμενα URL."
+      ],
+      "Remove the saved license key": [
+        "Αφαίρεση του αποθηκευμένου κλειδιού άδειας"
       ],
       "Report details retention": [
         "Διατήρηση λεπτομερειών αναφορών"
@@ -1121,8 +1157,8 @@
       "Run diagnostic": [
         "Εκτέλεση διαγνωστικού"
       ],
-      "Run every %(days)s days": [
-        "Εκτέλεση κάθε %(days)s ημέρες"
+      "Run every %d days": [
+        "Εκτέλεση κάθε %d ημέρες"
       ],
       "Run every day": [
         "Εκτέλεση κάθε ημέρα"
@@ -1144,9 +1180,6 @@
       ],
       "Save settings": [
         "Αποθήκευση ρυθμίσεων"
-      ],
-      "Screen resolutions": [
-        "Αναλύσεις οθόνης"
       ],
       "Script ID:": [
         "ID script:"
@@ -1205,8 +1238,8 @@
       "Status": [
         "Κατάσταση"
       ],
-      "Step": [
-        "Βήμα"
+      "Step %1$d of %2$d": [
+        "Βήμα %1$d από %2$d"
       ],
       "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal.": [
         "Διακόψτε τη μέτρηση όταν ο περιηγητής του επισκέπτη στέλνει σήμα Do Not Track ή Global Privacy Control."
@@ -1217,8 +1250,8 @@
       "Sunday": [
         "Κυριακή"
       ],
-      "Table": [
-        "Πίνακας"
+      "Table: %s": [
+        "Πίνακας: %s"
       ],
       "Table: Acquisition channels": [
         "Πίνακας: Επισκέπτες"
@@ -1292,8 +1325,8 @@
       "Today": [
         "Σήμερα"
       ],
-      "Toggle sort order": [
-        "Εναλλαγή σειράς ταξινόμησης"
+      "Toggle sort order: %s": [
+        "Εναλλαγή σειράς ταξινόμησης: %s"
       ],
       "Top 404s": [
         "Κορυφαία 404"
@@ -1379,11 +1412,15 @@
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
       ],
+      "Visit journey": [
+        "Διαδρομή επίσκεψης"
+      ],
       "Visit measurement": [
         "Μέτρηση επισκέψεων"
       ],
       "Visitor": [
-        "Επισκέπτης"
+        "Επισκέπτης",
+        "Επισκέπτες"
       ],
       "Visitor ID hash": [
         "Hash ID επισκέπτη"
@@ -1457,38 +1494,11 @@
       "Zoom out map": [
         "Σμίκρυνση χάρτη"
       ],
-      "approximate country area": [
-        "κατά προσέγγιση περιοχή χώρας"
-      ],
-      "items": [
-        "στοιχεία"
-      ],
-      "label": [
-        "ετικέτα"
-      ],
-      "of": [
-        "από"
-      ],
-      "of 4": [
-        "από 4"
-      ],
-      "page view": [
-        "προβολή σελίδας",
-        "προβολές σελίδας"
-      ],
       "unknown endpoint": [
         "άγνωστο endpoint"
       ],
       "unknown status": [
         "άγνωστη κατάσταση"
-      ],
-      "view": [
-        "προβολή",
-        "προβολές"
-      ],
-      "visitor": [
-        "Επισκέπτης",
-        "Επισκέπτες"
       ]
     }
   }

@@ -10,11 +10,11 @@
         "lang": "tr_TR",
         "plural-forms": "nplurals=1; plural=0;"
       },
-      " (%s)": [
-        " (%s)"
+      "%1$dh %2$dm": [
+        "%1$dsa %2$ddk"
       ],
-      "%1$s at %2$s — %3$s: %4$s": [
-        "%1$s, %2$s — %3$s: %4$s"
+      "%1$dm %2$ds": [
+        "%1$ddk %2$dsn"
       ],
       "%1$s – %2$s": [
         "%1$s – %2$s"
@@ -28,8 +28,11 @@
       "%1$s%% share": [
         "%1$s%% pay"
       ],
-      "%1$s: %2$s visits%3$s": [
-        "%1$s: %2$s ziyaret%3$s"
+      "%1$s: %2$s visits": [
+        "%1$s: %2$s ziyaret"
+      ],
+      "%1$s: %2$s visits (approximate country area)": [
+        "%1$s: %2$s ziyaret (yaklaşık ülke alanı)"
       ],
       "%1$s: %2$s, %3$s": [
         "%1$s: %2$s, %3$s"
@@ -40,17 +43,29 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s: Sayfa görüntülemeleri %2$s, ziyaretçiler %3$s, önceki sayfa görüntülemeleri %4$s, önceki ziyaretçiler %5$s"
       ],
+      "%ds": [
+        "%dsn"
+      ],
+      "%s MB": [
+        "%s MB"
+      ],
       "%s Visitor": [
         "%s ziyaretçi"
       ],
-      "%s Visitors": [
-        "%s ziyaretçi"
+      "%s item": [
+        "%s öğe"
+      ],
+      "%s label": [
+        "Etiket (%s)"
       ],
       "%s of total visitors": [
         "toplam ziyaretlerin %s kadarı"
       ],
       "%s page view": [
         "%s sayfa görüntüleme"
+      ],
+      "%s visitor": [
+        "%s ziyaretçi"
       ],
       "%s visitors": [
         "%s ziyaretçi"
@@ -99,6 +114,9 @@
       ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "CMP, web sitenizde çerez onayını yönetir. Çerez banner’ını gösterir, ziyaretçi tercihlerini saklar ve onaya göre analiz betiklerine izin verir veya onları engeller."
+      ],
+      "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
+        "Kayıtlı bir lisans anahtarı var. Korumak için bu alanı boş bırakın veya değiştirmek için yeni bir anahtar girin."
       ],
       "AI Assistants": [
         "Yapay zekâ asistanları"
@@ -208,8 +226,8 @@
       "Avg. time on page:": [
         "Sayfada ort. süre:"
       ],
-      "Based on %1$d identified page views, representing %2$d%% of %3$d tracked page views.": [
-        "%1$d tanımlanmış sayfa görüntülemesine dayanır; bu, izlenen %3$d sayfa görüntülemesinin %2$d%% oranıdır."
+      "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
+        "Seçilen aralıktaki toplam %3$s ziyaretçiden en etkin %2$s ziyaretçinin %1$s sayfa görüntülemesine göre."
       ],
       "Based on %s tracked page views in the selected range.": [
         "Seçilen aralıkta izlenen %s sayfa görüntülemesine göre."
@@ -235,6 +253,9 @@
       "Block the advanced stats script until Statistics / Analytics consent is given.": [
         "Gelişmiş istatistik betiğini İstatistik / Analitik onayı verilene kadar engelleyin."
       ],
+      "Bot": [
+        "Bot"
+      ],
       "Browser": [
         "Tarayıcı"
       ],
@@ -243,12 +264,6 @@
       ],
       "Browser version": [
         "Tarayıcı sürümü"
-      ],
-      "Browser versions": [
-        "Tarayıcı sürümleri"
-      ],
-      "Browsers": [
-        "Tarayıcılar"
       ],
       "CMP markers": [
         "CMP işaretleri"
@@ -409,11 +424,11 @@
       "Device": [
         "Cihaz"
       ],
-      "Device details": [
-        "Cihaz ayrıntıları"
-      ],
       "Device page views": [
         "Cihaz sayfa görüntülemeleri"
+      ],
+      "Device type": [
+        "Cihaz türü"
       ],
       "Device usage breakdown": [
         "Cihaz kullanımı kırılımı"
@@ -429,6 +444,9 @@
       ],
       "Display": [
         "Göster"
+      ],
+      "Display format": [
+        "Ekran biçimi"
       ],
       "Display referrer favicons": [
         "Yönlendiren favori simgelerini görüntüle"
@@ -472,8 +490,14 @@
       "Endpoint:": [
         "Uç nokta:"
       ],
+      "Engagement time": [
+        "Etkileşim süresi"
+      ],
       "Enriched tracker diagnostic": [
         "Zenginleştirilmiş izleyici tanısı"
+      ],
+      "Enter page paths such as %s, not full web addresses.": [
+        "Tam web adresleri değil, %s gibi sayfa yolları girin."
       ],
       "Enter the MaxMind credentials": [
         "MaxMind kimlik bilgilerini girin"
@@ -540,6 +564,9 @@
       ],
       "Examples:": [
         "Örnekler:"
+      ],
+      "Excluded paths": [
+        "Hariç tutulan yollar"
       ],
       "Exclusions": [
         "Hariç tutmalar"
@@ -652,20 +679,23 @@
       "Installed": [
         "Yüklendi"
       ],
+      "Interactions": [
+        "Etkileşimler"
+      ],
       "Internal searches": [
         "Dahili aramalar"
       ],
-      "Keep report details for %(days)s days": [
-        "Keep report details for %(days)s days"
+      "Keep report details for %d days": [
+        "Keep report details for %d days"
       ],
-      "Keep report details for %(years)s years": [
-        "Keep report details for %(years)s years"
+      "Keep report details for %d years": [
+        "Keep report details for %d years"
       ],
       "Keep report details for 1 year": [
         "Keep report details for 1 year"
       ],
-      "Keep totals for %(years)s years": [
-        "Keep totals for %(years)s years"
+      "Keep totals for %d years": [
+        "Keep totals for %d years"
       ],
       "Keep totals for 1 year": [
         "Keep totals for 1 year"
@@ -697,8 +727,8 @@
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "Yalnızca sınırlı kitle istatistikleri. Reklam yok, siteler arası izleme yok, üçüncü taraf yeniden kullanımı yok."
       ],
-      "Loading": [
-        "Yükleniyor"
+      "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
+        "Listelenen sayfalar kaydettikten sonra artık sayılmaz. Daha önce kaydedilmiş istatistikler değişmez."
       ],
       "Loading KPIs…": [
         "KPI’lar yükleniyor…"
@@ -711,9 +741,6 @@
       ],
       "Loading device breakdown…": [
         "Cihaz dağılımı yükleniyor…"
-      ],
-      "Loading device details…": [
-        "Cihaz ayrıntıları yükleniyor…"
       ],
       "Loading error.": [
         "Yükleme hatası."
@@ -744,6 +771,9 @@
       ],
       "Local GeoLite database — recommended": [
         "Yerel GeoLite veritabanı (varsayılan)"
+      ],
+      "Location": [
+        "Konum"
       ],
       "Location reports are unavailable until the local GeoIP database has been downloaded. Download it from the Geolocation settings page.": [
         "Yerel GeoIP veritabanı indirilene kadar konum raporları kullanılamaz. Coğrafi Konum ayarları sayfasından indirin."
@@ -792,6 +822,9 @@
       ],
       "Missing admin configuration.": [
         "Yönetici yapılandırması eksik."
+      ],
+      "Mobile": [
+        "Mobil"
       ],
       "Mon": [
         "Pzt"
@@ -847,9 +880,6 @@
       "No device data available.": [
         "Cihaz verisi mevcut değil."
       ],
-      "No device details available.": [
-        "Cihaz ayrıntısı mevcut değil."
-      ],
       "No device usage available.": [
         "Cihaz kullanımı mevcut değil."
       ],
@@ -870,9 +900,6 @@
       ],
       "No hourly details available for this page.": [
         "Bu sayfa için saatlik ayrıntı mevcut değil."
-      ],
-      "No identified data is available for this period.": [
-        "Bu dönem için veri mevcut değil."
       ],
       "No missing pages available.": [
         "Eksik sayfa mevcut değil."
@@ -916,6 +943,9 @@
       "Numeric Account ID used for MaxMind API requests.": [
         "MaxMind API istekleri için kullanılan sayısal Hesap Kimliği."
       ],
+      "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
+        "Her satıra bir sayfa yolu, örneğin %1$s. Büyük/küçük harf, sondaki eğik çizgi ve sorgu dizesi yok sayılır. Joker karakter yoktur: %1$s, %2$s yolunu hariç tutmaz."
+      ],
       "Open": [
         "Aç"
       ],
@@ -930,9 +960,6 @@
       ],
       "Operating system": [
         "İşletim sistemi"
-      ],
-      "Operating systems": [
-        "İşletim sistemleri"
       ],
       "Operational": [
         "Çalışıyor"
@@ -952,8 +979,8 @@
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Diğer ayarlar önerilen varsayılanları kullanır ve daha sonra BimBeau Gizlilik Analizi ayarlarından değiştirilebilir."
       ],
-      "Page": [
-        "Sayfa"
+      "Page %1$d of %2$d": [
+        "Sayfa %1$d / %2$d"
       ],
       "Page views": [
         "Sayfa görüntülemeleri"
@@ -1063,6 +1090,9 @@
       "Referring sites": [
         "Yönlendiren siteler"
       ],
+      "Reliable counting": [
+        "Güvenilir sayım"
+      ],
       "Reload page": [
         "Coğrafi konum"
       ],
@@ -1071,6 +1101,9 @@
       ],
       "Remove query parameters from tracked URLs.": [
         "İzlenen URL’lerden sorgu parametrelerini kaldır."
+      ],
+      "Remove the saved license key": [
+        "Kayıtlı lisans anahtarını kaldır"
       ],
       "Report details retention": [
         "Rapor ayrıntıları saklama süresi"
@@ -1120,8 +1153,8 @@
       "Run diagnostic": [
         "Tanıyı çalıştır"
       ],
-      "Run every %(days)s days": [
-        "Her %(days)s günde bir çalıştır"
+      "Run every %d days": [
+        "Her %d günde bir çalıştır"
       ],
       "Run every day": [
         "Her gün çalıştır"
@@ -1143,9 +1176,6 @@
       ],
       "Save settings": [
         "Ayarları kaydet"
-      ],
-      "Screen resolutions": [
-        "Ekran çözünürlükleri"
       ],
       "Script ID:": [
         "Betik kimliği:"
@@ -1204,8 +1234,8 @@
       "Status": [
         "Durum"
       ],
-      "Step": [
-        "Adım"
+      "Step %1$d of %2$d": [
+        "Adım %1$d / %2$d"
       ],
       "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal.": [
         "Ziyaretçinin tarayıcısı Do Not Track veya Global Privacy Control sinyali gönderdiğinde ölçümü durdur."
@@ -1216,8 +1246,8 @@
       "Sunday": [
         "Pazar"
       ],
-      "Table": [
-        "Tablo"
+      "Table: %s": [
+        "Tablo: %s"
       ],
       "Table: Acquisition channels": [
         "Tablo: Ziyaretçiler"
@@ -1291,8 +1321,8 @@
       "Today": [
         "Bugün"
       ],
-      "Toggle sort order": [
-        "Sıralama yönünü değiştir"
+      "Toggle sort order: %s": [
+        "Sıralama yönünü değiştir: %s"
       ],
       "Top 404s": [
         "En çok 404"
@@ -1378,6 +1408,9 @@
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
       ],
+      "Visit journey": [
+        "Ziyaret yolculuğu"
+      ],
       "Visit measurement": [
         "Ziyaret ölçümü"
       ],
@@ -1456,35 +1489,11 @@
       "Zoom out map": [
         "Haritada uzaklaştır"
       ],
-      "approximate country area": [
-        "yaklaşık ülke alanı"
-      ],
-      "items": [
-        "öğe"
-      ],
-      "label": [
-        "etiket"
-      ],
-      "of": [
-        "/"
-      ],
-      "of 4": [
-        "4'ten"
-      ],
-      "page view": [
-        "sayfa görüntüleme"
-      ],
       "unknown endpoint": [
         "bilinmeyen uç nokta"
       ],
       "unknown status": [
         "bilinmeyen durum"
-      ],
-      "view": [
-        "görüntülenme"
-      ],
-      "visitor": [
-        "ziyaretçi"
       ]
     }
   }

@@ -4,7 +4,7 @@ Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.45.183
+Stable Tag: 8.47.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -212,6 +212,49 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — White-label the interface, choose visible panels, and configure Quick Stats.
 
 == Changelog ==
+
+= 8.47.3 =
+[Improvement] Improve referrer favicon discovery, loading feedback and compatibility while preserving SSRF and SVG security protections.
+[Fix] Improve French translations across the plugin and align wording, labels, punctuation and plural forms with WordPress conventions.
+[Fix] Prevent the setup assistant from resetting unrelated settings and improve its error handling and recovery.
+[Security] Improve MaxMind credential handling by keeping saved license keys out of browser responses and debug logs.
+[Performance] Optimize plugin settings loading and reduce unnecessary database, cache and filesystem operations.
+[Fix] Restore full admin compatibility with WordPress 6.4 and 6.5.
+[Improvement] Improve admin accessibility, translations, date/number formatting and keyboard navigation.
+[Fix] Improve Real-time visitor counting, polling, table rendering and bot exclusion.
+[Performance] Reduce Real-time requests, prevent overlapping polling and pause background requests when unnecessary.
+[Performance] Optimize database upgrades, schema checks and migrations to avoid repeated or unnecessary queries and `ALTER TABLE` operations.
+[Fix] Make database upgrades and repairs safer with locking, retry limits and resumable migrations.
+[Fix] Improve tracking compatibility with Plain permalinks, custom REST configurations and script optimization plugins.
+[Fix] Correct role and path exclusions so excluded visitors and pages are consistently ignored across analytics.
+[Fix] Improve bot detection for crawlers, headless browsers, SEO tools, Lighthouse/PageSpeed and uptime monitors.
+[Fix] Improve visit, entry/exit and visitor counting to prevent internal navigation, concurrent page loads or delayed heartbeats from creating incorrect statistics.
+[Fix] Improve active-time tracking while reducing heartbeat requests.
+[Improvement] Strengthen Do Not Track and Global Privacy Control handling.
+[Fix] Improve GeoIP database downloading, updating, migration and error recovery.
+[Performance] Reduce GeoIP file, cache and MaxMind API operations.
+[Security] Strengthen GeoIP storage, temporary-file handling and protection against direct database downloads.
+[Security] Improve referrer favicon fetching protections, including DNS rebinding and private-network checks.
+[Fix] Improve Top Pages, Referrers, Entry/Exit Pages and 404 reports, including campaign URLs, trailing slashes and subdirectory WordPress installations.
+[Fix] Correct handling of accented, non-Latin and encoded page URLs across tracking, visitors, realtime, Top Pages, Entry/Exit Pages and 404 reports.
+[Fix] Consolidate equivalent encoded URLs correctly instead of merging them with unrelated pages or the home page.
+[Feature] Add an Excluded paths setting to prevent selected pages from being included in analytics.
+[Fix] Improve Excluded paths parsing and matching, including query strings, trailing slashes, letter case and comma-separated paths.
+[Fix] Make analytics periods, retention, visitor counts, trends, 404s and searches consistently use the WordPress site timezone.
+[Fix] Correct period comparisons around UTC offsets and daylight-saving changes.
+[Performance] Move raw logs and Real-time visitor data to dedicated database tables for better scalability and concurrency.
+[Performance] Improve analytics caching, retention cleanup and batch processing on larger datasets.
+[Security] Strengthen public hit ingestion with improved IP parsing, rate limiting, timestamp validation and optional proxy restrictions.
+[Security] Limit abusive 404, search-term and page-title requests from bots or scanners.
+[Improvement] Improve multisite activation, deactivation, uninstall and data-cleanup behaviour.
+[Fix] Make manual and automatic retention cleanup follow the same rules.
+[Improvement] Consolidate shared tracking, privacy, REST permission, caching and database-detection logic.
+[Fix] Improve admin session-expiration handling so expired sessions show a clear reload message instead of broken reports.
+[Performance] Reduce duplicate report, map and admin requests and reuse already loaded data where possible.
+[Improvement] Improve debug logging consistency across REST, GeoIP, favicons and tracking.
+[Build] Improve release packaging, translation generation and validation to keep Free packages clean and reliable.
+[Build] Harden deployment and release tooling and remove unused development files from distributed packages.
+[Improvement] Reduce plugin package size by removing files that WordPress does not use.
 
 = 8.45.183 =
 Fixes — Prevent Free/Pro activation conflicts from being reported as fatal WordPress errors.

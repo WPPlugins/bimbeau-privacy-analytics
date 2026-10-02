@@ -10,11 +10,11 @@
         "lang": "it_IT",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
-      " (%s)": [
-        " (%s)"
+      "%1$dh %2$dm": [
+        "%1$dh %2$dm"
       ],
-      "%1$s at %2$s — %3$s: %4$s": [
-        "%1$s alle %2$s — %3$s: %4$s"
+      "%1$dm %2$ds": [
+        "%1$dm %2$ds"
       ],
       "%1$s – %2$s": [
         "%1$s – %2$s"
@@ -28,8 +28,11 @@
       "%1$s%% share": [
         "%1$s%% quota"
       ],
-      "%1$s: %2$s visits%3$s": [
-        "%1$s: %2$s visite%3$s"
+      "%1$s: %2$s visits": [
+        "%1$s: %2$s visite"
+      ],
+      "%1$s: %2$s visits (approximate country area)": [
+        "%1$s: %2$s visite (area approssimativa del paese)"
       ],
       "%1$s: %2$s, %3$s": [
         "%1$s: %2$s, %3$s"
@@ -40,11 +43,22 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s: visualizzazioni di pagina %2$s, visitatori %3$s, visualizzazioni di pagina precedenti %4$s, visitatori precedenti %5$s"
       ],
-      "%s Visitor": [
-        "%s visitatore"
+      "%ds": [
+        "%ds"
       ],
-      "%s Visitors": [
+      "%s MB": [
+        "%s MB"
+      ],
+      "%s Visitor": [
+        "%s visitatore",
         "%s visitatori"
+      ],
+      "%s item": [
+        "%s elemento",
+        "%s elementi"
+      ],
+      "%s label": [
+        "Etichetta (%s)"
       ],
       "%s of total visitors": [
         "%s delle visite totali"
@@ -52,6 +66,10 @@
       "%s page view": [
         "%s visualizzazione pagina",
         "%s visualizzazioni pagina"
+      ],
+      "%s visitor": [
+        "%s visitatore",
+        "%s visitatori"
       ],
       "%s visitors": [
         "%s visitatori"
@@ -100,6 +118,9 @@
       ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "Una CMP gestisce il consenso ai cookie sul tuo sito. Mostra il banner cookie, memorizza le scelte dei visitatori e consente o blocca gli script di analisi in base al consenso."
+      ],
+      "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
+        "È salvata una chiave di licenza. Lascia vuoto questo campo per mantenerla o inserisci una nuova chiave per sostituirla."
       ],
       "AI Assistants": [
         "Assistenti IA"
@@ -209,8 +230,8 @@
       "Avg. time on page:": [
         "Tempo medio sulla pagina:"
       ],
-      "Based on %1$d identified page views, representing %2$d%% of %3$d tracked page views.": [
-        "Basato su %1$d visualizzazioni di pagina identificate, pari al %2$d%% di %3$d visualizzazioni di pagina monitorate."
+      "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
+        "Basato su %1$s visualizzazioni pagina dei %2$s visitatori più attivi, su un totale di %3$s visitatori nell'intervallo selezionato."
       ],
       "Based on %s tracked page views in the selected range.": [
         "Basato su %s visualizzazioni pagina tracciate nell'intervallo selezionato."
@@ -236,6 +257,9 @@
       "Block the advanced stats script until Statistics / Analytics consent is given.": [
         "Blocca lo script delle statistiche avanzate finché non viene dato il consenso Statistiche / Analytics."
       ],
+      "Bot": [
+        "Bot"
+      ],
       "Browser": [
         "Browser"
       ],
@@ -244,12 +268,6 @@
       ],
       "Browser version": [
         "Versione browser"
-      ],
-      "Browser versions": [
-        "Versioni browser"
-      ],
-      "Browsers": [
-        "Browser"
       ],
       "CMP markers": [
         "Marker CMP"
@@ -410,11 +428,11 @@
       "Device": [
         "Dispositivo"
       ],
-      "Device details": [
-        "Dettagli dispositivo"
-      ],
       "Device page views": [
         "Visualizzazioni per dispositivo"
+      ],
+      "Device type": [
+        "Tipo di dispositivo"
       ],
       "Device usage breakdown": [
         "Ripartizione utilizzo dispositivi"
@@ -430,6 +448,9 @@
       ],
       "Display": [
         "Mostra"
+      ],
+      "Display format": [
+        "Formato di visualizzazione"
       ],
       "Display referrer favicons": [
         "Visualizza le favicon dei referrer"
@@ -473,8 +494,14 @@
       "Endpoint:": [
         "Endpoint:"
       ],
+      "Engagement time": [
+        "Tempo di coinvolgimento"
+      ],
       "Enriched tracker diagnostic": [
         "Diagnostica del tracciamento arricchito"
+      ],
+      "Enter page paths such as %s, not full web addresses.": [
+        "Inserisci percorsi di pagina come %s, non indirizzi web completi."
       ],
       "Enter the MaxMind credentials": [
         "Inserisci le credenziali MaxMind"
@@ -541,6 +568,9 @@
       ],
       "Examples:": [
         "Esempi:"
+      ],
+      "Excluded paths": [
+        "Percorsi esclusi"
       ],
       "Exclusions": [
         "Esclusioni"
@@ -653,20 +683,23 @@
       "Installed": [
         "Installato"
       ],
+      "Interactions": [
+        "Interazioni"
+      ],
       "Internal searches": [
         "Ricerche interne"
       ],
-      "Keep report details for %(days)s days": [
-        "Keep report details for %(days)s days"
+      "Keep report details for %d days": [
+        "Keep report details for %d days"
       ],
-      "Keep report details for %(years)s years": [
-        "Keep report details for %(years)s years"
+      "Keep report details for %d years": [
+        "Keep report details for %d years"
       ],
       "Keep report details for 1 year": [
         "Keep report details for 1 year"
       ],
-      "Keep totals for %(years)s years": [
-        "Keep totals for %(years)s years"
+      "Keep totals for %d years": [
+        "Keep totals for %d years"
       ],
       "Keep totals for 1 year": [
         "Keep totals for 1 year"
@@ -698,8 +731,8 @@
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "Solo statistiche pubblico limitate. Nessuna pubblicità, nessun tracciamento cross-site, nessun riutilizzo da terze parti."
       ],
-      "Loading": [
-        "Caricamento"
+      "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
+        "Le pagine elencate non vengono più conteggiate dopo il salvataggio. Le statistiche già registrate non cambiano."
       ],
       "Loading KPIs…": [
         "Caricamento KPI…"
@@ -712,9 +745,6 @@
       ],
       "Loading device breakdown…": [
         "Caricamento ripartizione dispositivi…"
-      ],
-      "Loading device details…": [
-        "Caricamento dettagli dispositivo…"
       ],
       "Loading error.": [
         "Errore di caricamento."
@@ -745,6 +775,9 @@
       ],
       "Local GeoLite database — recommended": [
         "Database GeoLite locale (predefinito)"
+      ],
+      "Location": [
+        "Posizione"
       ],
       "Location reports are unavailable until the local GeoIP database has been downloaded. Download it from the Geolocation settings page.": [
         "I rapporti sulla posizione non sono disponibili finché non viene scaricato il database GeoIP locale. Scaricalo dalla pagina delle impostazioni di geolocalizzazione."
@@ -793,6 +826,9 @@
       ],
       "Missing admin configuration.": [
         "Configurazione amministratore mancante."
+      ],
+      "Mobile": [
+        "Mobile"
       ],
       "Mon": [
         "Lun"
@@ -848,9 +884,6 @@
       "No device data available.": [
         "Nessun dato dispositivo disponibile."
       ],
-      "No device details available.": [
-        "Nessun dettaglio dispositivo disponibile."
-      ],
       "No device usage available.": [
         "Nessun dato di utilizzo dispositivi disponibile."
       ],
@@ -871,9 +904,6 @@
       ],
       "No hourly details available for this page.": [
         "Nessun dettaglio orario disponibile per questa pagina."
-      ],
-      "No identified data is available for this period.": [
-        "Nessun dato disponibile per questo periodo."
       ],
       "No missing pages available.": [
         "Nessuna pagina mancante disponibile."
@@ -917,6 +947,9 @@
       "Numeric Account ID used for MaxMind API requests.": [
         "ID account numerico usato per le richieste API MaxMind."
       ],
+      "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
+        "Un percorso di pagina per riga, ad esempio %1$s. Maiuscole e minuscole, la barra finale e la stringa di query vengono ignorate. Non ci sono caratteri jolly: %1$s non esclude %2$s."
+      ],
       "Open": [
         "Apri"
       ],
@@ -931,9 +964,6 @@
       ],
       "Operating system": [
         "Sistema operativo"
-      ],
-      "Operating systems": [
-        "Sistemi operativi"
       ],
       "Operational": [
         "Operativo"
@@ -953,8 +983,8 @@
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Altre impostazioni utilizzano le impostazioni predefinite consigliate e possono essere modificate in seguito dalle impostazioni di BimBeau Privacy Analytics."
       ],
-      "Page": [
-        "Pagina"
+      "Page %1$d of %2$d": [
+        "Pagina %1$d di %2$d"
       ],
       "Page views": [
         "Pagine viste"
@@ -1064,6 +1094,9 @@
       "Referring sites": [
         "Siti di riferimento"
       ],
+      "Reliable counting": [
+        "Conteggio affidabile"
+      ],
       "Reload page": [
         "Geolocalizzazione"
       ],
@@ -1072,6 +1105,9 @@
       ],
       "Remove query parameters from tracked URLs.": [
         "Rimuovi i parametri di query dagli URL tracciati."
+      ],
+      "Remove the saved license key": [
+        "Rimuovi la chiave di licenza salvata"
       ],
       "Report details retention": [
         "Conservazione dei dettagli dei report"
@@ -1121,8 +1157,8 @@
       "Run diagnostic": [
         "Esegui diagnostica"
       ],
-      "Run every %(days)s days": [
-        "Esegui ogni %(days)s giorni"
+      "Run every %d days": [
+        "Esegui ogni %d giorni"
       ],
       "Run every day": [
         "Esegui ogni giorno"
@@ -1144,9 +1180,6 @@
       ],
       "Save settings": [
         "Salva impostazioni"
-      ],
-      "Screen resolutions": [
-        "Risoluzioni schermo"
       ],
       "Script ID:": [
         "ID script:"
@@ -1205,8 +1238,8 @@
       "Status": [
         "Stato"
       ],
-      "Step": [
-        "Fare un passo"
+      "Step %1$d of %2$d": [
+        "Passaggio %1$d di %2$d"
       ],
       "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal.": [
         "Interrompi la misurazione quando il browser del visitatore invia un segnale Do Not Track o Global Privacy Control."
@@ -1217,8 +1250,8 @@
       "Sunday": [
         "Domenica"
       ],
-      "Table": [
-        "Tabella"
+      "Table: %s": [
+        "Tabella: %s"
       ],
       "Table: Acquisition channels": [
         "Tabella: visitatori"
@@ -1292,8 +1325,8 @@
       "Today": [
         "Oggi"
       ],
-      "Toggle sort order": [
-        "Alterna ordine di ordinamento"
+      "Toggle sort order: %s": [
+        "Alterna ordine di ordinamento: %s"
       ],
       "Top 404s": [
         "404 principali"
@@ -1379,11 +1412,15 @@
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
       ],
+      "Visit journey": [
+        "Percorso della visita"
+      ],
       "Visit measurement": [
         "Misurazione visite"
       ],
       "Visitor": [
-        "Visitatore"
+        "Visitatore",
+        "Visitatori"
       ],
       "Visitor ID hash": [
         "Hash ID visitatore"
@@ -1457,38 +1494,11 @@
       "Zoom out map": [
         "Riduci mappa"
       ],
-      "approximate country area": [
-        "area approssimativa del paese"
-      ],
-      "items": [
-        "elementi"
-      ],
-      "label": [
-        "etichetta"
-      ],
-      "of": [
-        "di"
-      ],
-      "of 4": [
-        "di 4"
-      ],
-      "page view": [
-        "visualizzazione pagina",
-        "visualizzazioni pagina"
-      ],
       "unknown endpoint": [
         "endpoint sconosciuto"
       ],
       "unknown status": [
         "stato sconosciuto"
-      ],
-      "view": [
-        "visualizzazione",
-        "visualizzazioni"
-      ],
-      "visitor": [
-        "visitatore",
-        "visitatori"
       ]
     }
   }

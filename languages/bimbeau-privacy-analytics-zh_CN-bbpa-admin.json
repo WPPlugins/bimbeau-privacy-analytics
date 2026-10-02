@@ -10,11 +10,11 @@
         "lang": "zh_CN",
         "plural-forms": "nplurals=1; plural=0;"
       },
-      " (%s)": [
-        "（%s）"
+      "%1$dh %2$dm": [
+        "%1$d小时 %2$d分"
       ],
-      "%1$s at %2$s — %3$s: %4$s": [
-        "%1$s %2$s — %3$s：%4$s"
+      "%1$dm %2$ds": [
+        "%1$d分 %2$d秒"
       ],
       "%1$s – %2$s": [
         "%1$s – %2$s"
@@ -28,8 +28,11 @@
       "%1$s%% share": [
         "%1$s%% 占比"
       ],
-      "%1$s: %2$s visits%3$s": [
-        "%1$s：%2$s 次访问%3$s"
+      "%1$s: %2$s visits": [
+        "%1$s：%2$s 次访问"
+      ],
+      "%1$s: %2$s visits (approximate country area)": [
+        "%1$s：%2$s 次访问（近似国家/地区范围）"
       ],
       "%1$s: %2$s, %3$s": [
         "%1$s：%2$s，%3$s"
@@ -40,17 +43,29 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s：页面浏览量 %2$s，访客 %3$s，上一周期页面浏览量 %4$s，上一周期访客 %5$s"
       ],
+      "%ds": [
+        "%d秒"
+      ],
+      "%s MB": [
+        "%s MB"
+      ],
       "%s Visitor": [
         "%s 位访客"
       ],
-      "%s Visitors": [
-        "%s 位访客"
+      "%s item": [
+        "%s 项"
+      ],
+      "%s label": [
+        "标签（%s）"
       ],
       "%s of total visitors": [
         "占总访问量的 %s"
       ],
       "%s page view": [
         "%s 次页面浏览"
+      ],
+      "%s visitor": [
+        "%s 位访客"
       ],
       "%s visitors": [
         "%s 位访客"
@@ -99,6 +114,9 @@
       ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "CMP 管理网站上的 Cookie 同意。它显示 Cookie 横幅、存储访客选择，并根据同意状态允许或阻止分析脚本。"
+      ],
+      "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
+        "已保存许可证密钥。将此字段留空即可保留该密钥，或输入新密钥以替换它。"
       ],
       "AI Assistants": [
         "AI 助手"
@@ -208,8 +226,8 @@
       "Avg. time on page:": [
         "页面平均停留时间："
       ],
-      "Based on %1$d identified page views, representing %2$d%% of %3$d tracked page views.": [
-        "基于 %1$d 次已识别的页面浏览，占跟踪的 %3$d 次页面浏览的 %2$d%%。"
+      "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
+        "基于所选范围内 %3$s 位访客中最活跃的 %2$s 位访客的 %1$s 次页面浏览。"
       ],
       "Based on %s tracked page views in the selected range.": [
         "基于所选范围内 %s 次已跟踪页面浏览。"
@@ -235,6 +253,9 @@
       "Block the advanced stats script until Statistics / Analytics consent is given.": [
         "在获得统计/分析同意之前阻止高级统计脚本。"
       ],
+      "Bot": [
+        "机器人"
+      ],
       "Browser": [
         "浏览器"
       ],
@@ -243,12 +264,6 @@
       ],
       "Browser version": [
         "浏览器版本"
-      ],
-      "Browser versions": [
-        "浏览器版本"
-      ],
-      "Browsers": [
-        "浏览器"
       ],
       "CMP markers": [
         "CMP 标记"
@@ -409,11 +424,11 @@
       "Device": [
         "设备"
       ],
-      "Device details": [
-        "设备详情"
-      ],
       "Device page views": [
         "设备页面浏览量"
+      ],
+      "Device type": [
+        "设备类型"
       ],
       "Device usage breakdown": [
         "设备使用细分"
@@ -429,6 +444,9 @@
       ],
       "Display": [
         "显示"
+      ],
+      "Display format": [
+        "显示格式"
       ],
       "Display referrer favicons": [
         "显示引荐网站图标"
@@ -472,8 +490,14 @@
       "Endpoint:": [
         "端点："
       ],
+      "Engagement time": [
+        "参与时间"
+      ],
       "Enriched tracker diagnostic": [
         "增强跟踪器诊断"
+      ],
+      "Enter page paths such as %s, not full web addresses.": [
+        "请输入页面路径（例如 %s），而不是完整的网址。"
       ],
       "Enter the MaxMind credentials": [
         "输入 MaxMind 凭据"
@@ -540,6 +564,9 @@
       ],
       "Examples:": [
         "示例："
+      ],
+      "Excluded paths": [
+        "排除的路径"
       ],
       "Exclusions": [
         "排除项"
@@ -652,20 +679,23 @@
       "Installed": [
         "已安装"
       ],
+      "Interactions": [
+        "交互"
+      ],
       "Internal searches": [
         "站内搜索"
       ],
-      "Keep report details for %(days)s days": [
-        "Keep report details for %(days)s days"
+      "Keep report details for %d days": [
+        "Keep report details for %d days"
       ],
-      "Keep report details for %(years)s years": [
-        "Keep report details for %(years)s years"
+      "Keep report details for %d years": [
+        "Keep report details for %d years"
       ],
       "Keep report details for 1 year": [
         "Keep report details for 1 year"
       ],
-      "Keep totals for %(years)s years": [
-        "Keep totals for %(years)s years"
+      "Keep totals for %d years": [
+        "Keep totals for %d years"
       ],
       "Keep totals for 1 year": [
         "Keep totals for 1 year"
@@ -697,8 +727,8 @@
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "仅限有限的受众统计。无广告、无跨站跟踪、无第三方复用。"
       ],
-      "Loading": [
-        "正在加载"
+      "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
+        "保存后，列出的页面将不再被统计。已记录的统计数据不会改变。"
       ],
       "Loading KPIs…": [
         "正在加载 KPI…"
@@ -711,9 +741,6 @@
       ],
       "Loading device breakdown…": [
         "正在加载设备细分…"
-      ],
-      "Loading device details…": [
-        "正在加载设备详情…"
       ],
       "Loading error.": [
         "加载错误。"
@@ -744,6 +771,9 @@
       ],
       "Local GeoLite database — recommended": [
         "本地 GeoLite 数据库（默认）"
+      ],
+      "Location": [
+        "位置"
       ],
       "Location reports are unavailable until the local GeoIP database has been downloaded. Download it from the Geolocation settings page.": [
         "在下载本地 GeoIP 数据库之前，位置报告不可用。从地理位置设置页面下载它。"
@@ -792,6 +822,9 @@
       ],
       "Missing admin configuration.": [
         "缺少管理配置。"
+      ],
+      "Mobile": [
+        "移动设备"
       ],
       "Mon": [
         "周一"
@@ -847,9 +880,6 @@
       "No device data available.": [
         "没有可用的设备数据。"
       ],
-      "No device details available.": [
-        "没有可用的设备详情。"
-      ],
       "No device usage available.": [
         "没有可用的设备使用数据。"
       ],
@@ -870,9 +900,6 @@
       ],
       "No hourly details available for this page.": [
         "此页面没有可用的小时详情。"
-      ],
-      "No identified data is available for this period.": [
-        "此时间段没有可用数据。"
       ],
       "No missing pages available.": [
         "没有可用的缺失页面。"
@@ -916,6 +943,9 @@
       "Numeric Account ID used for MaxMind API requests.": [
         "用于 MaxMind API 请求的数字账户 ID。"
       ],
+      "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
+        "每行一个页面路径，例如 %1$s。忽略大小写、末尾斜杠和查询字符串。不支持通配符：%1$s 不会排除 %2$s。"
+      ],
       "Open": [
         "打开"
       ],
@@ -929,9 +959,6 @@
         "打开行"
       ],
       "Operating system": [
-        "操作系统"
-      ],
-      "Operating systems": [
         "操作系统"
       ],
       "Operational": [
@@ -952,8 +979,8 @@
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "其他设置使用建议的默认值，并且可以稍后从 BimBeau Privacy Analytics 设置进行更改。"
       ],
-      "Page": [
-        "页面"
+      "Page %1$d of %2$d": [
+        "第 %1$d 页，共 %2$d 页"
       ],
       "Page views": [
         "页面浏览量"
@@ -1063,6 +1090,9 @@
       "Referring sites": [
         "引荐站点"
       ],
+      "Reliable counting": [
+        "可靠计数"
+      ],
       "Reload page": [
         "地理定位"
       ],
@@ -1071,6 +1101,9 @@
       ],
       "Remove query parameters from tracked URLs.": [
         "从跟踪的 URL 中移除查询参数。"
+      ],
+      "Remove the saved license key": [
+        "移除已保存的许可证密钥"
       ],
       "Report details retention": [
         "报告详细信息保留期"
@@ -1120,8 +1153,8 @@
       "Run diagnostic": [
         "运行诊断"
       ],
-      "Run every %(days)s days": [
-        "每 %(days)s 天运行"
+      "Run every %d days": [
+        "每 %d 天运行"
       ],
       "Run every day": [
         "每天运行"
@@ -1143,9 +1176,6 @@
       ],
       "Save settings": [
         "保存设置"
-      ],
-      "Screen resolutions": [
-        "屏幕分辨率"
       ],
       "Script ID:": [
         "脚本 ID："
@@ -1204,8 +1234,8 @@
       "Status": [
         "状态"
       ],
-      "Step": [
-        "步"
+      "Step %1$d of %2$d": [
+        "第 %1$d 步，共 %2$d 步"
       ],
       "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal.": [
         "当访客浏览器发送“请勿跟踪”或“全局隐私控制”信号时停止测量。"
@@ -1216,8 +1246,8 @@
       "Sunday": [
         "星期日"
       ],
-      "Table": [
-        "表格"
+      "Table: %s": [
+        "表格：%s"
       ],
       "Table: Acquisition channels": [
         "表格：访客"
@@ -1291,8 +1321,8 @@
       "Today": [
         "今天"
       ],
-      "Toggle sort order": [
-        "切换排序顺序"
+      "Toggle sort order: %s": [
+        "切换排序顺序：%s"
       ],
       "Top 404s": [
         "热门 404"
@@ -1378,6 +1408,9 @@
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
       ],
+      "Visit journey": [
+        "访问路径"
+      ],
       "Visit measurement": [
         "访问测量"
       ],
@@ -1456,35 +1489,11 @@
       "Zoom out map": [
         "缩小地图"
       ],
-      "approximate country area": [
-        "近似国家/地区范围"
-      ],
-      "items": [
-        "项"
-      ],
-      "label": [
-        "标签"
-      ],
-      "of": [
-        "共"
-      ],
-      "of 4": [
-        "共 4 个"
-      ],
-      "page view": [
-        "次页面浏览"
-      ],
       "unknown endpoint": [
         "未知端点"
       ],
       "unknown status": [
         "未知状态"
-      ],
-      "view": [
-        "次浏览"
-      ],
-      "visitor": [
-        "位访客"
       ]
     }
   }
