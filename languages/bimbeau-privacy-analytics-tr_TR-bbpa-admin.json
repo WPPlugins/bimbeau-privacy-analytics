@@ -10,6 +10,9 @@
         "lang": "tr_TR",
         "plural-forms": "nplurals=1; plural=0;"
       },
+      "%1$d of %2$d Item": [
+        "%1$d / %2$d öğe"
+      ],
       "%1$dh %2$dm": [
         "%1$dsa %2$ddk"
       ],
@@ -43,6 +46,12 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s: Sayfa görüntülemeleri %2$s, ziyaretçiler %3$s, önceki sayfa görüntülemeleri %4$s, önceki ziyaretçiler %5$s"
       ],
+      "%d Item": [
+        "%d öğe"
+      ],
+      "%d Item selected": [
+        "%d öğe seçildi"
+      ],
       "%ds": [
         "%dsn"
       ],
@@ -55,14 +64,14 @@
       "%s item": [
         "%s öğe"
       ],
-      "%s label": [
-        "Etiket (%s)"
-      ],
       "%s of total visitors": [
         "toplam ziyaretlerin %s kadarı"
       ],
       "%s page view": [
         "%s sayfa görüntüleme"
+      ],
+      "%s private hidden": [
+        "%s özel gizlendi"
       ],
       "%s visitor": [
         "%s ziyaretçi"
@@ -72,6 +81,9 @@
       ],
       "%s visits": [
         "%s ziyaret"
+      ],
+      "(no title)": [
+        "(başlıksız)"
       ],
       "0s": [
         "0sn"
@@ -112,11 +124,20 @@
       "90d": [
         "90g"
       ],
+      "<Name>%1$s is not: </Name><Value>%2$s</Value>": [
+        "<Name>%1$s değil: </Name><Value>%2$s</Value>"
+      ],
+      "<Name>%1$s is: </Name><Value>%2$s</Value>": [
+        "<Name>%1$s: </Name><Value>%2$s</Value>"
+      ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "CMP, web sitenizde çerez onayını yönetir. Çerez banner’ını gösterir, ziyaretçi tercihlerini saklar ve onaya göre analiz betiklerine izin verir veya onları engeller."
       ],
       "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
         "Kayıtlı bir lisans anahtarı var. Korumak için bu alanı boş bırakın veya değiştirmek için yeni bir anahtar girin."
+      ],
+      "A post filed in several categories counts in each of them.": [
+        "Birden fazla kategoriye eklenmiş bir yazı, her birinde sayılır."
       ],
       "AI Assistants": [
         "Yapay zekâ asistanları"
@@ -130,8 +151,14 @@
       "Access to plugin configuration and administration options.": [
         "Eklenti yapılandırmasına ve yönetim seçeneklerine erişim."
       ],
+      "Access to the plugin Account page: plan, expiry and renewal.": [
+        "Eklentinin Hesap sayfasına erişim: plan, sona erme ve yenileme."
+      ],
       "Access to the plugin Contact page.": [
         "Eklentinin İletişim sayfasına erişim."
+      ],
+      "Account": [
+        "Hesap"
       ],
       "Acquisition": [
         "Edinme"
@@ -139,17 +166,23 @@
       "Acquisition channels": [
         "Edinme kanalları"
       ],
+      "Actions": [
+        "Eylemler"
+      ],
       "Activation remains non-blocking when the local database is temporarily unavailable.": [
         "Yerel veritabanı geçici olarak kullanılamadığında etkinleştirme engellenmez."
       ],
       "Active time": [
         "Etkin süre"
       ],
+      "Add filter": [
+        "Filtre ekle"
+      ],
       "Adds detailed visit insights after consent.": [
         "Onaydan sonra ayrıntılı ziyaret içgörüleri ekler."
       ],
-      "Administrators keep full access. Select additional roles that can open analytics pages, plugin settings, or the Contact page.": [
-        "Yöneticiler tam erişimi korur. Analiz sayfalarını, eklenti ayarlarını veya İletişim sayfasını açabilecek ek rolleri seçin."
+      "Administrators keep full access. Select additional roles that can open analytics pages, plugin settings, the Contact page, or the Account page.": [
+        "Yöneticiler tam erişimi korur. Analiz sayfalarını, eklenti ayarlarını, İletişim sayfasını veya Hesap sayfasını açabilecek ek rolleri seçin."
       ],
       "Advanced data": [
         "Gelişmiş veri"
@@ -190,6 +223,9 @@
       "Analytics data purged.": [
         "Analiz verileri temizlendi."
       ],
+      "Appearance": [
+        "Görünüm"
+      ],
       "Approx. %d km": [
         "Yaklaşık %d km"
       ],
@@ -199,8 +235,11 @@
       "Approximate position": [
         "Yaklaşık konum"
       ],
-      "Ascending": [
-        "Artan"
+      "Author": [
+        "Yazar"
+      ],
+      "Authors": [
+        "Yazarlar"
       ],
       "Automatic GeoIP updates:": [
         "Otomatik GeoIP güncellemeleri:"
@@ -223,8 +262,8 @@
       "Avg. duration": [
         "Ort. süre"
       ],
-      "Avg. time on page:": [
-        "Sayfada ort. süre:"
+      "Avg. time on page": [
+        "Sayfada ort. süre"
       ],
       "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
         "Seçilen aralıktaki toplam %3$s ziyaretçiden en etkin %2$s ziyaretçinin %1$s sayfa görüntülemesine göre."
@@ -274,6 +313,12 @@
       "Cancel": [
         "İptal"
       ],
+      "Categories": [
+        "Kategoriler"
+      ],
+      "Category": [
+        "Kategori"
+      ],
       "Channel": [
         "Kanal"
       ],
@@ -295,6 +340,9 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Columns": [
+        "Sütunlar"
+      ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "İzin verilen sorgu anahtarlarının virgülle ayrılmış listesi (URL izleme ve UTM birleştirme için kullanılır)."
       ],
@@ -303,6 +351,9 @@
       ],
       "Component undefined: %s": [
         "Bileşen tanımsız: %s"
+      ],
+      "Conditions": [
+        "Koşullar"
       ],
       "Configuration assistant": [
         "Yapılandırma yardımcısı"
@@ -325,8 +376,20 @@
       "Consent compliance reminder": [
         "Onay uyumluluğu hatırlatıcısı"
       ],
+      "Consented visitors": [
+        "Onay veren ziyaretçiler"
+      ],
       "Contact": [
         "İletişim"
+      ],
+      "Content type": [
+        "İçerik türü"
+      ],
+      "Content types": [
+        "İçerik türleri"
+      ],
+      "Content viewed": [
+        "Görüntülenen içerik"
       ],
       "Continue with essential statistics only": [
         "Yalnızca temel istatistiklerle devam edin"
@@ -382,6 +445,9 @@
       "Dashboard": [
         "Gösterge paneli"
       ],
+      "Data": [
+        "Veriler"
+      ],
       "Data retention": [
         "Veri saklama"
       ],
@@ -412,8 +478,20 @@
       "Delete plugin tables on uninstall": [
         "Kaldırma sırasında eklenti tablolarını sil"
       ],
-      "Descending": [
-        "Azalan"
+      "Density": [
+        "Yoğunluk"
+      ],
+      "Density option for DataView layout\u0004Balanced": [
+        "Dengeli"
+      ],
+      "Density option for DataView layout\u0004Comfortable": [
+        "Rahat"
+      ],
+      "Density option for DataView layout\u0004Compact": [
+        "Sıkı"
+      ],
+      "Deselect all": [
+        "Tüm seçimleri kaldır"
       ],
       "Desktop": [
         "Masaüstü"
@@ -441,9 +519,6 @@
       ],
       "Disabled": [
         "Devre dışı"
-      ],
-      "Display": [
-        "Göster"
       ],
       "Display format": [
         "Ekran biçimi"
@@ -507,6 +582,9 @@
       ],
       "Entry channel": [
         "Giriş sayfaları"
+      ],
+      "Entry page": [
+        "Giriş sayfası"
       ],
       "Entry pages": [
         "Giriş sayfaları"
@@ -580,6 +658,9 @@
       "Exits (approx.)": [
         "Çıkışlar (yaklaşık)"
       ],
+      "Filter by: %1$s": [
+        "Filtreleme ölçütü: %1$s"
+      ],
       "Finish configuration": [
         "Yapılandırmayı bitir"
       ],
@@ -637,6 +718,9 @@
       "Hidden": [
         "Gizli"
       ],
+      "Hide column": [
+        "Sütunu gizle"
+      ],
       "Hourly activity heatmap by day and hour": [
         "Gün ve saate göre genel saatlik ısı haritası"
       ],
@@ -655,6 +739,12 @@
       "Hourly heatmaps require hourly page aggregation data for the selected source.": [
         "Saatlik ısı haritaları seçilen kaynak için saatlik sayfa toplama verisi gerektirir."
       ],
+      "Human visitors only. The robots detected in this period (%s) are excluded from all statistics.": [
+        "Yalnızca insan ziyaretçiler. Bu dönemde tespit edilen robotlar (%s) tüm istatistiklerin dışında tutulur."
+      ],
+      "Humans": [
+        "İnsanlar"
+      ],
       "I confirm that I want to permanently purge all analytics data.": [
         "Tüm analiz verilerini kalıcı olarak temizlemek istediğimi onaylıyorum."
       ],
@@ -670,8 +760,23 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "CMP’nizde, İstatistik veya Analitik amacı kabul edilene kadar BimBeau Privacy Analytics gelişmiş istatistik betiğini engelleyin."
       ],
+      "Include robots": [
+        "Robotları dahil et"
+      ],
+      "Includes %1$s page views of %2$s robot.": [
+        "%2$s robotun %1$s sayfa görüntülemesini içerir."
+      ],
+      "Includes %1$s page views of the %2$s most active robots, out of %3$s robots in the selected range.": [
+        "Seçilen dönemdeki %3$s robot içinden en etkin %2$s robotun %1$s sayfa görüntülemesini içerir."
+      ],
       "Initial configuration completed.": [
         "İlk yapılandırma tamamlandı."
+      ],
+      "Insert left": [
+        "Sola ekle"
+      ],
+      "Insert right": [
+        "Sağa ekle"
       ],
       "Install the local GeoIP database": [
         "Yerel GeoIP veritabanını yükleyin"
@@ -684,6 +789,15 @@
       ],
       "Internal searches": [
         "Dahili aramalar"
+      ],
+      "Is": [
+        "Eşittir"
+      ],
+      "Is not": [
+        "Eşit değildir"
+      ],
+      "Items per page": [
+        "Sayfa başına öğe"
       ],
       "Keep report details for %d days": [
         "Keep report details for %d days"
@@ -706,6 +820,9 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Last activity": [
+        "Son etkinlik"
+      ],
       "Last attempt": [
         "Son deneme"
       ],
@@ -714,6 +831,9 @@
       ],
       "Last updated": [
         "Son deneme"
+      ],
+      "Layout": [
+        "Düzen"
       ],
       "Legacy visits": [
         "Günlük ziyaretçiler"
@@ -726,6 +846,9 @@
       ],
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "Yalnızca sınırlı kitle istatistikleri. Reklam yok, siteler arası izleme yok, üçüncü taraf yeniden kullanımı yok."
+      ],
+      "List of: %1$s": [
+        "Liste: %1$s"
       ],
       "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
         "Listelenen sayfalar kaydettikten sonra artık sayılmaz. Daha önce kaydedilmiş istatistikler değişmez."
@@ -751,6 +874,9 @@
       "Loading referring sites…": [
         "Yönlendiren siteler yükleniyor…"
       ],
+      "Loading robots…": [
+        "Botlar yükleniyor…"
+      ],
       "Loading settings…": [
         "Ayarlar yükleniyor…"
       ],
@@ -759,9 +885,6 @@
       ],
       "Loading world map": [
         "Dünya haritası yükleniyor"
-      ],
-      "Loading: %s": [
-        "Yükleniyor: %s"
       ],
       "Loading…": [
         "Yükleniyor…"
@@ -835,6 +958,12 @@
       "Most used operating systems": [
         "En çok kullanılan işletim sistemleri"
       ],
+      "Move left": [
+        "Sola taşı"
+      ],
+      "Move right": [
+        "Sağa taşı"
+      ],
       "Next": [
         "Sonraki"
       ],
@@ -853,6 +982,9 @@
       "No audience breakdowns available.": [
         "Kitle kırılımları mevcut değil."
       ],
+      "No authors available.": [
+        "Kullanılabilir yazar yok."
+      ],
       "No automatic download will be performed.": [
         "Otomatik indirme yapılmayacak."
       ],
@@ -865,8 +997,14 @@
       "No browser usage available.": [
         "Tarayıcı kullanımı mevcut değil."
       ],
+      "No categories available.": [
+        "Kullanılabilir kategori yok."
+      ],
       "No consent required": [
         "Onay gerekmez"
+      ],
+      "No content types available.": [
+        "Kullanılabilir içerik türü yok."
       ],
       "No country data available for the selected period.": [
         "Seçilen dönem için ülke verisi mevcut değil."
@@ -882,6 +1020,9 @@
       ],
       "No device usage available.": [
         "Cihaz kullanımı mevcut değil."
+      ],
+      "No elements found": [
+        "Öğe bulunamadı"
       ],
       "No entry pages available.": [
         "Giriş sayfası mevcut değil."
@@ -925,6 +1066,18 @@
       "No resolution data available.": [
         "Çözünürlük verisi mevcut değil."
       ],
+      "No results": [
+        "Sonuç yok"
+      ],
+      "No results found": [
+        "Sonuç bulunamadı"
+      ],
+      "No robot detected for this period.": [
+        "Bu dönemde bot algılanmadı."
+      ],
+      "No robot was detected in the selected range.": [
+        "Seçilen dönemde hiçbir robot tespit edilmedi."
+      ],
       "No roles available.": [
         "Kullanılabilir rol yok."
       ],
@@ -933,6 +1086,9 @@
       ],
       "No visitor data available.": [
         "Ziyaretçi verisi mevcut değil."
+      ],
+      "No visitor with advanced data for this period. Private visitors are hidden.": [
+        "Bu dönemde gelişmiş verisi olan ziyaretçi yok. Özel ziyaretçiler gizlendi."
       ],
       "No visits in the current activity window.": [
         "Geçerli etkinlik penceresinde ziyaret yok."
@@ -964,6 +1120,9 @@
       "Operational": [
         "Çalışıyor"
       ],
+      "Order": [
+        "Sıra"
+      ],
       "Organic Search": [
         "Organik arama"
       ],
@@ -984,6 +1143,9 @@
       ],
       "Page views": [
         "Sayfa görüntülemeleri"
+      ],
+      "Page views of addresses that do not match a published post or page, such as archives, search results or the blog home page.": [
+        "Yayımlanmış bir yazıya veya sayfaya karşılık gelmeyen adreslerin sayfa görüntülemeleri; örneğin arşivler, arama sonuçları veya blog ana sayfası."
       ],
       "Page views, visits, and traffic sources will continue to be measured, but country, region, and city information will not be available.": [
         "Sayfa görüntülemeleri, ziyaretler ve trafik kaynakları ölçülmeye devam edecek ancak ülke, bölge ve şehir bilgileri kullanılamayacak."
@@ -1057,6 +1219,9 @@
       "Private": [
         "Özel"
       ],
+      "Properties": [
+        "Özellikler"
+      ],
       "Purge now": [
         "Şimdi temizle"
       ],
@@ -1096,6 +1261,9 @@
       "Reload page": [
         "Coğrafi konum"
       ],
+      "Remove": [
+        "Kaldır"
+      ],
       "Remove all aggregate KPI analytics, visitor-detail analytics, and raw log entries.": [
         "Tüm toplu KPI analizlerini, ziyaretçi ayrıntısı analizlerini ve ham günlük girişlerini kaldır."
       ],
@@ -1116,6 +1284,9 @@
       ],
       "Reset map zoom": [
         "Yakınlaştırmayı sıfırla"
+      ],
+      "Reset view": [
+        "Görünümü sıfırla"
       ],
       "Resolution": [
         "Çözünürlük"
@@ -1141,11 +1312,23 @@
       "Return to the download": [
         "İndirmeye geri dön"
       ],
+      "Robot": [
+        "Robot"
+      ],
+      "Robot page views could not be loaded.": [
+        "Robotların sayfa görüntülemeleri yüklenemedi."
+      ],
+      "Robots": [
+        "Botlar"
+      ],
+      "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
+        "Botlar tüm istatistiklerin dışında tutulur. Bu liste yalnızca neyin filtrelendiğini kontrol etmenizi sağlar."
+      ],
+      "Robots stay excluded from every other report.": [
+        "Robotlar diğer tüm raporların dışında kalmaya devam eder."
+      ],
       "Role access": [
         "Rol erişimi"
-      ],
-      "Rows": [
-        "Satırlar"
       ],
       "Run cleanup now": [
         "Temizliği şimdi çalıştır"
@@ -1171,9 +1354,6 @@
       "Saturday": [
         "Cumartesi"
       ],
-      "Save": [
-        "Kaydet"
-      ],
       "Save settings": [
         "Ayarları kaydet"
       ],
@@ -1192,14 +1372,20 @@
       "Search": [
         "Ara"
       ],
+      "Search items": [
+        "Öğelerde ara"
+      ],
       "Search term": [
         "Arama terimi"
       ],
       "Search terms": [
         "Arama terimleri"
       ],
-      "Search…": [
-        "Ara…"
+      "Search visitors": [
+        "Ziyaretçilerde ara"
+      ],
+      "Select all": [
+        "Tümünü seç"
       ],
       "Select roles to exclude from tracking. Select all roles to ignore all logged-in users.": [
         "İzlemeden hariç tutulacak rolleri seçin. Tüm oturum açmış kullanıcıları yok saymak için tüm rolleri seçin."
@@ -1213,14 +1399,23 @@
       "Settings saved.": [
         "Ayarlar kaydedildi."
       ],
+      "Share": [
+        "Pay"
+      ],
       "Size": [
         "Boyut"
       ],
       "Smartphone": [
         "Akıllı telefon"
       ],
+      "Sort ascending": [
+        "Artan sırala"
+      ],
       "Sort by": [
         "Sıralama ölçütü"
+      ],
+      "Sort descending": [
+        "Azalan sırala"
       ],
       "Source or service": [
         "Kaynak veya hizmet"
@@ -1246,21 +1441,6 @@
       "Sunday": [
         "Pazar"
       ],
-      "Table: %s": [
-        "Tablo: %s"
-      ],
-      "Table: Acquisition channels": [
-        "Tablo: Ziyaretçiler"
-      ],
-      "Table: Real-time visitors": [
-        "Tablo: Gerçek zamanlı ziyaretçiler"
-      ],
-      "Table: Referring sites": [
-        "Tablo: Yönlendiren siteler"
-      ],
-      "Table: Visitors": [
-        "Tablo: Ziyaretçiler"
-      ],
       "Tablet": [
         "Tablet"
       ],
@@ -1284,6 +1464,9 @@
       ],
       "The last GeoIP database update failed.": [
         "Otomatik GeoIP veritabanı güncellemeleri"
+      ],
+      "The license key, site keys, billing and invoices stay hidden for these roles. Only administrators can change the license or the plan.": [
+        "Lisans anahtarı, site anahtarları, faturalandırma ve faturalar bu roller için gizli kalır. Lisansı veya planı yalnızca yöneticiler değiştirebilir."
       ],
       "The local GeoIP database allows BimBeau Privacy Analytics to display the geographic origin of visitors while performing IP lookups inside your WordPress installation.": [
         "Yerel GeoIP veritabanı, BimBeau Privacy Analytics'in WordPress kurulumunuzda IP aramaları yaparken ziyaretçilerin coğrafi kökenini görüntülemesine olanak tanır."
@@ -1320,9 +1503,6 @@
       ],
       "Today": [
         "Bugün"
-      ],
-      "Toggle sort order: %s": [
-        "Sıralama yönünü değiştir: %s"
       ],
       "Top 404s": [
         "En çok 404"
@@ -1384,6 +1564,9 @@
       "Unavailable": [
         "Kullanılabilir değil"
       ],
+      "Unidentified robot": [
+        "Tanımlanmamış robot"
+      ],
       "Unknown": [
         "Bilinmiyor"
       ],
@@ -1407,6 +1590,9 @@
       ],
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
+      ],
+      "View is used as a noun\u0004View options": [
+        "Görünüm seçenekleri"
       ],
       "Visit journey": [
         "Ziyaret yolculuğu"
@@ -1489,11 +1675,17 @@
       "Zoom out map": [
         "Haritada uzaklaştır"
       ],
+      "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
+        "<div>Sayfa</div>%1$s<div>/ %2$d</div>"
+      ],
       "unknown endpoint": [
         "bilinmeyen uç nokta"
       ],
       "unknown status": [
         "bilinmeyen durum"
+      ],
+      "verb\u0004Filter": [
+        "Filtrele"
       ]
     }
   }

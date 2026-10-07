@@ -4,7 +4,7 @@ Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.47.3
+Stable Tag: 8.66.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -75,7 +75,6 @@ Depending on the active license, site configuration, consent setup, and availabl
 * Custom event tracking and event configuration.
 * Content analytics directly inside WordPress content lists and the editor.
 * An installable Stats App for desktop and mobile.
-* White-label admin header controls.
 * Panel visibility customization for the analytics navigation.
 * Additional detailed reports and analysis tools.
 
@@ -176,7 +175,7 @@ Campaign parameters, referrer information, and available acquisition signals can
 
 = What does the Pro edition add? =
 
-The separate Pro edition adds advanced features such as exports, Page Details, city-level geolocation, event tracking, WordPress content analytics, the installable Stats App, white-label controls, and interface customization.
+The separate Pro edition adds advanced features such as exports, Page Details, city-level geolocation, event tracking, WordPress content analytics, the installable Stats App, and analytics panel visibility controls.
 
 The Pro edition is not required to use the Free plugin.
 
@@ -198,7 +197,7 @@ More advanced privacy configurations, especially consent-based tracking, should 
 8. Pro — Analyze city-level traffic with top cities and interactive map markers.
 9. Discover what visitors search for on your website.
 10. Compare top pages with page views, trends, and average time on page.
-11. Configure role access and, with Pro, interface branding and analytics panel visibility.
+11. Configure role access and, with Pro, analytics panel visibility.
 12. Configure essential and advanced statistics, privacy, and consent-related tracking settings.
 13. Configure country geolocation with the local GeoIP database or MaxMind.
 14. Manage retention, cleanup, and analytics data maintenance.
@@ -209,9 +208,36 @@ More advanced privacy configurations, especially consent-based tracking, should 
 19. Pro — Configure custom events and actions and inspect tracked activity.
 20. Pro — Export filtered analytics data to CSV, JSON, or Excel.
 21. Pro — Install and use the standalone PWA Stats App on desktop or mobile.
-22. Pro — White-label the interface, choose visible panels, and configure Quick Stats.
+22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.66.1 =
+[Feature] Pages report: new Content types, Categories and Authors tabs, with each group's page views, share of the page views, number of contents viewed, comparison with the previous period, daily trend and, with advanced statistics, the average time on page.
+[Feature] Pages report: the Top pages and Entry pages lists show the share of each page, with a bar and a percentage of the page views or entries of the period.
+[Feature] Add the `GET /bbpa/v1/top-content` report route, which groups page views by post type, category or author.
+[Feature] Visitors report: new Humans and Robots tabs. The Robots tab lists the crawlers and other automated visits that are excluded from all statistics, names each robot (Googlebot, GPTBot, ClaudeBot…) from its browser signature without keeping the signature itself, and shows their connection time, last activity, page views, entry page and device.
+[Feature] Visitors report: new "Hide private visitors" switch on the Humans tab, saved for your account, to list only visitors with advanced (consented) data; the item count shows how many private visitors are hidden.
+[Feature] Dashboard: the help of the Visitors card says that visitors are humans only and how many robots were excluded in the selected period.
+[Feature] Devices report: new "Include robots" switch on the Device usage breakdown card, to compare robot page views with desktop, smartphone and tablet traffic; every other card and report stays human-only.
+[Feature] Settings → General → Role access has a new Account group: administrators can let selected roles (editor level or above) open the Account page in read-only mode. Billing details stay hidden for these roles, and only administrators can change the account or this group. No role has this access by default.
+[Feature] Lists: every report list (Pages, Referring sites, Acquisition channels, Search terms, Geolocation countries, Visitors, Real-time active visitors, dashboard and page details lists) uses the WordPress list component: search at the top, filters shown as removable chips, column header sorting, View options for density (compact, balanced or comfortable), 5 to 100 items per page and the columns shown, then WordPress pagination under the list. The density and columns you choose are kept for your account.
+[Change] Pages report: the URL and Title display becomes two columns that can be shown together or alone; the tabs sit in a single Pages card.
+[Change] Page details: the header shows the page title with its address under it.
+[Change] Admin header: shows the "Statistics" title in the site language instead of the logo, and the interface branding option is removed from the settings.
+[Change] Lists: numbers aligned under their column header, with thousands separators and trends written as "+14 %"; the first column in dark text, longer share bars, a grey search field.
+[Change] Settings: compact "Save settings" button, status badges in the WordPress style and smaller section titles; secondary buttons use blue text.
+[Fix] Real-time map markers pulse again, with a size and opacity weighted by activity; the animation stays off when the system asks for reduced motion.
+[Fix] Show the correct device icon instead of a question mark when the admin language translates device names, and label bot visitors "Bot" in device breakdowns.
+[Fix] Return the post ID of each Top pages row, so the page details screen can link to the post in WordPress.
+[Fix] WordPress dashboard widget: shows the same human visitors as the Visitors card of the plugin dashboard, followed by the number of robots excluded in the period, instead of the number of visits.
+[Fix] Period picker: the active quick range keeps its blue look when focused, without the dark WordPress focus ring.
+[Fix] Geolocation and page details: the search field of the countries list finds a country by its name or its two-letter code, with or without accents.
+[Fix] REST API: requests authenticated with a WordPress application password can read the reports and use the settings routes, as the WordPress API allows.
+[Fix] Pages: titles with an apostrophe or an ampersand display as written, without codes such as &rsquo;.
+[Fix] Header: the Statistics title stays dark instead of turning blue, and still opens the dashboard.
+[Fix] Settings: the data icons of the Tracking and privacy tab are back to their small size instead of filling their pill.
+[Fix] Translations: on English sites, 47 admin labels and messages showed another sentence (for example the Entry channel column of the Visitors list was named "Entry pages"). They show their own text again.
 
 = 8.47.3 =
 [Improvement] Improve referrer favicon discovery, loading feedback and compatibility while preserving SSRF and SVG security protections.

@@ -10,6 +10,10 @@
         "lang": "da_DK",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
+      "%1$d of %2$d Item": [
+        "%1$d af %2$d element",
+        "%1$d af %2$d elementer"
+      ],
       "%1$dh %2$dm": [
         "%1$dt %2$dm"
       ],
@@ -43,6 +47,14 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s: Sidevisninger %2$s, besøgende %3$s, tidligere sidevisninger %4$s, tidligere besøgende %5$s"
       ],
+      "%d Item": [
+        "%d element",
+        "%d elementer"
+      ],
+      "%d Item selected": [
+        "%d element valgt",
+        "%d elementer valgt"
+      ],
       "%ds": [
         "%ds"
       ],
@@ -57,15 +69,16 @@
         "%s element",
         "%s elementer"
       ],
-      "%s label": [
-        "Etiket (%s)"
-      ],
       "%s of total visitors": [
         "%s af samlede besøg"
       ],
       "%s page view": [
         "%s sidevisning",
         "%s sidevisninger"
+      ],
+      "%s private hidden": [
+        "%s privat skjult",
+        "%s private skjult"
       ],
       "%s visitor": [
         "%s besøgende",
@@ -76,6 +89,9 @@
       ],
       "%s visits": [
         "%s besøg"
+      ],
+      "(no title)": [
+        "(ingen titel)"
       ],
       "0s": [
         "0s"
@@ -116,11 +132,20 @@
       "90d": [
         "90d"
       ],
+      "<Name>%1$s is not: </Name><Value>%2$s</Value>": [
+        "<Name>%1$s er ikke: </Name><Value>%2$s</Value>"
+      ],
+      "<Name>%1$s is: </Name><Value>%2$s</Value>": [
+        "<Name>%1$s er: </Name><Value>%2$s</Value>"
+      ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "En CMP håndterer cookiesamtykke på dit websted. Den viser cookiebanneret, gemmer besøgendes valg og tillader eller blokerer analysescripts baseret på samtykke."
       ],
       "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
         "Der er gemt en licensnøgle. Lad feltet være tomt for at beholde den, eller indtast en ny nøgle for at erstatte den."
+      ],
+      "A post filed in several categories counts in each of them.": [
+        "Et indlæg i flere kategorier tæller med i hver af dem."
       ],
       "AI Assistants": [
         "AI-assistenter"
@@ -134,8 +159,14 @@
       "Access to plugin configuration and administration options.": [
         "Adgang til plugin-konfiguration og administrationsindstillinger."
       ],
+      "Access to the plugin Account page: plan, expiry and renewal.": [
+        "Adgang til pluginets kontoside: plan, udløb og fornyelse."
+      ],
       "Access to the plugin Contact page.": [
         "Adgang til pluginets kontaktside."
+      ],
+      "Account": [
+        "Konto"
       ],
       "Acquisition": [
         "Anskaffelse"
@@ -143,17 +174,23 @@
       "Acquisition channels": [
         "Tilgangskanaler"
       ],
+      "Actions": [
+        "Handlinger"
+      ],
       "Activation remains non-blocking when the local database is temporarily unavailable.": [
         "Aktiveringen blokeres ikke, når den lokale database midlertidigt er utilgængelig."
       ],
       "Active time": [
         "Aktiv tid"
       ],
+      "Add filter": [
+        "Tilføj filter"
+      ],
       "Adds detailed visit insights after consent.": [
         "Tilføjer detaljeret besøgsindsigt efter samtykke."
       ],
-      "Administrators keep full access. Select additional roles that can open analytics pages, plugin settings, or the Contact page.": [
-        "Administratorer beholder fuld adgang. Vælg yderligere roller, der kan åbne analysesider, pluginindstillinger eller kontaktsiden."
+      "Administrators keep full access. Select additional roles that can open analytics pages, plugin settings, the Contact page, or the Account page.": [
+        "Administratorer beholder fuld adgang. Vælg yderligere roller, der kan åbne analysesider, pluginindstillinger, kontaktsiden eller kontosiden."
       ],
       "Advanced data": [
         "Avancerede data"
@@ -194,6 +231,9 @@
       "Analytics data purged.": [
         "Analysedata blev slettet."
       ],
+      "Appearance": [
+        "Udseende"
+      ],
       "Approx. %d km": [
         "Ca. %d km"
       ],
@@ -203,8 +243,11 @@
       "Approximate position": [
         "Omtrentlig position"
       ],
-      "Ascending": [
-        "Stigende"
+      "Author": [
+        "Forfatter"
+      ],
+      "Authors": [
+        "Forfattere"
       ],
       "Automatic GeoIP updates:": [
         "Automatiske GeoIP-opdateringer:"
@@ -227,8 +270,8 @@
       "Avg. duration": [
         "Gns. varighed"
       ],
-      "Avg. time on page:": [
-        "Gns. tid på side:"
+      "Avg. time on page": [
+        "Gns. tid på side"
       ],
       "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
         "Baseret på %1$s sidevisninger fra de %2$s mest aktive besøgende ud af %3$s besøgende i det valgte interval."
@@ -278,6 +321,12 @@
       "Cancel": [
         "Annuller"
       ],
+      "Categories": [
+        "Kategorier"
+      ],
+      "Category": [
+        "Kategori"
+      ],
       "Channel": [
         "Kanal"
       ],
@@ -299,6 +348,9 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Columns": [
+        "Kolonner"
+      ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "Kommasepareret liste over tilladte forespørgselsnøgler (bruges til URL-sporing og UTM-aggregering)."
       ],
@@ -307,6 +359,9 @@
       ],
       "Component undefined: %s": [
         "Komponent ikke defineret: %s"
+      ],
+      "Conditions": [
+        "Betingelser"
       ],
       "Configuration assistant": [
         "Konfigurationsassistent"
@@ -329,8 +384,20 @@
       "Consent compliance reminder": [
         "Påmindelse om samtykkeoverholdelse"
       ],
+      "Consented visitors": [
+        "Besøgende med samtykke"
+      ],
       "Contact": [
         "Kontakt"
+      ],
+      "Content type": [
+        "Indholdstype"
+      ],
+      "Content types": [
+        "Indholdstyper"
+      ],
+      "Content viewed": [
+        "Viste indhold"
       ],
       "Continue with essential statistics only": [
         "Fortsæt kun med vigtige statistikker"
@@ -386,6 +453,9 @@
       "Dashboard": [
         "Kontrolpanel"
       ],
+      "Data": [
+        "Data"
+      ],
       "Data retention": [
         "Dataopbevaring"
       ],
@@ -416,8 +486,20 @@
       "Delete plugin tables on uninstall": [
         "Slet plugintabeller ved afinstallation"
       ],
-      "Descending": [
-        "Faldende"
+      "Density": [
+        "Tæthed"
+      ],
+      "Density option for DataView layout\u0004Balanced": [
+        "Balanceret"
+      ],
+      "Density option for DataView layout\u0004Comfortable": [
+        "Komfortabel"
+      ],
+      "Density option for DataView layout\u0004Compact": [
+        "Kompakt"
+      ],
+      "Deselect all": [
+        "Fravælg alle"
       ],
       "Desktop": [
         "Skrivebord"
@@ -445,9 +527,6 @@
       ],
       "Disabled": [
         "Deaktiveret"
-      ],
-      "Display": [
-        "Vis"
       ],
       "Display format": [
         "Visningsformat"
@@ -511,6 +590,9 @@
       ],
       "Entry channel": [
         "Indgangssider"
+      ],
+      "Entry page": [
+        "Indgangsside"
       ],
       "Entry pages": [
         "Indgangssider"
@@ -584,6 +666,9 @@
       "Exits (approx.)": [
         "Udgange (ca.)"
       ],
+      "Filter by: %1$s": [
+        "Filtrér efter: %1$s"
+      ],
       "Finish configuration": [
         "Afslut konfigurationen"
       ],
@@ -641,6 +726,9 @@
       "Hidden": [
         "Skjult"
       ],
+      "Hide column": [
+        "Skjul kolonne"
+      ],
       "Hourly activity heatmap by day and hour": [
         "Globalt time-heatmap efter dag og time"
       ],
@@ -659,6 +747,12 @@
       "Hourly heatmaps require hourly page aggregation data for the selected source.": [
         "Timebaserede heatmaps kræver timeaggregerede sidedata for den valgte kilde."
       ],
+      "Human visitors only. The robots detected in this period (%s) are excluded from all statistics.": [
+        "Kun menneskelige besøgende. De robotter, der er registreret i perioden (%s), er udelukket fra al statistik."
+      ],
+      "Humans": [
+        "Mennesker"
+      ],
       "I confirm that I want to permanently purge all analytics data.": [
         "Jeg bekræfter, at jeg vil slette alle analysedata permanent."
       ],
@@ -674,8 +768,24 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "I din CMP skal du blokere BimBeau Privacy Analytics-scriptet til avanceret statistik, indtil formålet Statistik eller Analyse er accepteret."
       ],
+      "Include robots": [
+        "Medtag robotter"
+      ],
+      "Includes %1$s page views of %2$s robot.": [
+        "Indeholder %1$s sidevisninger fra %2$s robot.",
+        "Indeholder %1$s sidevisninger fra %2$s robotter."
+      ],
+      "Includes %1$s page views of the %2$s most active robots, out of %3$s robots in the selected range.": [
+        "Indeholder %1$s sidevisninger fra de %2$s mest aktive robotter ud af %3$s robotter i den valgte periode."
+      ],
       "Initial configuration completed.": [
         "Indledende konfiguration afsluttet."
+      ],
+      "Insert left": [
+        "Indsæt til venstre"
+      ],
+      "Insert right": [
+        "Indsæt til højre"
       ],
       "Install the local GeoIP database": [
         "Installer den lokale GeoIP-database"
@@ -688,6 +798,15 @@
       ],
       "Internal searches": [
         "Interne søgninger"
+      ],
+      "Is": [
+        "Er"
+      ],
+      "Is not": [
+        "Er ikke"
+      ],
+      "Items per page": [
+        "Elementer pr. side"
       ],
       "Keep report details for %d days": [
         "Keep report details for %d days"
@@ -710,6 +829,9 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Last activity": [
+        "Seneste aktivitet"
+      ],
       "Last attempt": [
         "Seneste forsøg"
       ],
@@ -718,6 +840,9 @@
       ],
       "Last updated": [
         "Seneste forsøg"
+      ],
+      "Layout": [
+        "Layout"
       ],
       "Legacy visits": [
         "Daglige besøgende"
@@ -730,6 +855,9 @@
       ],
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "Kun begrænset målgruppestatistik. Ingen annoncer, ingen sporing på tværs af websteder, ingen tredjepartsgenbrug."
+      ],
+      "List of: %1$s": [
+        "Liste over: %1$s"
       ],
       "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
         "Sider på listen tælles ikke længere, når du har gemt. Allerede registrerede statistikker ændres ikke."
@@ -755,6 +883,9 @@
       "Loading referring sites…": [
         "Indlæser henvisende websteder…"
       ],
+      "Loading robots…": [
+        "Indlæser robotter…"
+      ],
       "Loading settings…": [
         "Indlæser indstillinger…"
       ],
@@ -763,9 +894,6 @@
       ],
       "Loading world map": [
         "Indlæser verdenskort"
-      ],
-      "Loading: %s": [
-        "Indlæser: %s"
       ],
       "Loading…": [
         "Indlæser…"
@@ -839,6 +967,12 @@
       "Most used operating systems": [
         "Mest anvendte operativsystemer"
       ],
+      "Move left": [
+        "Flyt til venstre"
+      ],
+      "Move right": [
+        "Flyt til højre"
+      ],
       "Next": [
         "Næste"
       ],
@@ -857,6 +991,9 @@
       "No audience breakdowns available.": [
         "Ingen målgruppefordelinger tilgængelige."
       ],
+      "No authors available.": [
+        "Ingen forfattere tilgængelige."
+      ],
       "No automatic download will be performed.": [
         "Der udføres ingen automatisk download."
       ],
@@ -869,8 +1006,14 @@
       "No browser usage available.": [
         "Ingen browserbrug tilgængelig."
       ],
+      "No categories available.": [
+        "Ingen kategorier tilgængelige."
+      ],
       "No consent required": [
         "Intet samtykke kræves"
+      ],
+      "No content types available.": [
+        "Ingen indholdstyper tilgængelige."
       ],
       "No country data available for the selected period.": [
         "Ingen landedata tilgængelige for den valgte periode."
@@ -886,6 +1029,9 @@
       ],
       "No device usage available.": [
         "Ingen enhedsbrug tilgængelig."
+      ],
+      "No elements found": [
+        "Ingen elementer fundet"
       ],
       "No entry pages available.": [
         "Ingen indgangssider tilgængelige."
@@ -929,6 +1075,18 @@
       "No resolution data available.": [
         "Ingen opløsningsdata tilgængelige."
       ],
+      "No results": [
+        "Ingen resultater"
+      ],
+      "No results found": [
+        "Ingen resultater fundet"
+      ],
+      "No robot detected for this period.": [
+        "Ingen robot registreret i denne periode."
+      ],
+      "No robot was detected in the selected range.": [
+        "Der blev ikke registreret nogen robot i den valgte periode."
+      ],
       "No roles available.": [
         "Ingen roller tilgængelige."
       ],
@@ -937,6 +1095,9 @@
       ],
       "No visitor data available.": [
         "Ingen besøgsdata tilgængelige."
+      ],
+      "No visitor with advanced data for this period. Private visitors are hidden.": [
+        "Ingen besøgende med avancerede data i denne periode. Private besøgende er skjult."
       ],
       "No visits in the current activity window.": [
         "Ingen besøg i det aktuelle aktivitetsvindue."
@@ -968,6 +1129,9 @@
       "Operational": [
         "I drift"
       ],
+      "Order": [
+        "Rækkefølge"
+      ],
       "Organic Search": [
         "Organisk søgning"
       ],
@@ -988,6 +1152,9 @@
       ],
       "Page views": [
         "Sidevisninger"
+      ],
+      "Page views of addresses that do not match a published post or page, such as archives, search results or the blog home page.": [
+        "Sidevisninger for adresser, der ikke svarer til et udgivet indlæg eller en udgivet side, f.eks. arkiver, søgeresultater eller bloggens forside."
       ],
       "Page views, visits, and traffic sources will continue to be measured, but country, region, and city information will not be available.": [
         "Sidevisninger, besøg og trafikkilder vil fortsat blive målt, men oplysninger om land, region og by vil ikke være tilgængelige."
@@ -1061,6 +1228,9 @@
       "Private": [
         "Privat"
       ],
+      "Properties": [
+        "Egenskaber"
+      ],
       "Purge now": [
         "Slet nu"
       ],
@@ -1100,6 +1270,9 @@
       "Reload page": [
         "Geolokalisering"
       ],
+      "Remove": [
+        "Fjern"
+      ],
       "Remove all aggregate KPI analytics, visitor-detail analytics, and raw log entries.": [
         "Fjern alle aggregerede KPI-analyser, analyser med besøgsdetaljer og rå logposter."
       ],
@@ -1120,6 +1293,9 @@
       ],
       "Reset map zoom": [
         "Nulstil kortzoom"
+      ],
+      "Reset view": [
+        "Nulstil visning"
       ],
       "Resolution": [
         "Opløsning"
@@ -1145,11 +1321,23 @@
       "Return to the download": [
         "Vend tilbage til download"
       ],
+      "Robot": [
+        "Robot"
+      ],
+      "Robot page views could not be loaded.": [
+        "Robotternes sidevisninger kunne ikke indlæses."
+      ],
+      "Robots": [
+        "Robotter"
+      ],
+      "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
+        "Robotter er udelukket fra al statistik. Listen lader dig kun kontrollere, hvad der er filtreret fra."
+      ],
+      "Robots stay excluded from every other report.": [
+        "Robotter er fortsat udelukket fra alle andre rapporter."
+      ],
       "Role access": [
         "Rolleadgang"
-      ],
-      "Rows": [
-        "Rækker"
       ],
       "Run cleanup now": [
         "Kør oprydning nu"
@@ -1175,9 +1363,6 @@
       "Saturday": [
         "Lørdag"
       ],
-      "Save": [
-        "Gem"
-      ],
       "Save settings": [
         "Gem indstillinger"
       ],
@@ -1196,14 +1381,20 @@
       "Search": [
         "Søg"
       ],
+      "Search items": [
+        "Søg i elementer"
+      ],
       "Search term": [
         "Søgeterm"
       ],
       "Search terms": [
         "Søgetermer"
       ],
-      "Search…": [
-        "Søg…"
+      "Search visitors": [
+        "Søg efter besøgende"
+      ],
+      "Select all": [
+        "Vælg alle"
       ],
       "Select roles to exclude from tracking. Select all roles to ignore all logged-in users.": [
         "Vælg roller, der skal udelukkes fra sporing. Vælg alle roller for at ignorere alle indloggede brugere."
@@ -1217,14 +1408,23 @@
       "Settings saved.": [
         "Indstillinger gemt."
       ],
+      "Share": [
+        "Andel"
+      ],
       "Size": [
         "Størrelse"
       ],
       "Smartphone": [
         "Smartphone"
       ],
+      "Sort ascending": [
+        "Sortér stigende"
+      ],
       "Sort by": [
         "Sortér efter"
+      ],
+      "Sort descending": [
+        "Sortér faldende"
       ],
       "Source or service": [
         "Kilde eller tjeneste"
@@ -1250,21 +1450,6 @@
       "Sunday": [
         "Søndag"
       ],
-      "Table: %s": [
-        "Tabel: %s"
-      ],
-      "Table: Acquisition channels": [
-        "Tabel: Besøgende"
-      ],
-      "Table: Real-time visitors": [
-        "Tabel: Realtidsbesøgende"
-      ],
-      "Table: Referring sites": [
-        "Tabel: Henvisende websteder"
-      ],
-      "Table: Visitors": [
-        "Tabel: Besøgende"
-      ],
       "Tablet": [
         "Tablet"
       ],
@@ -1288,6 +1473,9 @@
       ],
       "The last GeoIP database update failed.": [
         "Automatiske GeoIP-databaseopdateringer"
+      ],
+      "The license key, site keys, billing and invoices stay hidden for these roles. Only administrators can change the license or the plan.": [
+        "Licensnøglen, webstedets nøgler, fakturering og fakturaer forbliver skjult for disse roller. Kun administratorer kan ændre licensen eller planen."
       ],
       "The local GeoIP database allows BimBeau Privacy Analytics to display the geographic origin of visitors while performing IP lookups inside your WordPress installation.": [
         "Den lokale GeoIP-database giver BimBeau Privacy Analytics mulighed for at vise besøgendes geografiske oprindelse, mens de udfører IP-opslag i din WordPress-installation."
@@ -1324,9 +1512,6 @@
       ],
       "Today": [
         "I dag"
-      ],
-      "Toggle sort order: %s": [
-        "Skift sorteringsrækkefølge: %s"
       ],
       "Top 404s": [
         "Top 404'er"
@@ -1388,6 +1573,9 @@
       "Unavailable": [
         "Ikke tilgængelig"
       ],
+      "Unidentified robot": [
+        "Uidentificeret robot"
+      ],
       "Unknown": [
         "Ukendt"
       ],
@@ -1411,6 +1599,9 @@
       ],
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
+      ],
+      "View is used as a noun\u0004View options": [
+        "Visningsindstillinger"
       ],
       "Visit journey": [
         "Besøgsforløb"
@@ -1494,11 +1685,17 @@
       "Zoom out map": [
         "Zoom ud på kort"
       ],
+      "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
+        "<div>Side</div>%1$s<div>af %2$d</div>"
+      ],
       "unknown endpoint": [
         "ukendt endpoint"
       ],
       "unknown status": [
         "ukendt status"
+      ],
+      "verb\u0004Filter": [
+        "Filtrér"
       ]
     }
   }

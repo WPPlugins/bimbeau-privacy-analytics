@@ -10,6 +10,9 @@
         "lang": "zh_CN",
         "plural-forms": "nplurals=1; plural=0;"
       },
+      "%1$d of %2$d Item": [
+        "%1$d / %2$d 个项目"
+      ],
       "%1$dh %2$dm": [
         "%1$d小时 %2$d分"
       ],
@@ -43,6 +46,12 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s：页面浏览量 %2$s，访客 %3$s，上一周期页面浏览量 %4$s，上一周期访客 %5$s"
       ],
+      "%d Item": [
+        "%d 个项目"
+      ],
+      "%d Item selected": [
+        "已选择 %d 个项目"
+      ],
       "%ds": [
         "%d秒"
       ],
@@ -55,14 +64,14 @@
       "%s item": [
         "%s 项"
       ],
-      "%s label": [
-        "标签（%s）"
-      ],
       "%s of total visitors": [
         "占总访问量的 %s"
       ],
       "%s page view": [
         "%s 次页面浏览"
+      ],
+      "%s private hidden": [
+        "已隐藏 %s 个私密访客"
       ],
       "%s visitor": [
         "%s 位访客"
@@ -72,6 +81,9 @@
       ],
       "%s visits": [
         "%s 次访问"
+      ],
+      "(no title)": [
+        "（无标题）"
       ],
       "0s": [
         "0秒"
@@ -112,11 +124,20 @@
       "90d": [
         "90天"
       ],
+      "<Name>%1$s is not: </Name><Value>%2$s</Value>": [
+        "<Name>%1$s 不是：</Name><Value>%2$s</Value>"
+      ],
+      "<Name>%1$s is: </Name><Value>%2$s</Value>": [
+        "<Name>%1$s 是：</Name><Value>%2$s</Value>"
+      ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "CMP 管理网站上的 Cookie 同意。它显示 Cookie 横幅、存储访客选择，并根据同意状态允许或阻止分析脚本。"
       ],
       "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
         "已保存许可证密钥。将此字段留空即可保留该密钥，或输入新密钥以替换它。"
+      ],
+      "A post filed in several categories counts in each of them.": [
+        "归入多个分类的文章会在每个分类中分别计数。"
       ],
       "AI Assistants": [
         "AI 助手"
@@ -130,8 +151,14 @@
       "Access to plugin configuration and administration options.": [
         "访问插件配置和管理选项。"
       ],
+      "Access to the plugin Account page: plan, expiry and renewal.": [
+        "访问插件账户页面：套餐、到期和续订。"
+      ],
       "Access to the plugin Contact page.": [
         "访问插件联系页面。"
+      ],
+      "Account": [
+        "账户"
       ],
       "Acquisition": [
         "获取"
@@ -139,17 +166,23 @@
       "Acquisition channels": [
         "获客渠道"
       ],
+      "Actions": [
+        "操作"
+      ],
       "Activation remains non-blocking when the local database is temporarily unavailable.": [
         "本地数据库暂时不可用时，不会阻止启用。"
       ],
       "Active time": [
         "活跃时间"
       ],
+      "Add filter": [
+        "添加筛选器"
+      ],
       "Adds detailed visit insights after consent.": [
         "在同意后添加详细访问洞察。"
       ],
-      "Administrators keep full access. Select additional roles that can open analytics pages, plugin settings, or the Contact page.": [
-        "管理员保留完整访问权限。请选择其他可打开分析页面、插件设置或联系页面的角色。"
+      "Administrators keep full access. Select additional roles that can open analytics pages, plugin settings, the Contact page, or the Account page.": [
+        "管理员保留完整访问权限。请选择其他可打开分析页面、插件设置、联系页面或账户页面的角色。"
       ],
       "Advanced data": [
         "高级数据"
@@ -190,6 +223,9 @@
       "Analytics data purged.": [
         "分析数据已清除。"
       ],
+      "Appearance": [
+        "外观"
+      ],
       "Approx. %d km": [
         "约 %d 公里"
       ],
@@ -199,8 +235,11 @@
       "Approximate position": [
         "大致位置"
       ],
-      "Ascending": [
-        "升序"
+      "Author": [
+        "作者"
+      ],
+      "Authors": [
+        "作者"
       ],
       "Automatic GeoIP updates:": [
         "自动 GeoIP 更新："
@@ -223,8 +262,8 @@
       "Avg. duration": [
         "平均时长"
       ],
-      "Avg. time on page:": [
-        "页面平均停留时间："
+      "Avg. time on page": [
+        "页面平均停留时间"
       ],
       "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
         "基于所选范围内 %3$s 位访客中最活跃的 %2$s 位访客的 %1$s 次页面浏览。"
@@ -274,6 +313,12 @@
       "Cancel": [
         "取消"
       ],
+      "Categories": [
+        "分类"
+      ],
+      "Category": [
+        "分类"
+      ],
       "Channel": [
         "渠道"
       ],
@@ -295,6 +340,9 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Columns": [
+        "列"
+      ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "逗号分隔的允许查询键列表（用于 URL 跟踪和 UTM 聚合）。"
       ],
@@ -303,6 +351,9 @@
       ],
       "Component undefined: %s": [
         "组件未定义：%s"
+      ],
+      "Conditions": [
+        "条件"
       ],
       "Configuration assistant": [
         "配置助手"
@@ -325,8 +376,20 @@
       "Consent compliance reminder": [
         "同意合规提醒"
       ],
+      "Consented visitors": [
+        "已同意的访客"
+      ],
       "Contact": [
         "联系"
+      ],
+      "Content type": [
+        "内容类型"
+      ],
+      "Content types": [
+        "内容类型"
+      ],
+      "Content viewed": [
+        "浏览的内容"
       ],
       "Continue with essential statistics only": [
         "仅继续进行基本统计数据"
@@ -382,6 +445,9 @@
       "Dashboard": [
         "仪表盘"
       ],
+      "Data": [
+        "数据"
+      ],
       "Data retention": [
         "数据保留"
       ],
@@ -412,8 +478,20 @@
       "Delete plugin tables on uninstall": [
         "卸载时删除插件表"
       ],
-      "Descending": [
-        "降序"
+      "Density": [
+        "密度"
+      ],
+      "Density option for DataView layout\u0004Balanced": [
+        "均衡"
+      ],
+      "Density option for DataView layout\u0004Comfortable": [
+        "舒适"
+      ],
+      "Density option for DataView layout\u0004Compact": [
+        "紧凑"
+      ],
+      "Deselect all": [
+        "取消全选"
       ],
       "Desktop": [
         "桌面设备"
@@ -441,9 +519,6 @@
       ],
       "Disabled": [
         "已禁用"
-      ],
-      "Display": [
-        "显示"
       ],
       "Display format": [
         "显示格式"
@@ -506,6 +581,9 @@
         "入口（近似）"
       ],
       "Entry channel": [
+        "入口页面"
+      ],
+      "Entry page": [
         "入口页面"
       ],
       "Entry pages": [
@@ -580,6 +658,9 @@
       "Exits (approx.)": [
         "退出（近似）"
       ],
+      "Filter by: %1$s": [
+        "筛选依据：%1$s"
+      ],
       "Finish configuration": [
         "完成配置"
       ],
@@ -637,6 +718,9 @@
       "Hidden": [
         "隐藏"
       ],
+      "Hide column": [
+        "隐藏列"
+      ],
       "Hourly activity heatmap by day and hour": [
         "按日期和小时显示的全局小时热力图"
       ],
@@ -655,6 +739,12 @@
       "Hourly heatmaps require hourly page aggregation data for the selected source.": [
         "小时热力图需要所选来源的页面小时聚合数据。"
       ],
+      "Human visitors only. The robots detected in this period (%s) are excluded from all statistics.": [
+        "仅限真人访客。此时间段内检测到的机器人（%s）已从所有统计中排除。"
+      ],
+      "Humans": [
+        "人类"
+      ],
       "I confirm that I want to permanently purge all analytics data.": [
         "我确认要永久清除所有分析数据。"
       ],
@@ -670,8 +760,23 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "在你的 CMP 中，在统计或分析目的被接受之前阻止 BimBeau Privacy Analytics 高级统计脚本。"
       ],
+      "Include robots": [
+        "包含机器人"
+      ],
+      "Includes %1$s page views of %2$s robot.": [
+        "包含 %2$s 个机器人的 %1$s 次页面浏览。"
+      ],
+      "Includes %1$s page views of the %2$s most active robots, out of %3$s robots in the selected range.": [
+        "包含所选时间段内 %3$s 个机器人中最活跃的 %2$s 个机器人的 %1$s 次页面浏览。"
+      ],
       "Initial configuration completed.": [
         "初始配置完成。"
+      ],
+      "Insert left": [
+        "在左侧插入"
+      ],
+      "Insert right": [
+        "在右侧插入"
       ],
       "Install the local GeoIP database": [
         "安装本地GeoIP数据库"
@@ -684,6 +789,15 @@
       ],
       "Internal searches": [
         "站内搜索"
+      ],
+      "Is": [
+        "是"
+      ],
+      "Is not": [
+        "不是"
+      ],
+      "Items per page": [
+        "每页项目数"
       ],
       "Keep report details for %d days": [
         "Keep report details for %d days"
@@ -706,6 +820,9 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Last activity": [
+        "最后活动"
+      ],
       "Last attempt": [
         "上次尝试"
       ],
@@ -714,6 +831,9 @@
       ],
       "Last updated": [
         "上次尝试"
+      ],
+      "Layout": [
+        "布局"
       ],
       "Legacy visits": [
         "每日访客"
@@ -726,6 +846,9 @@
       ],
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "仅限有限的受众统计。无广告、无跨站跟踪、无第三方复用。"
+      ],
+      "List of: %1$s": [
+        "列表：%1$s"
       ],
       "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
         "保存后，列出的页面将不再被统计。已记录的统计数据不会改变。"
@@ -751,6 +874,9 @@
       "Loading referring sites…": [
         "正在加载引荐站点…"
       ],
+      "Loading robots…": [
+        "正在加载机器人…"
+      ],
       "Loading settings…": [
         "正在加载设置…"
       ],
@@ -759,9 +885,6 @@
       ],
       "Loading world map": [
         "正在加载世界地图"
-      ],
-      "Loading: %s": [
-        "正在加载：%s"
       ],
       "Loading…": [
         "正在加载…"
@@ -835,6 +958,12 @@
       "Most used operating systems": [
         "最常用的操作系统"
       ],
+      "Move left": [
+        "左移"
+      ],
+      "Move right": [
+        "右移"
+      ],
       "Next": [
         "下一项"
       ],
@@ -853,6 +982,9 @@
       "No audience breakdowns available.": [
         "没有可用的受众细分。"
       ],
+      "No authors available.": [
+        "没有可用的作者。"
+      ],
       "No automatic download will be performed.": [
         "不会执行自动下载。"
       ],
@@ -865,8 +997,14 @@
       "No browser usage available.": [
         "没有可用的浏览器使用数据。"
       ],
+      "No categories available.": [
+        "没有可用的分类。"
+      ],
       "No consent required": [
         "无需同意"
+      ],
+      "No content types available.": [
+        "没有可用的内容类型。"
       ],
       "No country data available for the selected period.": [
         "所选时间段没有可用的国家/地区数据。"
@@ -882,6 +1020,9 @@
       ],
       "No device usage available.": [
         "没有可用的设备使用数据。"
+      ],
+      "No elements found": [
+        "未找到元素"
       ],
       "No entry pages available.": [
         "没有可用的入口页面。"
@@ -925,6 +1066,18 @@
       "No resolution data available.": [
         "没有可用的分辨率数据。"
       ],
+      "No results": [
+        "无结果"
+      ],
+      "No results found": [
+        "未找到结果"
+      ],
+      "No robot detected for this period.": [
+        "此期间未检测到机器人。"
+      ],
+      "No robot was detected in the selected range.": [
+        "所选时间段内未检测到机器人。"
+      ],
       "No roles available.": [
         "没有可用角色。"
       ],
@@ -933,6 +1086,9 @@
       ],
       "No visitor data available.": [
         "没有可用的访客数据。"
+      ],
+      "No visitor with advanced data for this period. Private visitors are hidden.": [
+        "此期间没有包含高级数据的访客。私密访客已隐藏。"
       ],
       "No visits in the current activity window.": [
         "当前活动窗口内没有访问。"
@@ -964,6 +1120,9 @@
       "Operational": [
         "运行正常"
       ],
+      "Order": [
+        "顺序"
+      ],
       "Organic Search": [
         "自然搜索"
       ],
@@ -984,6 +1143,9 @@
       ],
       "Page views": [
         "页面浏览量"
+      ],
+      "Page views of addresses that do not match a published post or page, such as archives, search results or the blog home page.": [
+        "与任何已发布文章或页面都不匹配的地址的页面浏览量，例如归档页、搜索结果或博客首页。"
       ],
       "Page views, visits, and traffic sources will continue to be measured, but country, region, and city information will not be available.": [
         "页面浏览量、访问量和流量来源将继续进行测量，但国家、地区和城市信息将不可用。"
@@ -1057,6 +1219,9 @@
       "Private": [
         "私密"
       ],
+      "Properties": [
+        "属性"
+      ],
       "Purge now": [
         "立即清除"
       ],
@@ -1096,6 +1261,9 @@
       "Reload page": [
         "地理定位"
       ],
+      "Remove": [
+        "移除"
+      ],
       "Remove all aggregate KPI analytics, visitor-detail analytics, and raw log entries.": [
         "移除所有聚合 KPI 分析、访客详情分析和原始日志条目。"
       ],
@@ -1116,6 +1284,9 @@
       ],
       "Reset map zoom": [
         "重置地图缩放"
+      ],
+      "Reset view": [
+        "重置视图"
       ],
       "Resolution": [
         "分辨率"
@@ -1141,11 +1312,23 @@
       "Return to the download": [
         "返回下载"
       ],
+      "Robot": [
+        "机器人"
+      ],
+      "Robot page views could not be loaded.": [
+        "无法加载机器人的页面浏览量。"
+      ],
+      "Robots": [
+        "机器人"
+      ],
+      "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
+        "机器人已从所有统计数据中排除。此列表仅用于检查被过滤的内容。"
+      ],
+      "Robots stay excluded from every other report.": [
+        "机器人仍会从所有其他报告中排除。"
+      ],
       "Role access": [
         "角色访问"
-      ],
-      "Rows": [
-        "行"
       ],
       "Run cleanup now": [
         "立即运行清理"
@@ -1171,9 +1354,6 @@
       "Saturday": [
         "星期六"
       ],
-      "Save": [
-        "保存"
-      ],
       "Save settings": [
         "保存设置"
       ],
@@ -1192,14 +1372,20 @@
       "Search": [
         "搜索"
       ],
+      "Search items": [
+        "搜索项目"
+      ],
       "Search term": [
         "搜索词"
       ],
       "Search terms": [
         "搜索词"
       ],
-      "Search…": [
-        "搜索…"
+      "Search visitors": [
+        "搜索访客"
+      ],
+      "Select all": [
+        "全选"
       ],
       "Select roles to exclude from tracking. Select all roles to ignore all logged-in users.": [
         "选择要从跟踪中排除的角色。选择所有角色以忽略所有已登录用户。"
@@ -1213,14 +1399,23 @@
       "Settings saved.": [
         "设置已保存。"
       ],
+      "Share": [
+        "占比"
+      ],
       "Size": [
         "大小"
       ],
       "Smartphone": [
         "智能手机"
       ],
+      "Sort ascending": [
+        "升序排序"
+      ],
       "Sort by": [
         "排序依据"
+      ],
+      "Sort descending": [
+        "降序排序"
       ],
       "Source or service": [
         "来源或服务"
@@ -1246,21 +1441,6 @@
       "Sunday": [
         "星期日"
       ],
-      "Table: %s": [
-        "表格：%s"
-      ],
-      "Table: Acquisition channels": [
-        "表格：访客"
-      ],
-      "Table: Real-time visitors": [
-        "表格：实时访客"
-      ],
-      "Table: Referring sites": [
-        "表格：引荐站点"
-      ],
-      "Table: Visitors": [
-        "表格：访客"
-      ],
       "Tablet": [
         "平板设备"
       ],
@@ -1284,6 +1464,9 @@
       ],
       "The last GeoIP database update failed.": [
         "GeoIP 数据库自动更新"
+      ],
+      "The license key, site keys, billing and invoices stay hidden for these roles. Only administrators can change the license or the plan.": [
+        "对这些角色，许可证密钥、站点密钥、账单和发票始终隐藏。只有管理员可以更改许可证或套餐。"
       ],
       "The local GeoIP database allows BimBeau Privacy Analytics to display the geographic origin of visitors while performing IP lookups inside your WordPress installation.": [
         "本地 GeoIP 数据库允许 Bim​​Beau Privacy Analytics 在 WordPress 安装内执行 IP 查找时显示访问者的地理来源。"
@@ -1320,9 +1503,6 @@
       ],
       "Today": [
         "今天"
-      ],
-      "Toggle sort order: %s": [
-        "切换排序顺序：%s"
       ],
       "Top 404s": [
         "热门 404"
@@ -1384,6 +1564,9 @@
       "Unavailable": [
         "不可用"
       ],
+      "Unidentified robot": [
+        "未识别的机器人"
+      ],
       "Unknown": [
         "未知"
       ],
@@ -1407,6 +1590,9 @@
       ],
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
+      ],
+      "View is used as a noun\u0004View options": [
+        "视图选项"
       ],
       "Visit journey": [
         "访问路径"
@@ -1489,11 +1675,17 @@
       "Zoom out map": [
         "缩小地图"
       ],
+      "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
+        "<div>第</div>%1$s<div>页，共 %2$d 页</div>"
+      ],
       "unknown endpoint": [
         "未知端点"
       ],
       "unknown status": [
         "未知状态"
+      ],
+      "verb\u0004Filter": [
+        "筛选"
       ]
     }
   }

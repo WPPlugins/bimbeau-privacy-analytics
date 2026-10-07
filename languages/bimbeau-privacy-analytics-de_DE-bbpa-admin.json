@@ -10,6 +10,10 @@
         "lang": "de_DE",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
+      "%1$d of %2$d Item": [
+        "%1$d von %2$d Element",
+        "%1$d von %2$d Elementen"
+      ],
       "%1$dh %2$dm": [
         "%1$dh %2$dm"
       ],
@@ -43,6 +47,14 @@
       "%1$s: Page views %2$s, Visitors %3$s, Previous page views %4$s, Previous visitors %5$s": [
         "%1$s: Seitenaufrufe %2$s, Besucher %3$s, vorherige Seitenaufrufe %4$s, vorherige Besucher %5$s"
       ],
+      "%d Item": [
+        "%d Element",
+        "%d Elemente"
+      ],
+      "%d Item selected": [
+        "%d Element ausgewählt",
+        "%d Elemente ausgewählt"
+      ],
       "%ds": [
         "%ds"
       ],
@@ -57,15 +69,16 @@
         "%s Element",
         "%s Elemente"
       ],
-      "%s label": [
-        "Bezeichnung (%s)"
-      ],
       "%s of total visitors": [
         "%s der gesamten Besuche"
       ],
       "%s page view": [
         "%s Seitenaufruf",
         "%s Seitenaufrufe"
+      ],
+      "%s private hidden": [
+        "%s privater Besucher ausgeblendet",
+        "%s private Besucher ausgeblendet"
       ],
       "%s visitor": [
         "%s Besucher",
@@ -76,6 +89,9 @@
       ],
       "%s visits": [
         "%s Besuche"
+      ],
+      "(no title)": [
+        "(kein Titel)"
       ],
       "0s": [
         "0s"
@@ -116,11 +132,20 @@
       "90d": [
         "90T"
       ],
+      "<Name>%1$s is not: </Name><Value>%2$s</Value>": [
+        "<Name>%1$s ist nicht: </Name><Value>%2$s</Value>"
+      ],
+      "<Name>%1$s is: </Name><Value>%2$s</Value>": [
+        "<Name>%1$s ist: </Name><Value>%2$s</Value>"
+      ],
       "A CMP manages cookie consent on your website. It shows the cookie banner, stores visitor choices, and allows or blocks analytics scripts based on consent.": [
         "Eine CMP verwaltet die Cookie-Einwilligung auf Ihrer Website. Sie zeigt das Cookie-Banner an, speichert Besucherentscheidungen und erlaubt oder blockiert Analyseskripte basierend auf der Einwilligung."
       ],
       "A license key is saved. Leave this field empty to keep it or enter a new key to replace it.": [
         "Ein Lizenzschlüssel ist gespeichert. Lassen Sie dieses Feld leer, um ihn beizubehalten, oder geben Sie einen neuen Schlüssel ein, um ihn zu ersetzen."
+      ],
+      "A post filed in several categories counts in each of them.": [
+        "Ein Beitrag in mehreren Kategorien zählt in jeder von ihnen."
       ],
       "AI Assistants": [
         "KI-Assistenten"
@@ -134,8 +159,14 @@
       "Access to plugin configuration and administration options.": [
         "Zugriff auf Plugin-Konfiguration und Administrationsoptionen."
       ],
+      "Access to the plugin Account page: plan, expiry and renewal.": [
+        "Zugriff auf die Kontoseite des Plugins: Tarif, Ablauf und Verlängerung."
+      ],
       "Access to the plugin Contact page.": [
         "Zugriff auf die Kontaktseite des Plugins."
+      ],
+      "Account": [
+        "Konto"
       ],
       "Acquisition": [
         "Akquisition"
@@ -143,17 +174,23 @@
       "Acquisition channels": [
         "Akquisitionskanäle"
       ],
+      "Actions": [
+        "Aktionen"
+      ],
       "Activation remains non-blocking when the local database is temporarily unavailable.": [
         "Die Aktivierung bleibt möglich, wenn die lokale Datenbank vorübergehend nicht verfügbar ist."
       ],
       "Active time": [
         "Aktive Zeit"
       ],
+      "Add filter": [
+        "Filter hinzufügen"
+      ],
       "Adds detailed visit insights after consent.": [
         "Fügt nach Einwilligung detaillierte Besuchseinblicke hinzu."
       ],
-      "Administrators keep full access. Select additional roles that can open analytics pages, plugin settings, or the Contact page.": [
-        "Administratoren behalten vollen Zugriff. Wählen Sie zusätzliche Rollen aus, die Analyseseiten, Plugin-Einstellungen oder die Kontaktseite öffnen können."
+      "Administrators keep full access. Select additional roles that can open analytics pages, plugin settings, the Contact page, or the Account page.": [
+        "Administratoren behalten vollen Zugriff. Wählen Sie zusätzliche Rollen aus, die Analyseseiten, Plugin-Einstellungen, die Kontaktseite oder die Kontoseite öffnen können."
       ],
       "Advanced data": [
         "Erweiterte Daten"
@@ -194,6 +231,9 @@
       "Analytics data purged.": [
         "Analysedaten wurden gelöscht."
       ],
+      "Appearance": [
+        "Darstellung"
+      ],
       "Approx. %d km": [
         "Ca. %d km"
       ],
@@ -203,8 +243,11 @@
       "Approximate position": [
         "Ungefähre Position"
       ],
-      "Ascending": [
-        "Aufsteigend"
+      "Author": [
+        "Autor"
+      ],
+      "Authors": [
+        "Autoren"
       ],
       "Automatic GeoIP updates:": [
         "Automatische GeoIP-Updates:"
@@ -227,8 +270,8 @@
       "Avg. duration": [
         "Ø Dauer"
       ],
-      "Avg. time on page:": [
-        "Durchschn. Zeit auf Seite:"
+      "Avg. time on page": [
+        "Durchschn. Zeit auf Seite"
       ],
       "Based on %1$s page views of the %2$s most active visitors, out of %3$s visitors in the selected range.": [
         "Basierend auf %1$s Seitenaufrufen der %2$s aktivsten Besucher von insgesamt %3$s Besuchern im ausgewählten Bereich."
@@ -278,6 +321,12 @@
       "Cancel": [
         "Abbrechen"
       ],
+      "Categories": [
+        "Kategorien"
+      ],
+      "Category": [
+        "Kategorie"
+      ],
       "Channel": [
         "Kanal"
       ],
@@ -299,6 +348,9 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Columns": [
+        "Spalten"
+      ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "Kommagetrennte Liste erlaubter Abfrageschlüssel (für URL-Tracking und UTM-Aggregation)."
       ],
@@ -307,6 +359,9 @@
       ],
       "Component undefined: %s": [
         "Komponente nicht definiert: %s"
+      ],
+      "Conditions": [
+        "Bedingungen"
       ],
       "Configuration assistant": [
         "Konfigurationsassistent"
@@ -329,8 +384,20 @@
       "Consent compliance reminder": [
         "Hinweis zur Einwilligungs-Compliance"
       ],
+      "Consented visitors": [
+        "Besucher mit Einwilligung"
+      ],
       "Contact": [
         "Kontakt"
+      ],
+      "Content type": [
+        "Inhaltstyp"
+      ],
+      "Content types": [
+        "Inhaltstypen"
+      ],
+      "Content viewed": [
+        "Aufgerufene Inhalte"
       ],
       "Continue with essential statistics only": [
         "Nur mit grundlegenden Statistiken fortfahren"
@@ -386,6 +453,9 @@
       "Dashboard": [
         "Dashboard"
       ],
+      "Data": [
+        "Daten"
+      ],
       "Data retention": [
         "Datenaufbewahrung"
       ],
@@ -416,8 +486,20 @@
       "Delete plugin tables on uninstall": [
         "Plugin-Tabellen bei Deinstallation löschen"
       ],
-      "Descending": [
-        "Absteigend"
+      "Density": [
+        "Dichte"
+      ],
+      "Density option for DataView layout\u0004Balanced": [
+        "Ausgewogen"
+      ],
+      "Density option for DataView layout\u0004Comfortable": [
+        "Komfortabel"
+      ],
+      "Density option for DataView layout\u0004Compact": [
+        "Kompakt"
+      ],
+      "Deselect all": [
+        "Alle abwählen"
       ],
       "Desktop": [
         "Desktop"
@@ -445,9 +527,6 @@
       ],
       "Disabled": [
         "Deaktiviert"
-      ],
-      "Display": [
-        "Anzeigen"
       ],
       "Display format": [
         "Anzeigeformat"
@@ -511,6 +590,9 @@
       ],
       "Entry channel": [
         "Einstiegsseiten"
+      ],
+      "Entry page": [
+        "Einstiegsseite"
       ],
       "Entry pages": [
         "Einstiegsseiten"
@@ -584,6 +666,9 @@
       "Exits (approx.)": [
         "Ausstiege (ca.)"
       ],
+      "Filter by: %1$s": [
+        "Filtern nach: %1$s"
+      ],
       "Finish configuration": [
         "Konfiguration abschließen"
       ],
@@ -641,6 +726,9 @@
       "Hidden": [
         "Ausgeblendet"
       ],
+      "Hide column": [
+        "Spalte ausblenden"
+      ],
       "Hourly activity heatmap by day and hour": [
         "Globale stündliche Heatmap nach Tag und Stunde"
       ],
@@ -659,6 +747,12 @@
       "Hourly heatmaps require hourly page aggregation data for the selected source.": [
         "Stündliche Heatmaps erfordern stündliche Seitenaggregationsdaten für die ausgewählte Quelle."
       ],
+      "Human visitors only. The robots detected in this period (%s) are excluded from all statistics.": [
+        "Nur menschliche Besucher. Die in diesem Zeitraum erkannten Bots (%s) sind von allen Statistiken ausgeschlossen."
+      ],
+      "Humans": [
+        "Menschen"
+      ],
       "I confirm that I want to permanently purge all analytics data.": [
         "Ich bestätige, dass ich alle Analysedaten dauerhaft löschen möchte."
       ],
@@ -674,8 +768,24 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "Blockieren Sie in Ihrer CMP das Skript für erweiterte BimBeau Privacy Analytics-Statistiken, bis der Zweck Statistik oder Analytics akzeptiert wurde."
       ],
+      "Include robots": [
+        "Bots einbeziehen"
+      ],
+      "Includes %1$s page views of %2$s robot.": [
+        "Enthält %1$s Seitenaufrufe von %2$s Bot.",
+        "Enthält %1$s Seitenaufrufe von %2$s Bots."
+      ],
+      "Includes %1$s page views of the %2$s most active robots, out of %3$s robots in the selected range.": [
+        "Enthält %1$s Seitenaufrufe der %2$s aktivsten Bots, von %3$s Bots im ausgewählten Zeitraum."
+      ],
       "Initial configuration completed.": [
         "Erstkonfiguration abgeschlossen."
+      ],
+      "Insert left": [
+        "Links einfügen"
+      ],
+      "Insert right": [
+        "Rechts einfügen"
       ],
       "Install the local GeoIP database": [
         "Lokale GeoIP-Datenbank installieren"
@@ -688,6 +798,15 @@
       ],
       "Internal searches": [
         "Interne Suchanfragen"
+      ],
+      "Is": [
+        "Ist"
+      ],
+      "Is not": [
+        "Ist nicht"
+      ],
+      "Items per page": [
+        "Elemente pro Seite"
       ],
       "Keep report details for %d days": [
         "Keep report details for %d days"
@@ -710,6 +829,9 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Last activity": [
+        "Letzte Aktivität"
+      ],
       "Last attempt": [
         "Letzter Versuch"
       ],
@@ -718,6 +840,9 @@
       ],
       "Last updated": [
         "Letzter Versuch"
+      ],
+      "Layout": [
+        "Layout"
       ],
       "Legacy visits": [
         "Tägliche Besucher"
@@ -730,6 +855,9 @@
       ],
       "Limited audience stats only. No ads, no cross-site tracking, no third-party reuse.": [
         "Nur begrenzte Zielgruppenstatistiken. Keine Werbung, kein Cross-Site-Tracking, keine Wiederverwendung durch Dritte."
+      ],
+      "List of: %1$s": [
+        "Liste von: %1$s"
       ],
       "Listed pages are no longer counted after you save. Statistics already recorded do not change.": [
         "Aufgeführte Seiten werden nach dem Speichern nicht mehr gezählt. Bereits erfasste Statistiken ändern sich nicht."
@@ -755,6 +883,9 @@
       "Loading referring sites…": [
         "Verweisende Websites werden geladen…"
       ],
+      "Loading robots…": [
+        "Bots werden geladen…"
+      ],
       "Loading settings…": [
         "Einstellungen werden geladen…"
       ],
@@ -763,9 +894,6 @@
       ],
       "Loading world map": [
         "Weltkarte wird geladen"
-      ],
-      "Loading: %s": [
-        "Wird geladen: %s"
       ],
       "Loading…": [
         "Wird geladen…"
@@ -839,6 +967,12 @@
       "Most used operating systems": [
         "Am häufigsten verwendete Betriebssysteme"
       ],
+      "Move left": [
+        "Nach links verschieben"
+      ],
+      "Move right": [
+        "Nach rechts verschieben"
+      ],
       "Next": [
         "Weiter"
       ],
@@ -857,6 +991,9 @@
       "No audience breakdowns available.": [
         "Keine Zielgruppenaufschlüsselungen verfügbar."
       ],
+      "No authors available.": [
+        "Keine Autoren verfügbar."
+      ],
       "No automatic download will be performed.": [
         "Es wird kein automatischer Download durchgeführt."
       ],
@@ -869,8 +1006,14 @@
       "No browser usage available.": [
         "Keine Browsernutzung verfügbar."
       ],
+      "No categories available.": [
+        "Keine Kategorien verfügbar."
+      ],
       "No consent required": [
         "Keine Einwilligung erforderlich"
+      ],
+      "No content types available.": [
+        "Keine Inhaltstypen verfügbar."
       ],
       "No country data available for the selected period.": [
         "Für den ausgewählten Zeitraum sind keine Länderdaten verfügbar."
@@ -886,6 +1029,9 @@
       ],
       "No device usage available.": [
         "Keine Gerätenutzung verfügbar."
+      ],
+      "No elements found": [
+        "Keine Elemente gefunden"
       ],
       "No entry pages available.": [
         "Keine Einstiegsseiten verfügbar."
@@ -929,6 +1075,18 @@
       "No resolution data available.": [
         "Keine Auflösungsdaten verfügbar."
       ],
+      "No results": [
+        "Keine Ergebnisse"
+      ],
+      "No results found": [
+        "Keine Ergebnisse gefunden"
+      ],
+      "No robot detected for this period.": [
+        "Kein Bot in diesem Zeitraum erkannt."
+      ],
+      "No robot was detected in the selected range.": [
+        "Im ausgewählten Zeitraum wurde kein Bot erkannt."
+      ],
       "No roles available.": [
         "Keine Rollen verfügbar."
       ],
@@ -937,6 +1095,9 @@
       ],
       "No visitor data available.": [
         "Keine Besucherdaten verfügbar."
+      ],
+      "No visitor with advanced data for this period. Private visitors are hidden.": [
+        "Kein Besucher mit erweiterten Daten in diesem Zeitraum. Private Besucher sind ausgeblendet."
       ],
       "No visits in the current activity window.": [
         "Keine Besuche im aktuellen Aktivitätsfenster."
@@ -968,6 +1129,9 @@
       "Operational": [
         "Betriebsbereit"
       ],
+      "Order": [
+        "Reihenfolge"
+      ],
       "Organic Search": [
         "Organische Suche"
       ],
@@ -988,6 +1152,9 @@
       ],
       "Page views": [
         "Seitenaufrufe"
+      ],
+      "Page views of addresses that do not match a published post or page, such as archives, search results or the blog home page.": [
+        "Seitenaufrufe von Adressen, die keinem veröffentlichten Beitrag und keiner veröffentlichten Seite entsprechen, etwa Archive, Suchergebnisse oder die Blog-Startseite."
       ],
       "Page views, visits, and traffic sources will continue to be measured, but country, region, and city information will not be available.": [
         "Seitenaufrufe, Besuche und Verkehrsquellen werden weiterhin gemessen, es sind jedoch keine Informationen zu Land, Region und Stadt verfügbar."
@@ -1061,6 +1228,9 @@
       "Private": [
         "Privat"
       ],
+      "Properties": [
+        "Eigenschaften"
+      ],
       "Purge now": [
         "Jetzt löschen"
       ],
@@ -1100,6 +1270,9 @@
       "Reload page": [
         "Geolokalisierung"
       ],
+      "Remove": [
+        "Entfernen"
+      ],
       "Remove all aggregate KPI analytics, visitor-detail analytics, and raw log entries.": [
         "Alle aggregierten KPI-Analysen, Besucherdetailanalysen und Rohprotokolleinträge entfernen."
       ],
@@ -1120,6 +1293,9 @@
       ],
       "Reset map zoom": [
         "Kartenzoom zurücksetzen"
+      ],
+      "Reset view": [
+        "Ansicht zurücksetzen"
       ],
       "Resolution": [
         "Auflösung"
@@ -1145,11 +1321,23 @@
       "Return to the download": [
         "Zurück zum Download"
       ],
+      "Robot": [
+        "Bot"
+      ],
+      "Robot page views could not be loaded.": [
+        "Seitenaufrufe der Bots konnten nicht geladen werden."
+      ],
+      "Robots": [
+        "Bots"
+      ],
+      "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
+        "Bots sind von allen Statistiken ausgeschlossen. Diese Liste dient nur zur Kontrolle dessen, was herausgefiltert wurde."
+      ],
+      "Robots stay excluded from every other report.": [
+        "Bots bleiben von allen anderen Berichten ausgeschlossen."
+      ],
       "Role access": [
         "Rollenzugriff"
-      ],
-      "Rows": [
-        "Zeilen"
       ],
       "Run cleanup now": [
         "Bereinigung jetzt ausführen"
@@ -1175,9 +1363,6 @@
       "Saturday": [
         "Samstag"
       ],
-      "Save": [
-        "Speichern"
-      ],
       "Save settings": [
         "Einstellungen speichern"
       ],
@@ -1196,14 +1381,20 @@
       "Search": [
         "Suchen"
       ],
+      "Search items": [
+        "Elemente durchsuchen"
+      ],
       "Search term": [
         "Suchbegriff"
       ],
       "Search terms": [
         "Suchbegriffe"
       ],
-      "Search…": [
-        "Suchen…"
+      "Search visitors": [
+        "Besucher suchen"
+      ],
+      "Select all": [
+        "Alle auswählen"
       ],
       "Select roles to exclude from tracking. Select all roles to ignore all logged-in users.": [
         "Wählen Sie Rollen aus, die vom Tracking ausgeschlossen werden sollen. Wählen Sie alle Rollen aus, um alle angemeldeten Benutzer zu ignorieren."
@@ -1217,14 +1408,23 @@
       "Settings saved.": [
         "Einstellungen gespeichert."
       ],
+      "Share": [
+        "Anteil"
+      ],
       "Size": [
         "Größe"
       ],
       "Smartphone": [
         "Smartphone"
       ],
+      "Sort ascending": [
+        "Aufsteigend sortieren"
+      ],
       "Sort by": [
         "Sortieren nach"
+      ],
+      "Sort descending": [
+        "Absteigend sortieren"
       ],
       "Source or service": [
         "Quelle oder Dienst"
@@ -1250,21 +1450,6 @@
       "Sunday": [
         "Sonntag"
       ],
-      "Table: %s": [
-        "Tabelle: %s"
-      ],
-      "Table: Acquisition channels": [
-        "Tabelle: Besucher"
-      ],
-      "Table: Real-time visitors": [
-        "Tabelle: Echtzeitbesucher"
-      ],
-      "Table: Referring sites": [
-        "Tabelle: Verweisende Websites"
-      ],
-      "Table: Visitors": [
-        "Tabelle: Besucher"
-      ],
       "Tablet": [
         "Tablet"
       ],
@@ -1288,6 +1473,9 @@
       ],
       "The last GeoIP database update failed.": [
         "Automatische GeoIP-Datenbankaktualisierungen"
+      ],
+      "The license key, site keys, billing and invoices stay hidden for these roles. Only administrators can change the license or the plan.": [
+        "Lizenzschlüssel, Website-Schlüssel, Abrechnung und Rechnungen bleiben für diese Rollen verborgen. Nur Administratoren können die Lizenz oder den Tarif ändern."
       ],
       "The local GeoIP database allows BimBeau Privacy Analytics to display the geographic origin of visitors while performing IP lookups inside your WordPress installation.": [
         "Die lokale GeoIP-Datenbank ermöglicht es BimBeau Privacy Analytics, die geografische Herkunft der Besucher anzuzeigen und gleichzeitig IP-Suchen innerhalb Ihrer WordPress-Installation durchzuführen."
@@ -1324,9 +1512,6 @@
       ],
       "Today": [
         "Heute"
-      ],
-      "Toggle sort order: %s": [
-        "Sortierreihenfolge umschalten: %s"
       ],
       "Top 404s": [
         "Top-404er"
@@ -1388,6 +1573,9 @@
       "Unavailable": [
         "Nicht verfügbar"
       ],
+      "Unidentified robot": [
+        "Nicht identifizierter Bot"
+      ],
       "Unknown": [
         "Unbekannt"
       ],
@@ -1411,6 +1599,9 @@
       ],
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
+      ],
+      "View is used as a noun\u0004View options": [
+        "Ansichtsoptionen"
       ],
       "Visit journey": [
         "Besuchsverlauf"
@@ -1494,11 +1685,17 @@
       "Zoom out map": [
         "Karte verkleinern"
       ],
+      "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
+        "<div>Seite</div>%1$s<div>von %2$d</div>"
+      ],
       "unknown endpoint": [
         "unbekannter Endpunkt"
       ],
       "unknown status": [
         "unbekannter Status"
+      ],
+      "verb\u0004Filter": [
+        "Filtern"
       ]
     }
   }
