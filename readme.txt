@@ -4,7 +4,7 @@ Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.66.1
+Stable Tag: 8.68.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -73,6 +73,9 @@ Depending on the active license, site configuration, consent setup, and availabl
 * Page Details for deeper page-level analysis.
 * City geolocation reports and interactive map markers.
 * Custom event tracking and event configuration.
+* Conversion funnels that show where visitors drop off between your events.
+* WooCommerce order attribution, revenue per acquisition channel and a ready-made purchase funnel.
+* Daily, weekly or monthly email summaries.
 * Content analytics directly inside WordPress content lists and the editor.
 * An installable Stats App for desktop and mobile.
 * Panel visibility customization for the analytics navigation.
@@ -211,6 +214,18 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.68.5 =
+[Docs] WordPress.org screenshots refreshed with the current interface: dashboard, reports and settings.
+[Fix] The referrers list of the dashboard counts visits instead of page views, like the Referrers report.
+[Fix] The Direct row of report lists shows its trend against the previous period instead of a constant +100 %.
+[Feature] The `/referrers` REST route accepts `count_visits=true` to return the visits of each referrer.
+[Fix] The setup wizard keeps the choices already made when it is closed with "Finish later" and resumed.
+[Fix] The two buttons of the "Continue without geolocation?" confirmation are no longer stuck together.
+[Fix] The Devices report counts every visitor of the range instead of the 500 most recent ones.
+[Feature] New REST route `GET /visitors/breakdowns` with the browser, operating system, device and resolution totals of the visitors.
+[Fix] The visitor identifier column of the Visitors and Realtime lists has a shorter title ("Visitor ID").
+[Fix] Lists whose filters are always displayed no longer show a disabled filter button.
 
 = 8.66.1 =
 [Feature] Pages report: new Content types, Categories and Authors tabs, with each group's page views, share of the page views, number of contents viewed, comparison with the previous period, daily trend and, with advanced statistics, the average time on page.
