@@ -4,7 +4,7 @@ Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.68.5
+Stable Tag: 8.68.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -214,6 +214,13 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.68.6 =
+Core — Report lists now display the change against the previous period and the daily trend in dedicated columns, with numbers aligned to the end in the main text color.
+Core — Changes of 1,000% or more now use a compact format (e.g., +2.5k%), and hovering over a change reveals the previous value and the difference.
+Core — The compared period is now named under the lists, trend lines share one scale, the Share bar of the largest row fills its track (including in Acquisition), and the average time on page is displayed as minutes and seconds (e.g., 1:06).
+Core — In title display, the page address is now shown under the title, and the filter and view options buttons now use filled icons.
+Fixes — Fixed an issue where a row without a value in the previous period read "New" instead of "+100%", and corrected the change display for rows missing from a longer previous list.
 
 = 8.68.5 =
 [Docs] WordPress.org screenshots refreshed with the current interface: dashboard, reports and settings.
