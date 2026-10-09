@@ -29,9 +29,6 @@
       "%1$s — %2$s visitors": [
         "%1$s — %2$s επισκέψεις"
       ],
-      "%1$s%% share": [
-        "%1$s%% μερίδιο"
-      ],
       "%1$s: %2$s visits": [
         "%1$s: %2$s επισκέψεις"
       ],
@@ -65,6 +62,10 @@
         "%s επισκέπτης",
         "%s επισκέπτες"
       ],
+      "%s country": [
+        "%s χώρα",
+        "%s χώρες"
+      ],
       "%s item": [
         "%s στοιχείο",
         "%s στοιχεία"
@@ -80,9 +81,16 @@
         "%s ιδιωτικός κρυφός",
         "%s ιδιωτικοί κρυφοί"
       ],
+      "%s pt": [
+        "%s μ."
+      ],
       "%s visitor": [
         "%s επισκέπτης",
         "%s επισκέπτες"
+      ],
+      "%s visitor right now": [
+        "%s επισκέπτης αυτή τη στιγμή",
+        "%s επισκέπτες αυτή τη στιγμή"
       ],
       "%s visitors": [
         "%s επισκέπτες"
@@ -148,6 +156,9 @@
         "Ένα άρθρο σε πολλές κατηγορίες μετράει σε καθεμία από αυτές."
       ],
       "AI Assistants": [
+        "Βοηθοί ΤΝ"
+      ],
+      "AI assistants": [
         "Βοηθοί ΤΝ"
       ],
       "API error": [
@@ -231,8 +242,15 @@
       "Analytics data purged.": [
         "Τα δεδομένα αναλυτικών εκκαθαρίστηκαν."
       ],
+      "And %s other source.": [
+        "Και %s ακόμη πηγή.",
+        "Και %s ακόμη πηγές."
+      ],
       "Appearance": [
         "Εμφάνιση"
+      ],
+      "Apply": [
+        "Εφαρμογή"
       ],
       "Approx. %d km": [
         "Περ. %d χλμ"
@@ -242,6 +260,9 @@
       ],
       "Approximate position": [
         "Κατά προσέγγιση θέση"
+      ],
+      "Archives, search, blog home": [
+        "Αρχεία, αναζήτηση, αρχική ιστολογίου"
       ],
       "Author": [
         "Συντάκτης"
@@ -260,6 +281,9 @@
       ],
       "Available granularities": [
         "Διαθέσιμες αναλύσεις"
+      ],
+      "Avatar": [
+        "Άβαταρ"
       ],
       "Average active time spent during a visit.": [
         "Μέσος ενεργός χρόνος κατά τη διάρκεια μιας επίσκεψης."
@@ -315,6 +339,9 @@
       "CMP setup": [
         "Ρύθμιση CMP"
       ],
+      "Calendar periods": [
+        "Ημερολογιακές περίοδοι"
+      ],
       "Cancel": [
         "Ακύρωση"
       ],
@@ -336,8 +363,14 @@
       "Channel": [
         "Κανάλι"
       ],
+      "Channel details": [
+        "Λεπτομέρειες καναλιού"
+      ],
       "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs.": [
         "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs."
+      ],
+      "Choose the last day of the period.": [
+        "Επιλέξτε την τελευταία ημέρα της περιόδου."
       ],
       "City": [
         "Πόλη"
@@ -354,11 +387,17 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Close channel details": [
+        "Κλείσιμο λεπτομερειών καναλιού"
+      ],
       "Columns": [
         "Στήλες"
       ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "Λίστα επιτρεπόμενων κλειδιών query χωρισμένη με κόμματα (χρησιμοποιείται για παρακολούθηση URL και συγκέντρωση UTM)."
+      ],
+      "Compared with %s": [
+        "Σε σύγκριση με %s"
       ],
       "Complete the initial configuration": [
         "Ολοκληρώστε την αρχική διαμόρφωση"
@@ -422,6 +461,9 @@
       ],
       "Control URL cleanup behavior and keep only campaign query parameters that should remain available for attribution.": [
         "Ελέγξτε τη συμπεριφορά καθαρισμού URL και κρατήστε μόνο τις παραμέτρους καμπάνιας που πρέπει να παραμένουν διαθέσιμες για απόδοση."
+      ],
+      "Countries": [
+        "Χώρες"
       ],
       "Country": [
         "Χώρα"
@@ -527,6 +569,9 @@
       ],
       "Devices": [
         "Συσκευές"
+      ],
+      "Difference": [
+        "Διαφορά"
       ],
       "Direct": [
         "Άμεση πρόσβαση"
@@ -693,6 +738,9 @@
       "Friday": [
         "Παρασκευή"
       ],
+      "From": [
+        "Από"
+      ],
       "Fullscreen": [
         "Πλήρης οθόνη"
       ],
@@ -774,13 +822,6 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "Στο CMP σας, αποκλείστε το script προηγμένων στατιστικών του BimBeau Privacy Analytics μέχρι να γίνει αποδεκτός ο σκοπός Στατιστικά ή Αναλυτικά."
       ],
-      "Include robots": [
-        "Συμπερίληψη ρομπότ"
-      ],
-      "Includes %1$s page views of %2$s robot.": [
-        "Περιλαμβάνει %1$s προβολές σελίδας από %2$s ρομπότ.",
-        "Περιλαμβάνει %1$s προβολές σελίδας από %2$s ρομπότ."
-      ],
       "Initial configuration completed.": [
         "Η αρχική διαμόρφωση ολοκληρώθηκε."
       ],
@@ -832,6 +873,12 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Laptop": [
+        "Φορητός υπολογιστής"
+      ],
+      "Large screen": [
+        "Μεγάλη οθόνη"
+      ],
       "Last activity": [
         "Τελευταία δραστηριότητα"
       ],
@@ -841,8 +888,14 @@
       "Last error code": [
         "Τελευταίος κωδικός σφάλματος"
       ],
+      "Last month": [
+        "Προηγούμενος μήνας"
+      ],
       "Last updated": [
         "Τελευταία προσπάθεια"
+      ],
+      "Last year": [
+        "Πέρυσι"
       ],
       "Layout": [
         "Διάταξη"
@@ -916,6 +969,9 @@
       "Long-term totals retention": [
         "Διατήρηση μακροπρόθεσμων συνόλων"
       ],
+      "Main sources": [
+        "Κύριες πηγές"
+      ],
       "Maintenance": [
         "Συντήρηση"
       ],
@@ -967,9 +1023,6 @@
       "Monday": [
         "Δευτέρα"
       ],
-      "Most used operating systems": [
-        "Πιο χρησιμοποιούμενα λειτουργικά συστήματα"
-      ],
       "Move left": [
         "Μετακίνηση αριστερά"
       ],
@@ -984,6 +1037,9 @@
       ],
       "Next page": [
         "Επόμενη σελίδα"
+      ],
+      "Next period": [
+        "Επόμενη περίοδος"
       ],
       "Next update": [
         "Επόμενη σελίδα"
@@ -1075,8 +1131,14 @@
       "No referrers available.": [
         "Δεν υπάρχουν διαθέσιμοι παραπέμπτες."
       ],
+      "No referring site": [
+        "Χωρίς ιστότοπο παραπομπής"
+      ],
       "No referring site data available.": [
         "Δεν υπάρχουν διαθέσιμα δεδομένα ιστότοπων παραπομπής."
+      ],
+      "No referring site is sent for these visits: address typed in, bookmark, or link opened from an app, a document or an email without UTM parameters.": [
+        "Για αυτές τις επισκέψεις δεν μεταδίδεται ιστότοπος παραπομπής: πληκτρολογημένη διεύθυνση, σελιδοδείκτης ή σύνδεσμος από εφαρμογή, έγγραφο ή email χωρίς παραμέτρους UTM."
       ],
       "No resolution data available.": [
         "Δεν υπάρχουν διαθέσιμα δεδομένα ανάλυσης."
@@ -1090,14 +1152,14 @@
       "No robot detected for this period.": [
         "Δεν εντοπίστηκε ρομπότ σε αυτήν την περίοδο."
       ],
-      "No robot was detected in the selected range.": [
-        "Δεν εντοπίστηκε κανένα ρομπότ στην επιλεγμένη περίοδο."
-      ],
       "No roles available.": [
         "Δεν υπάρχουν διαθέσιμοι ρόλοι."
       ],
       "No search terms available.": [
         "Δεν υπάρχουν διαθέσιμοι όροι αναζήτησης."
+      ],
+      "No source was recorded for this channel in this period.": [
+        "Δεν καταγράφηκε καμία πηγή για αυτό το κανάλι σε αυτή την περίοδο."
       ],
       "No visitor data available.": [
         "Δεν υπάρχουν διαθέσιμα δεδομένα επισκεπτών."
@@ -1108,6 +1170,9 @@
       "No visits in the current activity window.": [
         "Δεν υπάρχουν επισκέψεις στο τρέχον παράθυρο δραστηριότητας."
       ],
+      "Not identified": [
+        "Μη αναγνωρισμένο"
+      ],
       "Not installed": [
         "Δεν έχει εγκατασταθεί"
       ],
@@ -1116,6 +1181,9 @@
       ],
       "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
         "Μία διαδρομή σελίδας ανά γραμμή, για παράδειγμα %1$s. Τα κεφαλαία και πεζά γράμματα, η τελική κάθετος και η συμβολοσειρά query αγνοούνται. Δεν υπάρχουν χαρακτήρες μπαλαντέρ: η %1$s δεν εξαιρεί την %2$s."
+      ],
+      "Only the referring sites with the most visits are listed.": [
+        "Εμφανίζονται μόνο οι ιστότοποι παραπομπής με τις περισσότερες επισκέψεις."
       ],
       "Open": [
         "Άνοιγμα"
@@ -1131,6 +1199,9 @@
       ],
       "Operating system": [
         "Λειτουργικό σύστημα"
+      ],
+      "Operating systems": [
+        "Λειτουργικά συστήματα"
       ],
       "Operational": [
         "Λειτουργικό"
@@ -1152,6 +1223,9 @@
       ],
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Άλλες ρυθμίσεις χρησιμοποιούν τις προτεινόμενες προεπιλογές και μπορούν να αλλάξουν αργότερα από τις ρυθμίσεις του BimBeau Privacy Analytics."
+      ],
+      "Page": [
+        "Σελίδα"
       ],
       "Page %1$d of %2$d": [
         "Σελίδα %1$d από %2$d"
@@ -1192,6 +1266,9 @@
       "Pending schedule": [
         "Εκκρεμές πρόγραμμα"
       ],
+      "Period": [
+        "Περίοδος"
+      ],
       "Possible Gutenberg/@wordpress/components mismatch: %s undefined": [
         "Πιθανή ασυμφωνία Gutenberg/@wordpress/components: το %s δεν έχει οριστεί"
       ],
@@ -1216,8 +1293,14 @@
       "Previous page views: %1$s": [
         "Προηγούμενες προβολές σελίδας: %1$s"
       ],
+      "Previous period": [
+        "Προηγούμενη περίοδος"
+      ],
       "Previous period: %1$s (%2$s)": [
         "Προηγούμενη περίοδος: %1$s (%2$s)"
+      ],
+      "Previous period: %s": [
+        "Προηγούμενη περίοδος: %s"
       ],
       "Previous visitors": [
         "Προηγούμενοι επισκέπτες"
@@ -1243,17 +1326,20 @@
       "Purge now": [
         "Εκκαθάριση τώρα"
       ],
-      "Quick ranges": [
-        "Γρήγορα διαστήματα"
-      ],
       "Read the CMP documentation.": [
         "Διαβάστε την τεκμηρίωση της CMP."
       ],
       "Real-time": [
         "Πραγματικός χρόνος"
       ],
+      "Real-time visitors": [
+        "Επισκέπτες σε πραγματικό χρόνο"
+      ],
       "Reason": [
         "Αιτία"
+      ],
+      "Recent activity": [
+        "Πρόσφατη δραστηριότητα"
       ],
       "Referrals": [
         "Παραπομπές"
@@ -1333,20 +1419,20 @@
       "Robot": [
         "Ρομπότ"
       ],
-      "Robot page views could not be loaded.": [
-        "Δεν ήταν δυνατή η φόρτωση των προβολών σελίδας των ρομπότ."
-      ],
       "Robots": [
         "Ρομπότ"
       ],
       "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
         "Τα ρομπότ εξαιρούνται από όλα τα στατιστικά. Αυτή η λίστα σας επιτρέπει μόνο να ελέγξετε τι φιλτραρίστηκε."
       ],
-      "Robots stay excluded from every other report.": [
-        "Τα ρομπότ παραμένουν εκτός όλων των άλλων αναφορών."
+      "Role": [
+        "Ρόλος"
       ],
       "Role access": [
         "Πρόσβαση ρόλων"
+      ],
+      "Rolling periods": [
+        "Κυλιόμενες περίοδοι"
       ],
       "Run cleanup now": [
         "Εκτέλεση εκκαθάρισης τώρα"
@@ -1390,6 +1476,9 @@
       "Search": [
         "Αναζήτηση"
       ],
+      "Search engines": [
+        "Μηχανές αναζήτησης"
+      ],
       "Search items": [
         "Αναζήτηση στοιχείων"
       ],
@@ -1401,6 +1490,15 @@
       ],
       "Search visitors": [
         "Αναζήτηση επισκεπτών"
+      ],
+      "See all referrers": [
+        "Δείτε όλους τους ιστότοπους παραπομπής"
+      ],
+      "See entry pages": [
+        "Δείτε τις σελίδες εισόδου"
+      ],
+      "Select a channel to see where its visits come from.": [
+        "Επιλέξτε ένα κανάλι για να δείτε από πού προέρχονται οι επισκέψεις του."
       ],
       "Select all": [
         "Επιλογή όλων"
@@ -1420,11 +1518,20 @@
       "Share": [
         "Μερίδιο"
       ],
+      "Shares of the %s page views where this detail is known.": [
+        "Μερίδια επί των %s προβολών σελίδας όπου αυτή η λεπτομέρεια είναι γνωστή."
+      ],
       "Size": [
         "Μέγεθος"
       ],
+      "Small tablet": [
+        "Μικρό tablet"
+      ],
       "Smartphone": [
         "Smartphone"
+      ],
+      "Social networks": [
+        "Κοινωνικά δίκτυα"
       ],
       "Sort ascending": [
         "Αύξουσα ταξινόμηση"
@@ -1498,6 +1605,9 @@
       "The server returned invalid JSON. Check the endpoint response preview for details.": [
         "Ο διακομιστής επέστρεψε μη έγκυρο JSON. Ελέγξτε την προεπισκόπηση απόκρισης του endpoint για λεπτομέρειες."
       ],
+      "The sources of this channel could not be loaded.": [
+        "Δεν ήταν δυνατή η φόρτωση των πηγών αυτού του καναλιού."
+      ],
       "This action permanently removes all stored analytics and raw logs. Settings remain unchanged.": [
         "Αυτή η ενέργεια αφαιρεί μόνιμα όλα τα αποθηκευμένα αναλυτικά και τα ακατέργαστα logs. Οι ρυθμίσεις παραμένουν αμετάβλητες."
       ],
@@ -1510,6 +1620,12 @@
       "This feature is visual only and can be disabled later.": [
         "Αυτή η δυνατότητα είναι μόνο οπτική και μπορεί να απενεργοποιηθεί αργότερα."
       ],
+      "This month": [
+        "Αυτός ο μήνας"
+      ],
+      "This year": [
+        "Φέτος"
+      ],
       "Thu": [
         "Πεμ"
       ],
@@ -1518,6 +1634,9 @@
       ],
       "Title": [
         "Τίτλος"
+      ],
+      "To": [
+        "Έως"
       ],
       "Today": [
         "Σήμερα"
@@ -1700,6 +1819,9 @@
       "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
         "<div>Σελίδα</div>%1$s<div>από %2$d</div>"
       ],
+      "right now": [
+        "αυτή τη στιγμή"
+      ],
       "unknown endpoint": [
         "άγνωστο endpoint"
       ],
@@ -1708,6 +1830,9 @@
       ],
       "verb\u0004Filter": [
         "Φιλτράρισμα"
+      ],
+      "vs %s": [
+        "έναντι %s"
       ]
     }
   }

@@ -29,9 +29,6 @@
       "%1$s — %2$s visitors": [
         "%1$s — %2$s besök"
       ],
-      "%1$s%% share": [
-        "%1$s%% andel"
-      ],
       "%1$s: %2$s visits": [
         "%1$s: %2$s besök"
       ],
@@ -65,6 +62,10 @@
         "%s besökare",
         "%s besökare"
       ],
+      "%s country": [
+        "%s land",
+        "%s länder"
+      ],
       "%s item": [
         "%s objekt",
         "%s objekt"
@@ -80,9 +81,16 @@
         "%s privat dold",
         "%s privata dolda"
       ],
+      "%s pt": [
+        "%s p.e."
+      ],
       "%s visitor": [
         "%s besökare",
         "%s besökare"
+      ],
+      "%s visitor right now": [
+        "%s besökare just nu",
+        "%s besökare just nu"
       ],
       "%s visitors": [
         "%s besökare"
@@ -148,6 +156,9 @@
         "Ett inlägg i flera kategorier räknas i var och en av dem."
       ],
       "AI Assistants": [
+        "AI-assistenter"
+      ],
+      "AI assistants": [
         "AI-assistenter"
       ],
       "API error": [
@@ -231,8 +242,15 @@
       "Analytics data purged.": [
         "Analysdata har rensats."
       ],
+      "And %s other source.": [
+        "Och %s annan källa.",
+        "Och %s andra källor."
+      ],
       "Appearance": [
         "Utseende"
+      ],
+      "Apply": [
+        "Tillämpa"
       ],
       "Approx. %d km": [
         "Cirka %d km"
@@ -242,6 +260,9 @@
       ],
       "Approximate position": [
         "Ungefärlig position"
+      ],
+      "Archives, search, blog home": [
+        "Arkiv, sökning, bloggens startsida"
       ],
       "Author": [
         "Författare"
@@ -260,6 +281,9 @@
       ],
       "Available granularities": [
         "Tillgängliga granulariteter"
+      ],
+      "Avatar": [
+        "Avatar"
       ],
       "Average active time spent during a visit.": [
         "Genomsnittlig aktiv tid under ett besök."
@@ -315,6 +339,9 @@
       "CMP setup": [
         "CMP-konfiguration"
       ],
+      "Calendar periods": [
+        "Kalenderperioder"
+      ],
       "Cancel": [
         "Avbryt"
       ],
@@ -336,8 +363,14 @@
       "Channel": [
         "Kanal"
       ],
+      "Channel details": [
+        "Kanaldetaljer"
+      ],
       "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs.": [
         "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs."
+      ],
+      "Choose the last day of the period.": [
+        "Välj periodens sista dag."
       ],
       "City": [
         "Stad"
@@ -354,11 +387,17 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Close channel details": [
+        "Stäng kanaldetaljerna"
+      ],
       "Columns": [
         "Kolumner"
       ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "Kommaseparerad lista över tillåtna frågenycklar (används för URL-spårning och UTM-aggregering)."
+      ],
+      "Compared with %s": [
+        "Jämfört med %s"
       ],
       "Complete the initial configuration": [
         "Slutför den initiala konfigurationen"
@@ -422,6 +461,9 @@
       ],
       "Control URL cleanup behavior and keep only campaign query parameters that should remain available for attribution.": [
         "Styr beteendet för URL-rensning och behåll endast kampanjens frågeparametrar som ska vara tillgängliga för attribuering."
+      ],
+      "Countries": [
+        "Länder"
       ],
       "Country": [
         "Land"
@@ -527,6 +569,9 @@
       ],
       "Devices": [
         "Enheter"
+      ],
+      "Difference": [
+        "Skillnad"
       ],
       "Direct": [
         "Direkttrafik"
@@ -693,6 +738,9 @@
       "Friday": [
         "Fredag"
       ],
+      "From": [
+        "Från"
+      ],
       "Fullscreen": [
         "Helskärm"
       ],
@@ -774,13 +822,6 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "Blockera BimBeau Privacy Analytics-skriptet för avancerad statistik i din CMP tills ändamålet Statistik eller Analys har accepterats."
       ],
-      "Include robots": [
-        "Inkludera robotar"
-      ],
-      "Includes %1$s page views of %2$s robot.": [
-        "Innehåller %1$s sidvisningar från %2$s robot.",
-        "Innehåller %1$s sidvisningar från %2$s robotar."
-      ],
       "Initial configuration completed.": [
         "Initial konfiguration slutförd."
       ],
@@ -832,6 +873,12 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Laptop": [
+        "Bärbar dator"
+      ],
+      "Large screen": [
+        "Stor skärm"
+      ],
       "Last activity": [
         "Senaste aktivitet"
       ],
@@ -841,8 +888,14 @@
       "Last error code": [
         "Senaste felkod"
       ],
+      "Last month": [
+        "Förra månaden"
+      ],
       "Last updated": [
         "Senaste försök"
+      ],
+      "Last year": [
+        "Förra året"
       ],
       "Layout": [
         "Layout"
@@ -916,6 +969,9 @@
       "Long-term totals retention": [
         "Lagring av långsiktiga totaler"
       ],
+      "Main sources": [
+        "Viktigaste källor"
+      ],
       "Maintenance": [
         "Underhåll"
       ],
@@ -967,9 +1023,6 @@
       "Monday": [
         "Måndag"
       ],
-      "Most used operating systems": [
-        "Mest använda operativsystem"
-      ],
       "Move left": [
         "Flytta åt vänster"
       ],
@@ -984,6 +1037,9 @@
       ],
       "Next page": [
         "Nästa sida"
+      ],
+      "Next period": [
+        "Nästa period"
       ],
       "Next update": [
         "Nästa sida"
@@ -1075,8 +1131,14 @@
       "No referrers available.": [
         "Inga hänvisare tillgängliga."
       ],
+      "No referring site": [
+        "Ingen hänvisande webbplats"
+      ],
       "No referring site data available.": [
         "Ingen data om hänvisande webbplatser tillgänglig."
+      ],
+      "No referring site is sent for these visits: address typed in, bookmark, or link opened from an app, a document or an email without UTM parameters.": [
+        "Ingen hänvisande webbplats skickas för dessa besök: inskriven adress, bokmärke eller länk som öppnats från en app, ett dokument eller ett e-postmeddelande utan UTM-parametrar."
       ],
       "No resolution data available.": [
         "Ingen upplösningsdata tillgänglig."
@@ -1090,14 +1152,14 @@
       "No robot detected for this period.": [
         "Ingen robot upptäcktes under den här perioden."
       ],
-      "No robot was detected in the selected range.": [
-        "Ingen robot upptäcktes under den valda perioden."
-      ],
       "No roles available.": [
         "Inga roller tillgängliga."
       ],
       "No search terms available.": [
         "Inga söktermer tillgängliga."
+      ],
+      "No source was recorded for this channel in this period.": [
+        "Ingen källa registrerades för den här kanalen under perioden."
       ],
       "No visitor data available.": [
         "Ingen besökardata tillgänglig."
@@ -1108,6 +1170,9 @@
       "No visits in the current activity window.": [
         "Inga besök i det aktuella aktivitetsfönstret."
       ],
+      "Not identified": [
+        "Inte identifierad"
+      ],
       "Not installed": [
         "Ej installerad"
       ],
@@ -1116,6 +1181,9 @@
       ],
       "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
         "En sid-sökväg per rad, till exempel %1$s. Versaler och gemener, ett avslutande snedstreck och frågesträngen ignoreras. Det finns inga jokertecken: %1$s exkluderar inte %2$s."
+      ],
+      "Only the referring sites with the most visits are listed.": [
+        "Endast de hänvisande webbplatserna med flest besök visas."
       ],
       "Open": [
         "Öppna"
@@ -1130,6 +1198,9 @@
         "Öppna rad"
       ],
       "Operating system": [
+        "Operativsystem"
+      ],
+      "Operating systems": [
         "Operativsystem"
       ],
       "Operational": [
@@ -1152,6 +1223,9 @@
       ],
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Andra inställningar använder de rekommenderade standardinställningarna och kan ändras senare från BimBeau Privacy Analytics-inställningarna."
+      ],
+      "Page": [
+        "Sida"
       ],
       "Page %1$d of %2$d": [
         "Sida %1$d av %2$d"
@@ -1192,6 +1266,9 @@
       "Pending schedule": [
         "Väntande schema"
       ],
+      "Period": [
+        "Period"
+      ],
       "Possible Gutenberg/@wordpress/components mismatch: %s undefined": [
         "Möjlig Gutenberg/@wordpress/components-inkompatibilitet: %s odefinierad"
       ],
@@ -1216,8 +1293,14 @@
       "Previous page views: %1$s": [
         "Tidigare sidvisningar: %1$s"
       ],
+      "Previous period": [
+        "Föregående period"
+      ],
       "Previous period: %1$s (%2$s)": [
         "Föregående period: %1$s (%2$s)"
+      ],
+      "Previous period: %s": [
+        "Föregående period: %s"
       ],
       "Previous visitors": [
         "Tidigare besökare"
@@ -1243,17 +1326,20 @@
       "Purge now": [
         "Rensa nu"
       ],
-      "Quick ranges": [
-        "Snabbintervall"
-      ],
       "Read the CMP documentation.": [
         "Läs CMP-dokumentationen."
       ],
       "Real-time": [
         "Realtid"
       ],
+      "Real-time visitors": [
+        "Besökare i realtid"
+      ],
       "Reason": [
         "Orsak"
+      ],
+      "Recent activity": [
+        "Senaste aktivitet"
       ],
       "Referrals": [
         "Hänvisningar"
@@ -1333,20 +1419,20 @@
       "Robot": [
         "Robot"
       ],
-      "Robot page views could not be loaded.": [
-        "Robotarnas sidvisningar kunde inte läsas in."
-      ],
       "Robots": [
         "Robotar"
       ],
       "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
         "Robotar utesluts från all statistik. Listan låter dig bara kontrollera vad som har filtrerats bort."
       ],
-      "Robots stay excluded from every other report.": [
-        "Robotar är fortfarande undantagna från alla andra rapporter."
+      "Role": [
+        "Roll"
       ],
       "Role access": [
         "Rollåtkomst"
+      ],
+      "Rolling periods": [
+        "Rullande perioder"
       ],
       "Run cleanup now": [
         "Kör rensning nu"
@@ -1390,6 +1476,9 @@
       "Search": [
         "Sök"
       ],
+      "Search engines": [
+        "Sökmotorer"
+      ],
       "Search items": [
         "Sök objekt"
       ],
@@ -1401,6 +1490,15 @@
       ],
       "Search visitors": [
         "Sök besökare"
+      ],
+      "See all referrers": [
+        "Visa alla hänvisande webbplatser"
+      ],
+      "See entry pages": [
+        "Visa ingångssidor"
+      ],
+      "Select a channel to see where its visits come from.": [
+        "Välj en kanal för att se var dess besök kommer ifrån."
       ],
       "Select all": [
         "Markera alla"
@@ -1420,11 +1518,20 @@
       "Share": [
         "Andel"
       ],
+      "Shares of the %s page views where this detail is known.": [
+        "Andelar av de %s sidvisningar där denna uppgift är känd."
+      ],
       "Size": [
         "Storlek"
       ],
+      "Small tablet": [
+        "Liten surfplatta"
+      ],
       "Smartphone": [
         "Smartphone"
+      ],
+      "Social networks": [
+        "Sociala nätverk"
       ],
       "Sort ascending": [
         "Sortera stigande"
@@ -1498,6 +1605,9 @@
       "The server returned invalid JSON. Check the endpoint response preview for details.": [
         "Servern returnerade ogiltig JSON. Kontrollera förhandsvisningen av endpoint-svaret för detaljer."
       ],
+      "The sources of this channel could not be loaded.": [
+        "Det gick inte att läsa in kanalens källor."
+      ],
       "This action permanently removes all stored analytics and raw logs. Settings remain unchanged.": [
         "Den här åtgärden tar permanent bort all lagrad analysdata och alla råloggar. Inställningarna förblir oförändrade."
       ],
@@ -1510,6 +1620,12 @@
       "This feature is visual only and can be disabled later.": [
         "Den här funktionen är endast visuell och kan inaktiveras senare."
       ],
+      "This month": [
+        "Den här månaden"
+      ],
+      "This year": [
+        "I år"
+      ],
       "Thu": [
         "Tor"
       ],
@@ -1518,6 +1634,9 @@
       ],
       "Title": [
         "Titel"
+      ],
+      "To": [
+        "Till"
       ],
       "Today": [
         "I dag"
@@ -1700,6 +1819,9 @@
       "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
         "<div>Sida</div>%1$s<div>av %2$d</div>"
       ],
+      "right now": [
+        "just nu"
+      ],
       "unknown endpoint": [
         "okänd endpoint"
       ],
@@ -1708,6 +1830,9 @@
       ],
       "verb\u0004Filter": [
         "Filtrera"
+      ],
+      "vs %s": [
+        "jmf. %s"
       ]
     }
   }

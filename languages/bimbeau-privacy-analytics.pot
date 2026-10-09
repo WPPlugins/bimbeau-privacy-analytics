@@ -81,7 +81,6 @@ msgstr ""
 #: admin/admin.php
 #: src/admin/lib/adminConstants.js
 #: src/admin/panels/RealtimePanel.js
-#: src/admin/widgets/OverviewKpis/index.js
 msgid "Real-time"
 msgstr ""
 
@@ -98,6 +97,7 @@ msgid "Acquisition"
 msgstr ""
 
 #: admin/admin.php
+#: src/admin/components/ChannelDetails/index.js
 #: src/admin/lib/adminConstants.js
 #: src/admin/widgets/OverviewKpis/index.js
 #: src/admin/widgets/ReferrerSourcesTableCard/index.js
@@ -119,6 +119,7 @@ msgstr ""
 #: admin/admin.php
 #: admin/dashboard-widget.php
 #: src/admin/AdminAppCore.js
+#: src/admin/components/GeoRankingList/index.js
 #: src/admin/lib/adminConstants.js
 #: src/admin/panels/GeoCountriesPanel.js
 #: src/admin/panels/VisitorsPanel.js
@@ -175,6 +176,7 @@ msgid "Enable at least one analytics panel to display KPI values in this widget.
 msgstr ""
 
 #: admin/dashboard-widget.php
+#: src/admin/components/ChannelDetails/index.js
 #: src/admin/free-stubs/OverviewPanel.js
 #: src/admin/panels/AcquisitionPanel.js
 #: src/admin/widgets/ReferrerSourcesTableCard/index.js
@@ -556,6 +558,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/admin/AdminAppCore.js
+msgid "Real-time visitors"
+msgstr ""
+
+#. translators: %s: active real-time visitor count.
+#: src/admin/AdminAppCore.js
+#, js-format
+msgid "%s visitor right now"
+msgid_plural "%s visitors right now"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/AdminAppCore.js
 msgid "Initial configuration completed."
 msgstr ""
 
@@ -577,6 +591,10 @@ msgstr ""
 
 #: src/admin/AdminAppCore.js
 msgid "No panel available for this screen."
+msgstr ""
+
+#: src/admin/AdminAppCore.js
+msgid "right now"
 msgstr ""
 
 #: src/admin/AdminAppCore.js
@@ -713,6 +731,77 @@ msgstr ""
 msgid "Legal caution: technical diagnostics do not establish legal consent."
 msgstr ""
 
+#: src/admin/components/ChannelDetails/index.js
+msgid "Search engines"
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "Social networks"
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "AI assistants"
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "Main sources"
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "See entry pages"
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "See all referrers"
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "The sources of this channel could not be loaded."
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "No source was recorded for this channel in this period."
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "No referring site"
+msgstr ""
+
+#. translators: %s: number of other sources of the channel.
+#: src/admin/components/ChannelDetails/index.js
+#, js-format
+msgid "And %s other source."
+msgid_plural "And %s other sources."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "Only the referring sites with the most visits are listed."
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "Channel details"
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "Close channel details"
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "Difference"
+msgstr ""
+
+#. translators: 1: Value of the previous period, 2: Difference with the current period (+120).
+#: src/admin/components/ChannelDetails/index.js
+#: src/admin/components/MetricTrend/index.js
+#, js-format
+msgid "Previous period: %1$s (%2$s)"
+msgstr ""
+
+#: src/admin/components/ChannelDetails/index.js
+msgid "No referring site is sent for these visits: address typed in, bookmark, or link opened from an app, a document or an email without UTM parameters."
+msgstr ""
+
 #: src/admin/components/ConsentComplianceNotice/index.js
 msgid "Consent compliance reminder"
 msgstr ""
@@ -746,6 +835,18 @@ msgstr ""
 msgid "Traffic data is pending"
 msgstr ""
 
+#: src/admin/components/GeoRankingList/GeoMapSummary.js
+#: src/admin/panels/RealtimePanel.js
+msgid "Visitor"
+msgid_plural "Visitors"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/components/GeoRankingList/index.js
+#: src/admin/panels/SettingsPanel.js
+msgid "Location"
+msgstr ""
+
 #: src/admin/components/HourlyHeatmap/index.js
 msgid "No hourly details available for this page."
 msgstr ""
@@ -758,12 +859,6 @@ msgstr ""
 msgid "New"
 msgstr ""
 
-#. translators: 1: Value of the previous period, 2: Difference with the current period (+120).
-#: src/admin/components/MetricTrend/index.js
-#, js-format
-msgid "Previous period: %1$s (%2$s)"
-msgstr ""
-
 #: src/admin/components/PrivacyRuntimeStateNotice/index.js
 msgid "Privacy runtime diagnostics"
 msgstr ""
@@ -774,6 +869,23 @@ msgstr ""
 
 #: src/admin/components/PrivacyRuntimeStateNotice/index.js
 msgid "Technical state does not prove consent collection validity."
+msgstr ""
+
+#: src/admin/components/RealtimeActivityTimeline/index.js
+msgid "Page"
+msgstr ""
+
+#: src/admin/components/RealtimeActivityTimeline/index.js
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/panels/RealtimePanel.js
+msgid "Unknown page"
+msgstr ""
+
+#: src/admin/components/RealtimeActivityTimeline/index.js
+#: src/admin/components/VisitorsDataView/index.js
+msgid "Last activity"
 msgstr ""
 
 #: src/admin/components/ReferrerLabel/index.js
@@ -1050,10 +1162,6 @@ msgid "Unidentified robot"
 msgstr ""
 
 #: src/admin/components/VisitorsDataView/index.js
-msgid "Last activity"
-msgstr ""
-
-#: src/admin/components/VisitorsDataView/index.js
 msgid "Entry page"
 msgstr ""
 
@@ -1194,12 +1302,12 @@ msgid "Loading world map"
 msgstr ""
 
 #: src/admin/components/WorldMap/index.js
-msgid "Map zoom controls"
+#: src/admin/lib/dataviewsTranslations.js
+msgid "Reset"
 msgstr ""
 
 #: src/admin/components/WorldMap/index.js
-#: src/admin/lib/dataviewsTranslations.js
-msgid "Reset"
+msgid "Map zoom controls"
 msgstr ""
 
 #: src/admin/components/WorldMap/index.js
@@ -1301,6 +1409,26 @@ msgstr ""
 msgid "24 months"
 msgstr ""
 
+#: src/admin/lib/adminConstants.js
+#: src/admin/lib/adminConstants.js
+msgid "This month"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+#: src/admin/lib/adminConstants.js
+msgid "Last month"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+#: src/admin/lib/adminConstants.js
+msgid "This year"
+msgstr ""
+
+#: src/admin/lib/adminConstants.js
+#: src/admin/lib/adminConstants.js
+msgid "Last year"
+msgstr ""
+
 #: src/admin/lib/channelLabels.js
 msgid "Organic Search"
 msgstr ""
@@ -1356,6 +1484,7 @@ msgstr ""
 #: src/admin/lib/dataviewsTranslations.js
 #: src/admin/panels/SettingsPanel.js
 #: src/admin/panels/SettingsPanel.js
+#: src/admin/widgets/PeriodFilter/index.js
 msgid "Cancel"
 msgstr ""
 
@@ -1566,10 +1695,12 @@ msgid "Desktop"
 msgstr ""
 
 #: src/admin/lib/deviceClassLabel.js
+#: src/admin/widgets/AudienceBreakdownCards/index.js
 msgid "Mobile"
 msgstr ""
 
 #: src/admin/lib/deviceClassLabel.js
+#: src/admin/widgets/AudienceBreakdownCards/index.js
 #: src/admin/widgets/AudienceBreakdownCards/index.js
 msgid "Tablet"
 msgstr ""
@@ -1724,8 +1855,17 @@ msgstr ""
 msgid "Total visits: %s"
 msgstr ""
 
+#: src/admin/panels/AcquisitionPanel.js
+msgid "Select a channel to see where its visits come from."
+msgstr ""
+
 #: src/admin/panels/GeoCountriesPanel.js
 msgid "No country data available for the selected period."
+msgstr ""
+
+#: src/admin/panels/GeoCountriesPanel.js
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Share"
 msgstr ""
 
 #. translators: 1: country name, 2: visitor count.
@@ -1754,8 +1894,20 @@ msgstr ""
 msgid "Flag of %s"
 msgstr ""
 
+#. translators: %s: number of countries.
+#: src/admin/panels/GeoCountriesPanel.js
+#, js-format
+msgid "%s country"
+msgid_plural "%s countries"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/admin/panels/GeoCountriesPanel.js
 msgid "Top countries"
+msgstr ""
+
+#: src/admin/panels/GeoCountriesPanel.js
+msgid "Countries"
 msgstr ""
 
 #: src/admin/panels/GeoCountriesPanel.js
@@ -1771,25 +1923,12 @@ msgid "Visitor origin will be available after the local GeoIP database is instal
 msgstr ""
 
 #: src/admin/panels/RealtimePanel.js
-#: src/admin/panels/RealtimePanel.js
-#: src/admin/panels/RealtimePanel.js
-#: src/admin/panels/RealtimePanel.js
-msgid "Unknown page"
-msgstr ""
-
-#: src/admin/panels/RealtimePanel.js
 msgid "Fullscreen is unavailable in this browser context."
 msgstr ""
 
 #: src/admin/panels/RealtimePanel.js
 msgid "Loading real-time data…"
 msgstr ""
-
-#: src/admin/panels/RealtimePanel.js
-msgid "Visitor"
-msgid_plural "Visitors"
-msgstr[0] ""
-msgstr[1] ""
 
 #: src/admin/panels/RealtimePanel.js
 #: src/admin/panels/RealtimePanel.js
@@ -1799,6 +1938,11 @@ msgstr ""
 #: src/admin/panels/RealtimePanel.js
 #: src/admin/panels/RealtimePanel.js
 msgid "Fullscreen"
+msgstr ""
+
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/panels/RealtimePanel.js
+msgid "Recent activity"
 msgstr ""
 
 #: src/admin/panels/RealtimePanel.js
@@ -1887,10 +2031,6 @@ msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
 msgid "Interactions"
-msgstr ""
-
-#: src/admin/panels/SettingsPanel.js
-msgid "Location"
 msgstr ""
 
 #: src/admin/panels/SettingsPanel.js
@@ -2532,7 +2672,15 @@ msgid "Page views of addresses that do not match a published post or page, such 
 msgstr ""
 
 #: src/admin/panels/TopPagesListPanel.js
-msgid "Share"
+msgid "Avatar"
+msgstr ""
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Role"
+msgstr ""
+
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Archives, search, blog home"
 msgstr ""
 
 #: src/admin/panels/TopPagesListPanel.js
@@ -2611,7 +2759,32 @@ msgstr ""
 msgid "Smartphone"
 msgstr ""
 
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Small tablet"
+msgstr ""
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Laptop"
+msgstr ""
+
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Large screen"
+msgstr ""
+
+#. translators: %s: share of the previous period, for example 21.9%.
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+#, js-format
+msgid "Previous period: %s"
+msgstr ""
+
+#. translators: %s: signed change of a rate, in percentage points (for example +1.2).
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+#, js-format
+msgid "%s pt"
+msgstr ""
+
 #. translators: %s: page views count.
+#: src/admin/widgets/AudienceBreakdownCards/index.js
 #: src/admin/widgets/AudienceBreakdownCards/index.js
 #: src/admin/widgets/DeviceSplit/index.js
 #: src/admin/widgets/TimeseriesChart/index.js
@@ -2622,40 +2795,20 @@ msgid_plural "%s page views"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %1$s: percentage value, without the percent sign.
+#: src/admin/widgets/AudienceBreakdownCards/index.js
+msgid "Not identified"
+msgstr ""
+
+#. translators: %s: page views with a known value for this card.
 #: src/admin/widgets/AudienceBreakdownCards/index.js
 #, js-format
-msgid "%1$s%% share"
+msgid "Shares of the %s page views where this detail is known."
 msgstr ""
 
 #. translators: %s: total page views in the selected range.
 #: src/admin/widgets/AudienceBreakdownCards/index.js
 #, js-format
 msgid "Based on %s tracked page views in the selected range."
-msgstr ""
-
-#: src/admin/widgets/AudienceBreakdownCards/index.js
-msgid "Robot page views could not be loaded."
-msgstr ""
-
-#: src/admin/widgets/AudienceBreakdownCards/index.js
-msgid "Robots stay excluded from every other report."
-msgstr ""
-
-#: src/admin/widgets/AudienceBreakdownCards/index.js
-msgid "No robot was detected in the selected range."
-msgstr ""
-
-#. translators: 1: robot page views, 2: number of robots.
-#: src/admin/widgets/AudienceBreakdownCards/index.js
-#, js-format
-msgid "Includes %1$s page views of %2$s robot."
-msgid_plural "Includes %1$s page views of %2$s robots."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/admin/widgets/AudienceBreakdownCards/index.js
-msgid "Include robots"
 msgstr ""
 
 #: src/admin/widgets/AudienceBreakdownCards/index.js
@@ -2675,7 +2828,7 @@ msgid "No browser usage available."
 msgstr ""
 
 #: src/admin/widgets/AudienceBreakdownCards/index.js
-msgid "Most used operating systems"
+msgid "Operating systems"
 msgstr ""
 
 #: src/admin/widgets/AudienceBreakdownCards/index.js
@@ -2740,15 +2893,6 @@ msgstr ""
 msgid "Average active time spent during a visit."
 msgstr ""
 
-#: src/admin/widgets/PeriodFilter/index.js
-msgid "Next"
-msgstr ""
-
-#: src/admin/widgets/PeriodFilter/index.js
-#: src/admin/widgets/PeriodFilter/index.js
-msgid "Custom"
-msgstr ""
-
 #. translators: 1: start date, 2: end date.
 #: src/admin/widgets/PeriodFilter/index.js
 #, js-format
@@ -2756,7 +2900,59 @@ msgid "%1$s – %2$s"
 msgstr ""
 
 #: src/admin/widgets/PeriodFilter/index.js
-msgid "Quick ranges"
+msgid "Rolling periods"
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Calendar periods"
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Next"
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Custom"
+msgstr ""
+
+#. translators: %s: date range of the comparison period, e.g. "10/08/26 – 08/09/26".
+#: src/admin/widgets/PeriodFilter/index.js
+#, js-format
+msgid "vs %s"
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "From"
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "To"
+msgstr ""
+
+#. translators: %s: date range of the comparison period.
+#: src/admin/widgets/PeriodFilter/index.js
+#, js-format
+msgid "Compared with %s"
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Choose the last day of the period."
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Apply"
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Previous period"
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Next period"
+msgstr ""
+
+#: src/admin/widgets/PeriodFilter/index.js
+msgid "Period"
 msgstr ""
 
 #: src/admin/widgets/ReferrerSourcesTableCard/index.js

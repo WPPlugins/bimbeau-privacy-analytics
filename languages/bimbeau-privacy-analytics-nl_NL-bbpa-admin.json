@@ -29,9 +29,6 @@
       "%1$s — %2$s visitors": [
         "%1$s — %2$s bezoeken"
       ],
-      "%1$s%% share": [
-        "%1$s%% aandeel"
-      ],
       "%1$s: %2$s visits": [
         "%1$s: %2$s bezoeken"
       ],
@@ -65,6 +62,10 @@
         "%s bezoeker",
         "%s bezoekers"
       ],
+      "%s country": [
+        "%s land",
+        "%s landen"
+      ],
       "%s item": [
         "%s item",
         "%s items"
@@ -80,9 +81,16 @@
         "%s privé verborgen",
         "%s privé verborgen"
       ],
+      "%s pt": [
+        "%s pt"
+      ],
       "%s visitor": [
         "%s bezoeker",
         "%s bezoekers"
+      ],
+      "%s visitor right now": [
+        "%s bezoeker op dit moment",
+        "%s bezoekers op dit moment"
       ],
       "%s visitors": [
         "%s bezoekers"
@@ -148,6 +156,9 @@
         "Een bericht in meerdere categorieën telt mee in elk ervan."
       ],
       "AI Assistants": [
+        "AI-assistenten"
+      ],
+      "AI assistants": [
         "AI-assistenten"
       ],
       "API error": [
@@ -231,8 +242,15 @@
       "Analytics data purged.": [
         "Analyticsgegevens gewist."
       ],
+      "And %s other source.": [
+        "En %s andere bron.",
+        "En %s andere bronnen."
+      ],
       "Appearance": [
         "Weergave"
+      ],
+      "Apply": [
+        "Toepassen"
       ],
       "Approx. %d km": [
         "Ongeveer %d km"
@@ -242,6 +260,9 @@
       ],
       "Approximate position": [
         "Geschatte positie"
+      ],
+      "Archives, search, blog home": [
+        "Archieven, zoeken, blogstartpagina"
       ],
       "Author": [
         "Auteur"
@@ -260,6 +281,9 @@
       ],
       "Available granularities": [
         "Beschikbare granulariteiten"
+      ],
+      "Avatar": [
+        "Avatar"
       ],
       "Average active time spent during a visit.": [
         "Gemiddelde actieve tijd tijdens een bezoek."
@@ -315,6 +339,9 @@
       "CMP setup": [
         "CMP-instelling"
       ],
+      "Calendar periods": [
+        "Kalenderperioden"
+      ],
       "Cancel": [
         "Annuleren"
       ],
@@ -336,8 +363,14 @@
       "Channel": [
         "Kanaal"
       ],
+      "Channel details": [
+        "Kanaaldetails"
+      ],
       "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs.": [
         "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs."
+      ],
+      "Choose the last day of the period.": [
+        "Kies de laatste dag van de periode."
       ],
       "City": [
         "Stad"
@@ -354,11 +387,17 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Close channel details": [
+        "Kanaaldetails sluiten"
+      ],
       "Columns": [
         "Kolommen"
       ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "Door komma's gescheiden lijst met toegestane querysleutels (gebruikt voor URL-tracking en UTM-aggregatie)."
+      ],
+      "Compared with %s": [
+        "Vergeleken met %s"
       ],
       "Complete the initial configuration": [
         "Voltooi de initiële configuratie"
@@ -422,6 +461,9 @@
       ],
       "Control URL cleanup behavior and keep only campaign query parameters that should remain available for attribution.": [
         "Beheer het gedrag voor URL-opschoning en bewaar alleen campagne-queryparameters die beschikbaar moeten blijven voor attributie."
+      ],
+      "Countries": [
+        "Landen"
       ],
       "Country": [
         "Land"
@@ -527,6 +569,9 @@
       ],
       "Devices": [
         "Apparaten"
+      ],
+      "Difference": [
+        "Verschil"
       ],
       "Direct": [
         "Direct"
@@ -693,6 +738,9 @@
       "Friday": [
         "Vrijdag"
       ],
+      "From": [
+        "Van"
+      ],
       "Fullscreen": [
         "Volledig scherm"
       ],
@@ -774,13 +822,6 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "Blokkeer in uw CMP het BimBeau Privacy Analytics-script voor geavanceerde statistieken totdat het doel Statistieken of Analytics is geaccepteerd."
       ],
-      "Include robots": [
-        "Robots meetellen"
-      ],
-      "Includes %1$s page views of %2$s robot.": [
-        "Bevat %1$s paginaweergaven van %2$s robot.",
-        "Bevat %1$s paginaweergaven van %2$s robots."
-      ],
       "Initial configuration completed.": [
         "Initiële configuratie voltooid."
       ],
@@ -832,6 +873,12 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Laptop": [
+        "Laptop"
+      ],
+      "Large screen": [
+        "Groot scherm"
+      ],
       "Last activity": [
         "Laatste activiteit"
       ],
@@ -841,8 +888,14 @@
       "Last error code": [
         "Laatste foutcode"
       ],
+      "Last month": [
+        "Vorige maand"
+      ],
       "Last updated": [
         "Laatste poging"
+      ],
+      "Last year": [
+        "Vorig jaar"
       ],
       "Layout": [
         "Lay-out"
@@ -916,6 +969,9 @@
       "Long-term totals retention": [
         "Bewaartermijn langetermijntotalen"
       ],
+      "Main sources": [
+        "Belangrijkste bronnen"
+      ],
       "Maintenance": [
         "Onderhoud"
       ],
@@ -967,9 +1023,6 @@
       "Monday": [
         "Maandag"
       ],
-      "Most used operating systems": [
-        "Meest gebruikte besturingssystemen"
-      ],
       "Move left": [
         "Naar links verplaatsen"
       ],
@@ -984,6 +1037,9 @@
       ],
       "Next page": [
         "Volgende pagina"
+      ],
+      "Next period": [
+        "Volgende periode"
       ],
       "Next update": [
         "Volgende pagina"
@@ -1075,8 +1131,14 @@
       "No referrers available.": [
         "Geen verwijzers beschikbaar."
       ],
+      "No referring site": [
+        "Geen verwijzende site"
+      ],
       "No referring site data available.": [
         "Geen gegevens over verwijzende sites beschikbaar."
+      ],
+      "No referring site is sent for these visits: address typed in, bookmark, or link opened from an app, a document or an email without UTM parameters.": [
+        "Voor deze bezoeken wordt geen verwijzende site doorgegeven: ingetypt adres, bladwijzer, of link geopend vanuit een app, een document of een e-mail zonder UTM-parameters."
       ],
       "No resolution data available.": [
         "Geen resolutiegegevens beschikbaar."
@@ -1090,14 +1152,14 @@
       "No robot detected for this period.": [
         "Geen robot gedetecteerd in deze periode."
       ],
-      "No robot was detected in the selected range.": [
-        "Er is geen robot gedetecteerd in de geselecteerde periode."
-      ],
       "No roles available.": [
         "Geen rollen beschikbaar."
       ],
       "No search terms available.": [
         "Geen zoektermen beschikbaar."
+      ],
+      "No source was recorded for this channel in this period.": [
+        "Er is in deze periode geen bron voor dit kanaal geregistreerd."
       ],
       "No visitor data available.": [
         "Geen bezoekersgegevens beschikbaar."
@@ -1108,6 +1170,9 @@
       "No visits in the current activity window.": [
         "Geen bezoeken in het huidige activiteitsvenster."
       ],
+      "Not identified": [
+        "Niet herkend"
+      ],
       "Not installed": [
         "Niet geïnstalleerd"
       ],
@@ -1116,6 +1181,9 @@
       ],
       "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
         "Eén paginapad per regel, bijvoorbeeld %1$s. Hoofdletters, een afsluitende schuine streep en de querystring worden genegeerd. Er zijn geen jokertekens: %1$s sluit %2$s niet uit."
+      ],
+      "Only the referring sites with the most visits are listed.": [
+        "Alleen de verwijzende sites met de meeste bezoeken worden getoond."
       ],
       "Open": [
         "Openen"
@@ -1131,6 +1199,9 @@
       ],
       "Operating system": [
         "Besturingssysteem"
+      ],
+      "Operating systems": [
+        "Besturingssystemen"
       ],
       "Operational": [
         "Operationeel"
@@ -1152,6 +1223,9 @@
       ],
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Andere instellingen gebruiken de aanbevolen standaardwaarden en kunnen later worden gewijzigd via de BimBeau Privacy Analytics-instellingen."
+      ],
+      "Page": [
+        "Pagina"
       ],
       "Page %1$d of %2$d": [
         "Pagina %1$d van %2$d"
@@ -1192,6 +1266,9 @@
       "Pending schedule": [
         "Wachtend schema"
       ],
+      "Period": [
+        "Periode"
+      ],
       "Possible Gutenberg/@wordpress/components mismatch: %s undefined": [
         "Mogelijke mismatch in Gutenberg/@wordpress/components: %s niet gedefinieerd"
       ],
@@ -1216,8 +1293,14 @@
       "Previous page views: %1$s": [
         "Vorige paginaweergaven: %1$s"
       ],
+      "Previous period": [
+        "Vorige periode"
+      ],
       "Previous period: %1$s (%2$s)": [
         "Vorige periode: %1$s (%2$s)"
+      ],
+      "Previous period: %s": [
+        "Vorige periode: %s"
       ],
       "Previous visitors": [
         "Vorige bezoekers"
@@ -1243,17 +1326,20 @@
       "Purge now": [
         "Nu wissen"
       ],
-      "Quick ranges": [
-        "Snelle bereiken"
-      ],
       "Read the CMP documentation.": [
         "Lees de CMP-documentatie."
       ],
       "Real-time": [
         "Realtime"
       ],
+      "Real-time visitors": [
+        "Realtime bezoekers"
+      ],
       "Reason": [
         "Reden"
+      ],
+      "Recent activity": [
+        "Recente activiteit"
       ],
       "Referrals": [
         "Verwijzingen"
@@ -1333,20 +1419,20 @@
       "Robot": [
         "Robot"
       ],
-      "Robot page views could not be loaded.": [
-        "De paginaweergaven van robots konden niet worden geladen."
-      ],
       "Robots": [
         "Robots"
       ],
       "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
         "Robots worden uitgesloten van alle statistieken. Met deze lijst kunt u alleen controleren wat er is gefilterd."
       ],
-      "Robots stay excluded from every other report.": [
-        "Robots blijven uitgesloten van alle andere rapporten."
+      "Role": [
+        "Rol"
       ],
       "Role access": [
         "Roltoegang"
+      ],
+      "Rolling periods": [
+        "Voortschrijdende perioden"
       ],
       "Run cleanup now": [
         "Opschoning nu uitvoeren"
@@ -1390,6 +1476,9 @@
       "Search": [
         "Zoeken"
       ],
+      "Search engines": [
+        "Zoekmachines"
+      ],
       "Search items": [
         "Items zoeken"
       ],
@@ -1401,6 +1490,15 @@
       ],
       "Search visitors": [
         "Bezoekers zoeken"
+      ],
+      "See all referrers": [
+        "Alle verwijzende sites bekijken"
+      ],
+      "See entry pages": [
+        "Instappagina’s bekijken"
+      ],
+      "Select a channel to see where its visits come from.": [
+        "Selecteer een kanaal om te zien waar de bezoeken vandaan komen."
       ],
       "Select all": [
         "Alles selecteren"
@@ -1420,11 +1518,20 @@
       "Share": [
         "Aandeel"
       ],
+      "Shares of the %s page views where this detail is known.": [
+        "Aandelen van de %s paginaweergaven waarvoor dit detail bekend is."
+      ],
       "Size": [
         "Grootte"
       ],
+      "Small tablet": [
+        "Kleine tablet"
+      ],
       "Smartphone": [
         "Smartphone"
+      ],
+      "Social networks": [
+        "Sociale netwerken"
       ],
       "Sort ascending": [
         "Oplopend sorteren"
@@ -1498,6 +1605,9 @@
       "The server returned invalid JSON. Check the endpoint response preview for details.": [
         "De server gaf ongeldige JSON terug. Controleer de voorbeeldrespons van het endpoint voor details."
       ],
+      "The sources of this channel could not be loaded.": [
+        "De bronnen van dit kanaal konden niet worden geladen."
+      ],
       "This action permanently removes all stored analytics and raw logs. Settings remain unchanged.": [
         "Deze actie verwijdert permanent alle opgeslagen analytics en ruwe logs. Instellingen blijven ongewijzigd."
       ],
@@ -1510,6 +1620,12 @@
       "This feature is visual only and can be disabled later.": [
         "Deze functie is alleen visueel en kan later worden uitgeschakeld."
       ],
+      "This month": [
+        "Deze maand"
+      ],
+      "This year": [
+        "Dit jaar"
+      ],
       "Thu": [
         "Do"
       ],
@@ -1518,6 +1634,9 @@
       ],
       "Title": [
         "Titel"
+      ],
+      "To": [
+        "Tot"
       ],
       "Today": [
         "Vandaag"
@@ -1700,6 +1819,9 @@
       "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
         "<div>Pagina</div>%1$s<div>van %2$d</div>"
       ],
+      "right now": [
+        "op dit moment"
+      ],
       "unknown endpoint": [
         "onbekend endpoint"
       ],
@@ -1708,6 +1830,9 @@
       ],
       "verb\u0004Filter": [
         "Filteren"
+      ],
+      "vs %s": [
+        "vs. %s"
       ]
     }
   }

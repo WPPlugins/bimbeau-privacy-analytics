@@ -29,9 +29,6 @@
       "%1$s — %2$s visitors": [
         "%1$s — %2$s visitors"
       ],
-      "%1$s%% share": [
-        "%1$s%% share"
-      ],
       "%1$s: %2$s visits": [
         "%1$s: %2$s visits"
       ],
@@ -65,6 +62,10 @@
         "%s Visitor",
         "%s Visitors"
       ],
+      "%s country": [
+        "%s country",
+        "%s countries"
+      ],
       "%s item": [
         "%s item",
         "%s items"
@@ -80,9 +81,16 @@
         "%s private hidden",
         "%s private hidden"
       ],
+      "%s pt": [
+        "%s pt"
+      ],
       "%s visitor": [
         "%s visitor",
         "%s visitors"
+      ],
+      "%s visitor right now": [
+        "%s visitor right now",
+        "%s visitors right now"
       ],
       "%s visitors": [
         "%s visitors"
@@ -149,6 +157,9 @@
       ],
       "AI Assistants": [
         "AI Assistants"
+      ],
+      "AI assistants": [
+        "AI assistants"
       ],
       "API error": [
         "API error"
@@ -231,8 +242,15 @@
       "Analytics data purged.": [
         "Analytics data purged."
       ],
+      "And %s other source.": [
+        "And %s other source.",
+        "And %s other sources."
+      ],
       "Appearance": [
         "Appearance"
+      ],
+      "Apply": [
+        "Apply"
       ],
       "Approx. %d km": [
         "Approx. %d km"
@@ -242,6 +260,9 @@
       ],
       "Approximate position": [
         "Approximate position"
+      ],
+      "Archives, search, blog home": [
+        "Archives, search, blog home"
       ],
       "Author": [
         "Author"
@@ -260,6 +281,9 @@
       ],
       "Available granularities": [
         "Available granularities"
+      ],
+      "Avatar": [
+        "Avatar"
       ],
       "Average active time spent during a visit.": [
         "Average active time spent during a visit."
@@ -315,6 +339,9 @@
       "CMP setup": [
         "CMP setup"
       ],
+      "Calendar periods": [
+        "Calendar periods"
+      ],
       "Cancel": [
         "Cancel"
       ],
@@ -336,8 +363,14 @@
       "Channel": [
         "Channel"
       ],
+      "Channel details": [
+        "Channel details"
+      ],
       "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs.": [
         "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs."
+      ],
+      "Choose the last day of the period.": [
+        "Choose the last day of the period."
       ],
       "City": [
         "City"
@@ -354,11 +387,17 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Close channel details": [
+        "Close channel details"
+      ],
       "Columns": [
         "Columns"
       ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation)."
+      ],
+      "Compared with %s": [
+        "Compared with %s"
       ],
       "Complete the initial configuration": [
         "Complete the initial configuration"
@@ -422,6 +461,9 @@
       ],
       "Control URL cleanup behavior and keep only campaign query parameters that should remain available for attribution.": [
         "Control URL cleanup behavior and keep only campaign query parameters that should remain available for attribution."
+      ],
+      "Countries": [
+        "Countries"
       ],
       "Country": [
         "Country"
@@ -527,6 +569,9 @@
       ],
       "Devices": [
         "Devices"
+      ],
+      "Difference": [
+        "Difference"
       ],
       "Direct": [
         "Direct"
@@ -693,6 +738,9 @@
       "Friday": [
         "Friday"
       ],
+      "From": [
+        "From"
+      ],
       "Fullscreen": [
         "Fullscreen"
       ],
@@ -774,13 +822,6 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted."
       ],
-      "Include robots": [
-        "Include robots"
-      ],
-      "Includes %1$s page views of %2$s robot.": [
-        "Includes %1$s page views of %2$s robot.",
-        "Includes %1$s page views of %2$s robots."
-      ],
       "Initial configuration completed.": [
         "Initial configuration completed."
       ],
@@ -832,6 +873,12 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Laptop": [
+        "Laptop"
+      ],
+      "Large screen": [
+        "Large screen"
+      ],
       "Last activity": [
         "Last activity"
       ],
@@ -841,8 +888,14 @@
       "Last error code": [
         "Last error code"
       ],
+      "Last month": [
+        "Last month"
+      ],
       "Last updated": [
         "Last updated"
+      ],
+      "Last year": [
+        "Last year"
       ],
       "Layout": [
         "Layout"
@@ -916,6 +969,9 @@
       "Long-term totals retention": [
         "Long-term totals retention"
       ],
+      "Main sources": [
+        "Main sources"
+      ],
       "Maintenance": [
         "Maintenance"
       ],
@@ -967,9 +1023,6 @@
       "Monday": [
         "Monday"
       ],
-      "Most used operating systems": [
-        "Most used operating systems"
-      ],
       "Move left": [
         "Move left"
       ],
@@ -984,6 +1037,9 @@
       ],
       "Next page": [
         "Next page"
+      ],
+      "Next period": [
+        "Next period"
       ],
       "Next update": [
         "Next update"
@@ -1075,8 +1131,14 @@
       "No referrers available.": [
         "No referrers available."
       ],
+      "No referring site": [
+        "No referring site"
+      ],
       "No referring site data available.": [
         "No referring site data available."
+      ],
+      "No referring site is sent for these visits: address typed in, bookmark, or link opened from an app, a document or an email without UTM parameters.": [
+        "No referring site is sent for these visits: address typed in, bookmark, or link opened from an app, a document or an email without UTM parameters."
       ],
       "No resolution data available.": [
         "No resolution data available."
@@ -1090,14 +1152,14 @@
       "No robot detected for this period.": [
         "No robot detected for this period."
       ],
-      "No robot was detected in the selected range.": [
-        "No robot was detected in the selected range."
-      ],
       "No roles available.": [
         "No roles available."
       ],
       "No search terms available.": [
         "No search terms available."
+      ],
+      "No source was recorded for this channel in this period.": [
+        "No source was recorded for this channel in this period."
       ],
       "No visitor data available.": [
         "No visitor data available."
@@ -1108,6 +1170,9 @@
       "No visits in the current activity window.": [
         "No visits in the current activity window."
       ],
+      "Not identified": [
+        "Not identified"
+      ],
       "Not installed": [
         "Not installed"
       ],
@@ -1116,6 +1181,9 @@
       ],
       "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
         "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s."
+      ],
+      "Only the referring sites with the most visits are listed.": [
+        "Only the referring sites with the most visits are listed."
       ],
       "Open": [
         "Open"
@@ -1131,6 +1199,9 @@
       ],
       "Operating system": [
         "Operating system"
+      ],
+      "Operating systems": [
+        "Operating systems"
       ],
       "Operational": [
         "Operational"
@@ -1152,6 +1223,9 @@
       ],
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings."
+      ],
+      "Page": [
+        "Page"
       ],
       "Page %1$d of %2$d": [
         "Page %1$d of %2$d"
@@ -1192,6 +1266,9 @@
       "Pending schedule": [
         "Pending schedule"
       ],
+      "Period": [
+        "Period"
+      ],
       "Possible Gutenberg/@wordpress/components mismatch: %s undefined": [
         "Possible Gutenberg/@wordpress/components mismatch: %s undefined"
       ],
@@ -1216,8 +1293,14 @@
       "Previous page views: %1$s": [
         "Previous page views: %1$s"
       ],
+      "Previous period": [
+        "Previous period"
+      ],
       "Previous period: %1$s (%2$s)": [
         "Previous period: %1$s (%2$s)"
+      ],
+      "Previous period: %s": [
+        "Previous period: %s"
       ],
       "Previous visitors": [
         "Previous visitors"
@@ -1243,17 +1326,20 @@
       "Purge now": [
         "Purge now"
       ],
-      "Quick ranges": [
-        "Quick ranges"
-      ],
       "Read the CMP documentation.": [
         "Read the CMP documentation."
       ],
       "Real-time": [
         "Real-time"
       ],
+      "Real-time visitors": [
+        "Real-time visitors"
+      ],
       "Reason": [
         "Reason"
+      ],
+      "Recent activity": [
+        "Recent activity"
       ],
       "Referrals": [
         "Referrals"
@@ -1333,20 +1419,20 @@
       "Robot": [
         "Robot"
       ],
-      "Robot page views could not be loaded.": [
-        "Robot page views could not be loaded."
-      ],
       "Robots": [
         "Robots"
       ],
       "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
         "Robots are excluded from all statistics. This list only lets you check what was filtered."
       ],
-      "Robots stay excluded from every other report.": [
-        "Robots stay excluded from every other report."
+      "Role": [
+        "Role"
       ],
       "Role access": [
         "Role access"
+      ],
+      "Rolling periods": [
+        "Rolling periods"
       ],
       "Run cleanup now": [
         "Run cleanup now"
@@ -1390,6 +1476,9 @@
       "Search": [
         "Search"
       ],
+      "Search engines": [
+        "Search engines"
+      ],
       "Search items": [
         "Search items"
       ],
@@ -1401,6 +1490,15 @@
       ],
       "Search visitors": [
         "Search visitors"
+      ],
+      "See all referrers": [
+        "See all referrers"
+      ],
+      "See entry pages": [
+        "See entry pages"
+      ],
+      "Select a channel to see where its visits come from.": [
+        "Select a channel to see where its visits come from."
       ],
       "Select all": [
         "Select all"
@@ -1420,11 +1518,20 @@
       "Share": [
         "Share"
       ],
+      "Shares of the %s page views where this detail is known.": [
+        "Shares of the %s page views where this detail is known."
+      ],
       "Size": [
         "Size"
       ],
+      "Small tablet": [
+        "Small tablet"
+      ],
       "Smartphone": [
         "Smartphone"
+      ],
+      "Social networks": [
+        "Social networks"
       ],
       "Sort ascending": [
         "Sort ascending"
@@ -1498,6 +1605,9 @@
       "The server returned invalid JSON. Check the endpoint response preview for details.": [
         "The server returned invalid JSON. Check the endpoint response preview for details."
       ],
+      "The sources of this channel could not be loaded.": [
+        "The sources of this channel could not be loaded."
+      ],
       "This action permanently removes all stored analytics and raw logs. Settings remain unchanged.": [
         "This action permanently removes all stored analytics and raw logs. Settings remain unchanged."
       ],
@@ -1510,6 +1620,12 @@
       "This feature is visual only and can be disabled later.": [
         "This feature is visual only and can be disabled later."
       ],
+      "This month": [
+        "This month"
+      ],
+      "This year": [
+        "This year"
+      ],
       "Thu": [
         "Thu"
       ],
@@ -1518,6 +1634,9 @@
       ],
       "Title": [
         "Title"
+      ],
+      "To": [
+        "To"
       ],
       "Today": [
         "Today"
@@ -1700,6 +1819,9 @@
       "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
         "<div>Page</div>%1$s<div>of %2$d</div>"
       ],
+      "right now": [
+        "right now"
+      ],
       "unknown endpoint": [
         "unknown endpoint"
       ],
@@ -1708,6 +1830,9 @@
       ],
       "verb\u0004Filter": [
         "Filter"
+      ],
+      "vs %s": [
+        "vs %s"
       ]
     }
   }

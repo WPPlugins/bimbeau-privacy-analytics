@@ -4,7 +4,7 @@ Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.68.6
+Stable Tag: 8.73.7
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -214,6 +214,27 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.73.7 =
+[Feature] Period filter: calendar periods (this month, last month, this year, last year) next to the rolling ones, arrows to move to the previous or next period, the comparison period shown under the dates, date fields and an Apply button for custom ranges, and a bottom sheet on phones.
+[Feature] Acquisition report: a detail panel next to the table, opened on the channel with the most visits and on any channel you click: visits and difference against the previous period, the sites its visits come from with proportional bars and their trend, an explanation for direct visits, and a link to the referrers or entry pages report.
+[Feature] Real-time: a compact Recent activity timeline (flag, page and time since the last page view) sits next to the map; hovering a line highlights the visitor on the map.
+[Feature] Real-time map markers are a point with a soft halo that pulses: visits seen in the last minute pulse faster and older visits fade.
+[Feature] Geolocation: the map shows the visitors of the period with a compact ranking of countries next to it, and the countries table gains a Share column. Hovering a country darkens its color, and the map Reset button sits to the left of the zoom buttons.
+[Feature] The Devices report compares each browser, operating system, device and screen share with the previous period of the same length, in percentage points.
+[Feature] The Authors report shows each author with an avatar and the role of the author on a second line. The avatar follows the Show avatars setting of WordPress (Settings > Discussion): the WordPress avatar of the author when it is on, the initials otherwise or when the author has no avatar. Both can be hidden from the view options.
+[Improvement] Browser, operating system and screen shares keep one decimal so that they add up to 100%, page views without these details are shown apart as "Not identified", and each card states how many page views its shares are based on. Bars are thinner, with the percentage aligned on the right.
+[Improvement] Screen widths are named (Mobile, Tablet, Laptop, Large screen) and get the icon of their device; the operating systems card is titled "Operating systems", and the Devices report no longer offers the "Include robots" switch.
+[Improvement] Lists shown in a card carry their title on the same row as the search, filters, view options and export buttons, which removes a row and its margins above each list.
+[Improvement] Every icon button of the plugin pages has the same look: a thin gray outline at rest, a light gray fill with a black outline on hover or while its menu is open, and a black ring on keyboard focus (list toolbars and pagination, map zoom and full screen, window and notice close buttons, calendar and period arrows). Key figure, list and notice icons stay gray and black.
+[Improvement] "New", information and privacy mode badges are gray; success, warning and error badges keep their colors.
+[Changed] The real-time visitors button has the same height as the period filter and stays visible on phones, as a compact count; the Real-time card is removed from the dashboard KPIs.
+[Changed] The admin header shows the name of the current screen (Dashboard, Pages…) instead of "Statistics".
+[Fix] The statistics screens keep their own colors whatever admin color scheme is selected in the user profile (or set by an admin theme plugin): buttons, bars and charts no longer turn black, red or brown.
+[Fix] The "New" badge of the report lists has the same width as the changes, so it no longer touches the visit count in narrow cards.
+[Fix] The ascending and descending arrows of the list view options are smaller, in line with the other options.
+[Fix] List pagination uses single chevrons, grayed out when there is no previous or next page.
+[Fix] Admin notices have an even outline again, and informational notices are blue instead of yellow.
 
 = 8.68.6 =
 Core — Report lists now display the change against the previous period and the daily trend in dedicated columns, with numbers aligned to the end in the main text color.

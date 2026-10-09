@@ -29,9 +29,6 @@
       "%1$s — %2$s visitors": [
         "%1$s — %2$s Besuche"
       ],
-      "%1$s%% share": [
-        "%1$s%% Anteil"
-      ],
       "%1$s: %2$s visits": [
         "%1$s: %2$s Besuche"
       ],
@@ -65,6 +62,10 @@
         "%s Besucher",
         "%s Besucher"
       ],
+      "%s country": [
+        "%s Land",
+        "%s Länder"
+      ],
       "%s item": [
         "%s Element",
         "%s Elemente"
@@ -80,9 +81,16 @@
         "%s privater Besucher ausgeblendet",
         "%s private Besucher ausgeblendet"
       ],
+      "%s pt": [
+        "%s Pkt."
+      ],
       "%s visitor": [
         "%s Besucher",
         "%s Besucher"
+      ],
+      "%s visitor right now": [
+        "%s Besucher gerade jetzt",
+        "%s Besucher gerade jetzt"
       ],
       "%s visitors": [
         "%s Besucher"
@@ -148,6 +156,9 @@
         "Ein Beitrag in mehreren Kategorien zählt in jeder von ihnen."
       ],
       "AI Assistants": [
+        "KI-Assistenten"
+      ],
+      "AI assistants": [
         "KI-Assistenten"
       ],
       "API error": [
@@ -231,8 +242,15 @@
       "Analytics data purged.": [
         "Analysedaten wurden gelöscht."
       ],
+      "And %s other source.": [
+        "Und %s weitere Quelle.",
+        "Und %s weitere Quellen."
+      ],
       "Appearance": [
         "Darstellung"
+      ],
+      "Apply": [
+        "Anwenden"
       ],
       "Approx. %d km": [
         "Ca. %d km"
@@ -242,6 +260,9 @@
       ],
       "Approximate position": [
         "Ungefähre Position"
+      ],
+      "Archives, search, blog home": [
+        "Archive, Suche, Blog-Startseite"
       ],
       "Author": [
         "Autor"
@@ -260,6 +281,9 @@
       ],
       "Available granularities": [
         "Verfügbare Granularitäten"
+      ],
+      "Avatar": [
+        "Avatar"
       ],
       "Average active time spent during a visit.": [
         "Durchschnittliche aktive Zeit während eines Besuchs."
@@ -315,6 +339,9 @@
       "CMP setup": [
         "CMP-Einrichtung"
       ],
+      "Calendar periods": [
+        "Kalenderzeiträume"
+      ],
       "Cancel": [
         "Abbrechen"
       ],
@@ -336,8 +363,14 @@
       "Channel": [
         "Kanal"
       ],
+      "Channel details": [
+        "Kanaldetails"
+      ],
       "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs.": [
         "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs."
+      ],
+      "Choose the last day of the period.": [
+        "Wählen Sie den letzten Tag des Zeitraums."
       ],
       "City": [
         "Stadt"
@@ -354,11 +387,17 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Close channel details": [
+        "Kanaldetails schließen"
+      ],
       "Columns": [
         "Spalten"
       ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "Kommagetrennte Liste erlaubter Abfrageschlüssel (für URL-Tracking und UTM-Aggregation)."
+      ],
+      "Compared with %s": [
+        "Verglichen mit %s"
       ],
       "Complete the initial configuration": [
         "Erstkonfiguration abschließen"
@@ -422,6 +461,9 @@
       ],
       "Control URL cleanup behavior and keep only campaign query parameters that should remain available for attribution.": [
         "Steuern Sie das Verhalten der URL-Bereinigung und behalten Sie nur Kampagnen-Abfrageparameter bei, die für die Zuordnung verfügbar bleiben sollen."
+      ],
+      "Countries": [
+        "Länder"
       ],
       "Country": [
         "Land"
@@ -527,6 +569,9 @@
       ],
       "Devices": [
         "Geräte"
+      ],
+      "Difference": [
+        "Differenz"
       ],
       "Direct": [
         "Direkt"
@@ -693,6 +738,9 @@
       "Friday": [
         "Freitag"
       ],
+      "From": [
+        "Von"
+      ],
       "Fullscreen": [
         "Vollbild"
       ],
@@ -774,13 +822,6 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "Blockieren Sie in Ihrer CMP das Skript für erweiterte BimBeau Privacy Analytics-Statistiken, bis der Zweck Statistik oder Analytics akzeptiert wurde."
       ],
-      "Include robots": [
-        "Bots einbeziehen"
-      ],
-      "Includes %1$s page views of %2$s robot.": [
-        "Enthält %1$s Seitenaufrufe von %2$s Bot.",
-        "Enthält %1$s Seitenaufrufe von %2$s Bots."
-      ],
       "Initial configuration completed.": [
         "Erstkonfiguration abgeschlossen."
       ],
@@ -832,6 +873,12 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Laptop": [
+        "Laptop"
+      ],
+      "Large screen": [
+        "Großer Bildschirm"
+      ],
       "Last activity": [
         "Letzte Aktivität"
       ],
@@ -841,8 +888,14 @@
       "Last error code": [
         "Letzter Fehlercode"
       ],
+      "Last month": [
+        "Letzter Monat"
+      ],
       "Last updated": [
         "Letzter Versuch"
+      ],
+      "Last year": [
+        "Letztes Jahr"
       ],
       "Layout": [
         "Layout"
@@ -916,6 +969,9 @@
       "Long-term totals retention": [
         "Aufbewahrung langfristiger Summen"
       ],
+      "Main sources": [
+        "Wichtigste Quellen"
+      ],
       "Maintenance": [
         "Wartung"
       ],
@@ -967,9 +1023,6 @@
       "Monday": [
         "Montag"
       ],
-      "Most used operating systems": [
-        "Am häufigsten verwendete Betriebssysteme"
-      ],
       "Move left": [
         "Nach links verschieben"
       ],
@@ -984,6 +1037,9 @@
       ],
       "Next page": [
         "Nächste Seite"
+      ],
+      "Next period": [
+        "Nächster Zeitraum"
       ],
       "Next update": [
         "Nächste Seite"
@@ -1075,8 +1131,14 @@
       "No referrers available.": [
         "Keine Referrer verfügbar."
       ],
+      "No referring site": [
+        "Keine verweisende Website"
+      ],
       "No referring site data available.": [
         "Keine Daten zu verweisenden Websites verfügbar."
+      ],
+      "No referring site is sent for these visits: address typed in, bookmark, or link opened from an app, a document or an email without UTM parameters.": [
+        "Für diese Besuche wird keine verweisende Website übermittelt: direkt eingegebene Adresse, Lesezeichen oder ein Link aus einer App, einem Dokument oder einer E-Mail ohne UTM-Parameter."
       ],
       "No resolution data available.": [
         "Keine Auflösungsdaten verfügbar."
@@ -1090,14 +1152,14 @@
       "No robot detected for this period.": [
         "Kein Bot in diesem Zeitraum erkannt."
       ],
-      "No robot was detected in the selected range.": [
-        "Im ausgewählten Zeitraum wurde kein Bot erkannt."
-      ],
       "No roles available.": [
         "Keine Rollen verfügbar."
       ],
       "No search terms available.": [
         "Keine Suchbegriffe verfügbar."
+      ],
+      "No source was recorded for this channel in this period.": [
+        "Für diesen Kanal wurde in diesem Zeitraum keine Quelle erfasst."
       ],
       "No visitor data available.": [
         "Keine Besucherdaten verfügbar."
@@ -1108,6 +1170,9 @@
       "No visits in the current activity window.": [
         "Keine Besuche im aktuellen Aktivitätsfenster."
       ],
+      "Not identified": [
+        "Nicht erkannt"
+      ],
       "Not installed": [
         "Nicht installiert"
       ],
@@ -1116,6 +1181,9 @@
       ],
       "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
         "Ein Seitenpfad pro Zeile, zum Beispiel %1$s. Groß- und Kleinschreibung, ein abschließender Schrägstrich und Abfrageparameter werden ignoriert. Es gibt keine Platzhalterzeichen: %1$s schließt %2$s nicht aus."
+      ],
+      "Only the referring sites with the most visits are listed.": [
+        "Es werden nur die verweisenden Websites mit den meisten Besuchen aufgeführt."
       ],
       "Open": [
         "Öffnen"
@@ -1131,6 +1199,9 @@
       ],
       "Operating system": [
         "Betriebssystem"
+      ],
+      "Operating systems": [
+        "Betriebssysteme"
       ],
       "Operational": [
         "Betriebsbereit"
@@ -1152,6 +1223,9 @@
       ],
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Andere Einstellungen verwenden die empfohlenen Standardeinstellungen und können später in den BimBeau Privacy Analytics-Einstellungen geändert werden."
+      ],
+      "Page": [
+        "Seite"
       ],
       "Page %1$d of %2$d": [
         "Seite %1$d von %2$d"
@@ -1192,6 +1266,9 @@
       "Pending schedule": [
         "Ausstehender Zeitplan"
       ],
+      "Period": [
+        "Zeitraum"
+      ],
       "Possible Gutenberg/@wordpress/components mismatch: %s undefined": [
         "Mögliche Nichtübereinstimmung mit Gutenberg/@wordpress/components: %s nicht definiert"
       ],
@@ -1216,8 +1293,14 @@
       "Previous page views: %1$s": [
         "Vorherige Seitenaufrufe: %1$s"
       ],
+      "Previous period": [
+        "Vorheriger Zeitraum"
+      ],
       "Previous period: %1$s (%2$s)": [
         "Vorheriger Zeitraum: %1$s (%2$s)"
+      ],
+      "Previous period: %s": [
+        "Vorheriger Zeitraum: %s"
       ],
       "Previous visitors": [
         "Vorherige Besucher"
@@ -1243,17 +1326,20 @@
       "Purge now": [
         "Jetzt löschen"
       ],
-      "Quick ranges": [
-        "Schnellbereiche"
-      ],
       "Read the CMP documentation.": [
         "Lesen Sie die CMP-Dokumentation."
       ],
       "Real-time": [
         "Echtzeit"
       ],
+      "Real-time visitors": [
+        "Echtzeit-Besucher"
+      ],
       "Reason": [
         "Grund"
+      ],
+      "Recent activity": [
+        "Letzte Aktivität"
       ],
       "Referrals": [
         "Verweise"
@@ -1333,20 +1419,20 @@
       "Robot": [
         "Bot"
       ],
-      "Robot page views could not be loaded.": [
-        "Seitenaufrufe der Bots konnten nicht geladen werden."
-      ],
       "Robots": [
         "Bots"
       ],
       "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
         "Bots sind von allen Statistiken ausgeschlossen. Diese Liste dient nur zur Kontrolle dessen, was herausgefiltert wurde."
       ],
-      "Robots stay excluded from every other report.": [
-        "Bots bleiben von allen anderen Berichten ausgeschlossen."
+      "Role": [
+        "Rolle"
       ],
       "Role access": [
         "Rollenzugriff"
+      ],
+      "Rolling periods": [
+        "Rollierende Zeiträume"
       ],
       "Run cleanup now": [
         "Bereinigung jetzt ausführen"
@@ -1390,6 +1476,9 @@
       "Search": [
         "Suchen"
       ],
+      "Search engines": [
+        "Suchmaschinen"
+      ],
       "Search items": [
         "Elemente durchsuchen"
       ],
@@ -1401,6 +1490,15 @@
       ],
       "Search visitors": [
         "Besucher suchen"
+      ],
+      "See all referrers": [
+        "Alle verweisenden Websites anzeigen"
+      ],
+      "See entry pages": [
+        "Einstiegsseiten anzeigen"
+      ],
+      "Select a channel to see where its visits come from.": [
+        "Wählen Sie einen Kanal aus, um zu sehen, woher seine Besuche kommen."
       ],
       "Select all": [
         "Alle auswählen"
@@ -1420,11 +1518,20 @@
       "Share": [
         "Anteil"
       ],
+      "Shares of the %s page views where this detail is known.": [
+        "Anteile an den %s Seitenaufrufen, bei denen dieses Detail bekannt ist."
+      ],
       "Size": [
         "Größe"
       ],
+      "Small tablet": [
+        "Kleines Tablet"
+      ],
       "Smartphone": [
         "Smartphone"
+      ],
+      "Social networks": [
+        "Soziale Netzwerke"
       ],
       "Sort ascending": [
         "Aufsteigend sortieren"
@@ -1498,6 +1605,9 @@
       "The server returned invalid JSON. Check the endpoint response preview for details.": [
         "Der Server hat ungültiges JSON zurückgegeben. Prüfen Sie die Vorschau der Endpunktantwort für Details."
       ],
+      "The sources of this channel could not be loaded.": [
+        "Die Quellen dieses Kanals konnten nicht geladen werden."
+      ],
       "This action permanently removes all stored analytics and raw logs. Settings remain unchanged.": [
         "Diese Aktion entfernt alle gespeicherten Analysen und Rohprotokolle dauerhaft. Einstellungen bleiben unverändert."
       ],
@@ -1510,6 +1620,12 @@
       "This feature is visual only and can be disabled later.": [
         "Diese Funktion ist nur visuell und kann später deaktiviert werden."
       ],
+      "This month": [
+        "Dieser Monat"
+      ],
+      "This year": [
+        "Dieses Jahr"
+      ],
       "Thu": [
         "Do"
       ],
@@ -1518,6 +1634,9 @@
       ],
       "Title": [
         "Titel"
+      ],
+      "To": [
+        "Bis"
       ],
       "Today": [
         "Heute"
@@ -1700,6 +1819,9 @@
       "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
         "<div>Seite</div>%1$s<div>von %2$d</div>"
       ],
+      "right now": [
+        "gerade jetzt"
+      ],
       "unknown endpoint": [
         "unbekannter Endpunkt"
       ],
@@ -1708,6 +1830,9 @@
       ],
       "verb\u0004Filter": [
         "Filtern"
+      ],
+      "vs %s": [
+        "vs. %s"
       ]
     }
   }

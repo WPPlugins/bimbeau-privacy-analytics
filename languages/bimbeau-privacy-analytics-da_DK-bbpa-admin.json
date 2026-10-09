@@ -29,9 +29,6 @@
       "%1$s — %2$s visitors": [
         "%1$s — %2$s besøg"
       ],
-      "%1$s%% share": [
-        "%1$s%% andel"
-      ],
       "%1$s: %2$s visits": [
         "%1$s: %2$s besøg"
       ],
@@ -65,6 +62,10 @@
         "%s besøgende",
         "%s besøgende"
       ],
+      "%s country": [
+        "%s land",
+        "%s lande"
+      ],
       "%s item": [
         "%s element",
         "%s elementer"
@@ -80,9 +81,16 @@
         "%s privat skjult",
         "%s private skjult"
       ],
+      "%s pt": [
+        "%s pt."
+      ],
       "%s visitor": [
         "%s besøgende",
         "%s besøgende"
+      ],
+      "%s visitor right now": [
+        "%s besøgende lige nu",
+        "%s besøgende lige nu"
       ],
       "%s visitors": [
         "%s besøgende"
@@ -148,6 +156,9 @@
         "Et indlæg i flere kategorier tæller med i hver af dem."
       ],
       "AI Assistants": [
+        "AI-assistenter"
+      ],
+      "AI assistants": [
         "AI-assistenter"
       ],
       "API error": [
@@ -231,8 +242,15 @@
       "Analytics data purged.": [
         "Analysedata blev slettet."
       ],
+      "And %s other source.": [
+        "Og %s anden kilde.",
+        "Og %s andre kilder."
+      ],
       "Appearance": [
         "Udseende"
+      ],
+      "Apply": [
+        "Anvend"
       ],
       "Approx. %d km": [
         "Ca. %d km"
@@ -242,6 +260,9 @@
       ],
       "Approximate position": [
         "Omtrentlig position"
+      ],
+      "Archives, search, blog home": [
+        "Arkiver, søgning, blogforside"
       ],
       "Author": [
         "Forfatter"
@@ -260,6 +281,9 @@
       ],
       "Available granularities": [
         "Tilgængelige granulariteter"
+      ],
+      "Avatar": [
+        "Avatar"
       ],
       "Average active time spent during a visit.": [
         "Gennemsnitlig aktiv tid under et besøg."
@@ -315,6 +339,9 @@
       "CMP setup": [
         "CMP-opsætning"
       ],
+      "Calendar periods": [
+        "Kalenderperioder"
+      ],
       "Cancel": [
         "Annuller"
       ],
@@ -336,8 +363,14 @@
       "Channel": [
         "Kanal"
       ],
+      "Channel details": [
+        "Kanaldetaljer"
+      ],
       "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs.": [
         "Choose how long to keep temporary detailed events, report details, and long-term totals, then how often cleanup runs."
+      ],
+      "Choose the last day of the period.": [
+        "Vælg periodens sidste dag."
       ],
       "City": [
         "By"
@@ -354,11 +387,17 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Close channel details": [
+        "Luk kanaldetaljerne"
+      ],
       "Columns": [
         "Kolonner"
       ],
       "Comma-separated list of allowed query keys (used for URL tracking and UTM aggregation).": [
         "Kommasepareret liste over tilladte forespørgselsnøgler (bruges til URL-sporing og UTM-aggregering)."
+      ],
+      "Compared with %s": [
+        "Sammenlignet med %s"
       ],
       "Complete the initial configuration": [
         "Fuldfør den indledende konfiguration"
@@ -422,6 +461,9 @@
       ],
       "Control URL cleanup behavior and keep only campaign query parameters that should remain available for attribution.": [
         "Styr URL-oprydning, og behold kun de kampagneparametre, der skal forblive tilgængelige til attribuering."
+      ],
+      "Countries": [
+        "Lande"
       ],
       "Country": [
         "Land"
@@ -527,6 +569,9 @@
       ],
       "Devices": [
         "Enheder"
+      ],
+      "Difference": [
+        "Forskel"
       ],
       "Direct": [
         "Direkte besøg"
@@ -693,6 +738,9 @@
       "Friday": [
         "Fredag"
       ],
+      "From": [
+        "Fra"
+      ],
       "Fullscreen": [
         "Fuld skærm"
       ],
@@ -774,13 +822,6 @@
       "In your CMP, block the BimBeau Privacy Analytics advanced stats script until the Statistics or Analytics purpose is accepted.": [
         "I din CMP skal du blokere BimBeau Privacy Analytics-scriptet til avanceret statistik, indtil formålet Statistik eller Analyse er accepteret."
       ],
-      "Include robots": [
-        "Medtag robotter"
-      ],
-      "Includes %1$s page views of %2$s robot.": [
-        "Indeholder %1$s sidevisninger fra %2$s robot.",
-        "Indeholder %1$s sidevisninger fra %2$s robotter."
-      ],
       "Initial configuration completed.": [
         "Indledende konfiguration afsluttet."
       ],
@@ -832,6 +873,12 @@
       "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details.": [
         "Keeps detailed report dimensions such as pages, referrers, countries, devices, and visitor details."
       ],
+      "Laptop": [
+        "Bærbar"
+      ],
+      "Large screen": [
+        "Stor skærm"
+      ],
       "Last activity": [
         "Seneste aktivitet"
       ],
@@ -841,8 +888,14 @@
       "Last error code": [
         "Seneste fejlkode"
       ],
+      "Last month": [
+        "Sidste måned"
+      ],
       "Last updated": [
         "Seneste forsøg"
+      ],
+      "Last year": [
+        "Sidste år"
       ],
       "Layout": [
         "Layout"
@@ -916,6 +969,9 @@
       "Long-term totals retention": [
         "Opbevaring af langsigtede totaler"
       ],
+      "Main sources": [
+        "Vigtigste kilder"
+      ],
       "Maintenance": [
         "Vedligeholdelse"
       ],
@@ -967,9 +1023,6 @@
       "Monday": [
         "Mandag"
       ],
-      "Most used operating systems": [
-        "Mest anvendte operativsystemer"
-      ],
       "Move left": [
         "Flyt til venstre"
       ],
@@ -984,6 +1037,9 @@
       ],
       "Next page": [
         "Næste side"
+      ],
+      "Next period": [
+        "Næste periode"
       ],
       "Next update": [
         "Næste side"
@@ -1075,8 +1131,14 @@
       "No referrers available.": [
         "Ingen henvisere tilgængelige."
       ],
+      "No referring site": [
+        "Intet henvisende websted"
+      ],
       "No referring site data available.": [
         "Ingen data om henvisende websteder tilgængelige."
+      ],
+      "No referring site is sent for these visits: address typed in, bookmark, or link opened from an app, a document or an email without UTM parameters.": [
+        "Der sendes intet henvisende websted for disse besøg: indtastet adresse, bogmærke eller link åbnet fra en app, et dokument eller en e-mail uden UTM-parametre."
       ],
       "No resolution data available.": [
         "Ingen opløsningsdata tilgængelige."
@@ -1090,14 +1152,14 @@
       "No robot detected for this period.": [
         "Ingen robot registreret i denne periode."
       ],
-      "No robot was detected in the selected range.": [
-        "Der blev ikke registreret nogen robot i den valgte periode."
-      ],
       "No roles available.": [
         "Ingen roller tilgængelige."
       ],
       "No search terms available.": [
         "Ingen søgetermer tilgængelige."
+      ],
+      "No source was recorded for this channel in this period.": [
+        "Der blev ikke registreret nogen kilde for denne kanal i perioden."
       ],
       "No visitor data available.": [
         "Ingen besøgsdata tilgængelige."
@@ -1108,6 +1170,9 @@
       "No visits in the current activity window.": [
         "Ingen besøg i det aktuelle aktivitetsvindue."
       ],
+      "Not identified": [
+        "Ikke identificeret"
+      ],
       "Not installed": [
         "Ikke installeret"
       ],
@@ -1116,6 +1181,9 @@
       ],
       "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
         "Én sidesti pr. linje, for eksempel %1$s. Store og små bogstaver, en afsluttende skråstreg og forespørgselsstrengen ignoreres. Der er ingen jokertegn: %1$s udelukker ikke %2$s."
+      ],
+      "Only the referring sites with the most visits are listed.": [
+        "Kun de henvisende websteder med flest besøg vises."
       ],
       "Open": [
         "Åbn"
@@ -1131,6 +1199,9 @@
       ],
       "Operating system": [
         "Operativsystem"
+      ],
+      "Operating systems": [
+        "Styresystemer"
       ],
       "Operational": [
         "I drift"
@@ -1152,6 +1223,9 @@
       ],
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Andre indstillinger bruger de anbefalede standarder og kan ændres senere fra indstillingerne for BimBeau Privacy Analytics."
+      ],
+      "Page": [
+        "Side"
       ],
       "Page %1$d of %2$d": [
         "Side %1$d af %2$d"
@@ -1192,6 +1266,9 @@
       "Pending schedule": [
         "Afventende tidsplan"
       ],
+      "Period": [
+        "Periode"
+      ],
       "Possible Gutenberg/@wordpress/components mismatch: %s undefined": [
         "Mulig uoverensstemmelse i Gutenberg/@wordpress/components: %s er ikke defineret"
       ],
@@ -1216,8 +1293,14 @@
       "Previous page views: %1$s": [
         "Tidligere sidevisninger: %1$s"
       ],
+      "Previous period": [
+        "Forrige periode"
+      ],
       "Previous period: %1$s (%2$s)": [
         "Forrige periode: %1$s (%2$s)"
+      ],
+      "Previous period: %s": [
+        "Forrige periode: %s"
       ],
       "Previous visitors": [
         "Tidligere besøgende"
@@ -1243,17 +1326,20 @@
       "Purge now": [
         "Slet nu"
       ],
-      "Quick ranges": [
-        "Hurtige intervaller"
-      ],
       "Read the CMP documentation.": [
         "Læs CMP-dokumentationen."
       ],
       "Real-time": [
         "Realtid"
       ],
+      "Real-time visitors": [
+        "Besøgende i realtid"
+      ],
       "Reason": [
         "Årsag"
+      ],
+      "Recent activity": [
+        "Seneste aktivitet"
       ],
       "Referrals": [
         "Henvisninger"
@@ -1333,20 +1419,20 @@
       "Robot": [
         "Robot"
       ],
-      "Robot page views could not be loaded.": [
-        "Robotternes sidevisninger kunne ikke indlæses."
-      ],
       "Robots": [
         "Robotter"
       ],
       "Robots are excluded from all statistics. This list only lets you check what was filtered.": [
         "Robotter er udelukket fra al statistik. Listen lader dig kun kontrollere, hvad der er filtreret fra."
       ],
-      "Robots stay excluded from every other report.": [
-        "Robotter er fortsat udelukket fra alle andre rapporter."
+      "Role": [
+        "Rolle"
       ],
       "Role access": [
         "Rolleadgang"
+      ],
+      "Rolling periods": [
+        "Løbende perioder"
       ],
       "Run cleanup now": [
         "Kør oprydning nu"
@@ -1390,6 +1476,9 @@
       "Search": [
         "Søg"
       ],
+      "Search engines": [
+        "Søgemaskiner"
+      ],
       "Search items": [
         "Søg i elementer"
       ],
@@ -1401,6 +1490,15 @@
       ],
       "Search visitors": [
         "Søg efter besøgende"
+      ],
+      "See all referrers": [
+        "Se alle henvisende websteder"
+      ],
+      "See entry pages": [
+        "Se indgangssider"
+      ],
+      "Select a channel to see where its visits come from.": [
+        "Vælg en kanal for at se, hvor dens besøg kommer fra."
       ],
       "Select all": [
         "Vælg alle"
@@ -1420,11 +1518,20 @@
       "Share": [
         "Andel"
       ],
+      "Shares of the %s page views where this detail is known.": [
+        "Andele af de %s sidevisninger, hvor denne oplysning er kendt."
+      ],
       "Size": [
         "Størrelse"
       ],
+      "Small tablet": [
+        "Lille tablet"
+      ],
       "Smartphone": [
         "Smartphone"
+      ],
+      "Social networks": [
+        "Sociale netværk"
       ],
       "Sort ascending": [
         "Sortér stigende"
@@ -1498,6 +1605,9 @@
       "The server returned invalid JSON. Check the endpoint response preview for details.": [
         "Serveren returnerede ugyldig JSON. Se forhåndsvisningen af endpoint-svaret for detaljer."
       ],
+      "The sources of this channel could not be loaded.": [
+        "Kanalens kilder kunne ikke indlæses."
+      ],
       "This action permanently removes all stored analytics and raw logs. Settings remain unchanged.": [
         "Denne handling fjerner permanent alle gemte analysedata og rå logs. Indstillinger forbliver uændrede."
       ],
@@ -1510,6 +1620,12 @@
       "This feature is visual only and can be disabled later.": [
         "Denne funktion er kun visuel og kan deaktiveres senere."
       ],
+      "This month": [
+        "Denne måned"
+      ],
+      "This year": [
+        "I år"
+      ],
       "Thu": [
         "Tor"
       ],
@@ -1518,6 +1634,9 @@
       ],
       "Title": [
         "Titel"
+      ],
+      "To": [
+        "Til"
       ],
       "Today": [
         "I dag"
@@ -1700,6 +1819,9 @@
       "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
         "<div>Side</div>%1$s<div>af %2$d</div>"
       ],
+      "right now": [
+        "lige nu"
+      ],
       "unknown endpoint": [
         "ukendt endpoint"
       ],
@@ -1708,6 +1830,9 @@
       ],
       "verb\u0004Filter": [
         "Filtrér"
+      ],
+      "vs %s": [
+        "vs. %s"
       ]
     }
   }
