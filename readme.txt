@@ -4,7 +4,7 @@ Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.73.7
+Stable Tag: 8.73.10
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -214,6 +214,9 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.73.10 =
+[Fix] Lists: long page addresses no longer run over the next columns in the triggered events list and the robots list of the Visitors report; they end with an ellipsis and show in full on hover.
 
 = 8.73.7 =
 [Feature] Period filter: calendar periods (this month, last month, this year, last year) next to the rolling ones, arrows to move to the previous or next period, the comparison period shown under the dates, date fields and an Apply button for custom ranges, and a bottom sheet on phones.
