@@ -4,7 +4,7 @@ Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.73.10
+Stable Tag: 8.73.11
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -214,6 +214,9 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.73.11 =
+[Fix] Page lists show each page as its title with its address underneath, in a single column, instead of separate URL and Title columns. The address can be hidden from View options for every page list at once.
 
 = 8.73.10 =
 [Fix] Lists: long page addresses no longer run over the next columns in the triggered events list and the robots list of the Visitors report; they end with an ellipsis and show in full on hover.
