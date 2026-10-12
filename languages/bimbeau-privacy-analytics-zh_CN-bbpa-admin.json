@@ -175,6 +175,9 @@
       "Acquisition channels": [
         "获客渠道"
       ],
+      "Action": [
+        "操作"
+      ],
       "Actions": [
         "操作"
       ],
@@ -211,6 +214,9 @@
       "Advanced stats require consent": [
         "高级统计需要同意"
       ],
+      "Africa": [
+        "非洲"
+      ],
       "Aggregated analytics data purged.": [
         "聚合分析数据已清除。"
       ],
@@ -235,6 +241,9 @@
       "And %s other source.": [
         "以及另外 %s 个来源。"
       ],
+      "Antarctica": [
+        "南极洲"
+      ],
       "Appearance": [
         "外观"
       ],
@@ -252,6 +261,12 @@
       ],
       "Archives, search, blog home": [
         "归档、搜索、博客首页"
+      ],
+      "Arrives on <target />": [
+        "到达 <target />"
+      ],
+      "Asia": [
+        "亚洲"
       ],
       "Author": [
         "作者"
@@ -376,6 +391,9 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Clicks <target />": [
+        "点击 <target />"
+      ],
       "Close channel details": [
         "关闭渠道详情"
       ],
@@ -432,6 +450,9 @@
       ],
       "Content viewed": [
         "浏览的内容"
+      ],
+      "Continent": [
+        "大洲"
       ],
       "Continue with essential statistics only": [
         "仅继续进行基本统计数据"
@@ -540,6 +561,9 @@
       ],
       "Desktop": [
         "桌面设备"
+      ],
+      "Details": [
+        "详情"
       ],
       "Detected scripts": [
         "检测到的脚本"
@@ -664,6 +688,9 @@
       "Essential-only scope: enriched visit details and precise map markers are unavailable.": [
         "仅基础范围：增强访问详情和精确地图标记不可用。"
       ],
+      "Europe": [
+        "欧洲"
+      ],
       "Every 15 days": [
         "每 15 天"
       ],
@@ -771,6 +798,9 @@
       ],
       "Hide column": [
         "隐藏列"
+      ],
+      "Home page": [
+        "首页"
       ],
       "Hourly activity heatmap by day and hour": [
         "按日期和小时显示的全局小时热力图"
@@ -1159,6 +1189,9 @@
       "No visits in the current activity window.": [
         "当前活动窗口内没有访问。"
       ],
+      "North America": [
+        "北美洲"
+      ],
       "Not identified": [
         "未识别"
       ],
@@ -1167,6 +1200,9 @@
       ],
       "Numeric Account ID used for MaxMind API requests.": [
         "用于 MaxMind API 请求的数字账户 ID。"
+      ],
+      "Oceania": [
+        "大洋洲"
       ],
       "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
         "每行一个页面路径，例如 %1$s。忽略大小写、末尾斜杠和查询字符串。不支持通配符：%1$s 不会排除 %2$s。"
@@ -1212,9 +1248,6 @@
       ],
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "其他设置使用建议的默认值，并且可以稍后从 BimBeau Privacy Analytics 设置进行更改。"
-      ],
-      "Page": [
-        "页面"
       ],
       "Page %1$d of %2$d": [
         "第 %1$d 页，共 %2$d 页"
@@ -1314,6 +1347,9 @@
       ],
       "Purge now": [
         "立即清除"
+      ],
+      "Reaches <target />": [
+        "访问 <target />"
       ],
       "Read the CMP documentation.": [
         "阅读 CMP 文档。"
@@ -1465,6 +1501,9 @@
       "Search": [
         "搜索"
       ],
+      "Search channels": [
+        "搜索渠道"
+      ],
       "Search engines": [
         "搜索引擎"
       ],
@@ -1479,6 +1518,9 @@
       ],
       "Search visitors": [
         "搜索访客"
+      ],
+      "See all pages": [
+        "查看所有页面"
       ],
       "See all referrers": [
         "查看所有引荐网站"
@@ -1534,6 +1576,9 @@
       "Source or service": [
         "来源或服务"
       ],
+      "South America": [
+        "南美洲"
+      ],
       "Statistics": [
         "统计"
       ],
@@ -1548,6 +1593,9 @@
       ],
       "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal.": [
         "当访客浏览器发送“请勿跟踪”或“全局隐私控制”信号时停止测量。"
+      ],
+      "Submits <target />": [
+        "提交 <target />"
       ],
       "Sun": [
         "周日"
@@ -1657,6 +1705,9 @@
       "Trend": [
         "趋势"
       ],
+      "Triggers <target />": [
+        "触发 <target />"
+      ],
       "Tue": [
         "周二"
       ],
@@ -1720,8 +1771,14 @@
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
       ],
+      "View all": [
+        "查看全部"
+      ],
       "View is used as a noun\u0004View options": [
         "视图选项"
+      ],
+      "Views <target />": [
+        "浏览 <target />"
       ],
       "Visit journey": [
         "访问路径"
@@ -1803,6 +1860,15 @@
       ],
       "Zoom out map": [
         "缩小地图"
+      ],
+      "an event": [
+        "一个事件"
+      ],
+      "direct access": [
+        "直接访问"
+      ],
+      "from %s": [
+        "来自 %s"
       ],
       "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
         "<div>第</div>%1$s<div>页，共 %2$d 页</div>"

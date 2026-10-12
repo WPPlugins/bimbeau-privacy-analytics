@@ -4,7 +4,7 @@ Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.73.11
+Stable Tag: 8.78.7
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -214,6 +214,27 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.78.7 =
+[Feature] Each list of the statistics now remembers its sort, its number of items per page and its density for the current user, separately from the other lists, like its columns.
+[Feature] Every list of the statistics now has the same toolbar: search, filter button and view options, in the same order. A list with nothing to filter shows no filter button.
+[Feature] The page lists can be filtered: Top pages by channel and content type, Entry pages and Exit pages by content type.
+[Feature] Referring sites can be filtered by channel.
+[Feature] The acquisition channels can be filtered and searched.
+[Feature] The country lists can be filtered by continent and sorted by country name.
+[Feature] The visitors of a page can be filtered by consented data, like the Visitors report, in addition to country, device and channel.
+[Feature] Real-time: the recent activity list now reads as sentences, one line per page view ("Arrives on Home page", "Views Le défi des vignes"), with the page title, the address underneath without its ad tracking parameters, and the source of each new visit (Google Ads, a newsletter, a referring site or direct access).
+[Feature] Real-time: the dot of an action stays blue during its first minute, like the fresh map markers, and an action received while the panel is open sends one halo (no animation when reduced motion is requested).
+[Improvement] Real-time map: every point now beats gently, each city at its own pace, and a new action sends a few sharp-edged halo waves from its point for a few seconds, instead of a halo that waved continuously on every point.
+[Improvement] Dashboard: the Pages and Top referrers cards are lighter. They show their first 10 rows, without search, filters, view options or pagination (still available on the report pages), and a "View all" link on the title line. The Pages card shows the page titles only, one line per page, at the same height as the referrers card.
+[Improvement] Lists: the filter and view options buttons of the report lists no longer have an outline. They get a light gray background on hover and while their menu is open.
+[Improvement] Admin menu: the "Upgrade to Pro" entry shows "Pro" as a small blue badge again, without the look of a WordPress update counter.
+[Fix] Filters always open from the filter button: the Data filter of the visitors no longer locks the filter bar open.
+[Fix] The page details lists and the content tabs keep their own sort, columns and density instead of sharing those of another list.
+[Fix] Lists: the number of active filters now sits inside the filter button instead of covering its outline, the active filters get some space under the list header, "Add filter" is hidden once every filter of the list is shown, and the toolbar buttons are aligned with the search field.
+[Fix] Real-time: the recent activity feed is paginated, each page filling the height of the map, and shows the last 20 actions instead of 10. The panel no longer shows several scrollbars or a blank space under the map.
+[Fix] Real-time: the light sweep on the current page of each visit now runs at a regular interval, at the same moment on every row.
+[Fix] Real-time: removed the double vertical line between the map and the recent activity feed.
 
 = 8.73.11 =
 [Fix] Page lists show each page as its title with its address underneath, in a single column, instead of separate URL and Title columns. The address can be hidden from View options for every page list at once.

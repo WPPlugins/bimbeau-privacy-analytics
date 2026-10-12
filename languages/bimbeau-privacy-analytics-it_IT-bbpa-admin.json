@@ -185,6 +185,9 @@
       "Acquisition channels": [
         "Canali di acquisizione"
       ],
+      "Action": [
+        "Azione"
+      ],
       "Actions": [
         "Azioni"
       ],
@@ -221,6 +224,9 @@
       "Advanced stats require consent": [
         "Le statistiche avanzate richiedono consenso"
       ],
+      "Africa": [
+        "Africa"
+      ],
       "Aggregated analytics data purged.": [
         "Dati di analisi aggregati eliminati."
       ],
@@ -246,6 +252,9 @@
         "E %s altra fonte.",
         "E altre %s fonti."
       ],
+      "Antarctica": [
+        "Antartide"
+      ],
       "Appearance": [
         "Aspetto"
       ],
@@ -263,6 +272,12 @@
       ],
       "Archives, search, blog home": [
         "Archivi, ricerca, home del blog"
+      ],
+      "Arrives on <target />": [
+        "Arriva su <target />"
+      ],
+      "Asia": [
+        "Asia"
       ],
       "Author": [
         "Autore"
@@ -387,6 +402,9 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Clicks <target />": [
+        "Clicca su <target />"
+      ],
       "Close channel details": [
         "Chiudi i dettagli del canale"
       ],
@@ -443,6 +461,9 @@
       ],
       "Content viewed": [
         "Contenuti visti"
+      ],
+      "Continent": [
+        "Continente"
       ],
       "Continue with essential statistics only": [
         "Continuare solo con le statistiche essenziali"
@@ -551,6 +572,9 @@
       ],
       "Desktop": [
         "Desktop"
+      ],
+      "Details": [
+        "Dettagli"
       ],
       "Detected scripts": [
         "Script rilevati"
@@ -675,6 +699,9 @@
       "Essential-only scope: enriched visit details and precise map markers are unavailable.": [
         "Ambito solo essenziale: i dettagli visita arricchiti e i marker mappa precisi non sono disponibili."
       ],
+      "Europe": [
+        "Europa"
+      ],
       "Every 15 days": [
         "Ogni 15 giorni"
       ],
@@ -782,6 +809,9 @@
       ],
       "Hide column": [
         "Nascondi colonna"
+      ],
+      "Home page": [
+        "Pagina iniziale"
       ],
       "Hourly activity heatmap by day and hour": [
         "Mappa termica oraria globale per giorno e ora"
@@ -1170,6 +1200,9 @@
       "No visits in the current activity window.": [
         "Nessuna visita nella finestra di attività corrente."
       ],
+      "North America": [
+        "America del Nord"
+      ],
       "Not identified": [
         "Non identificato"
       ],
@@ -1178,6 +1211,9 @@
       ],
       "Numeric Account ID used for MaxMind API requests.": [
         "ID account numerico usato per le richieste API MaxMind."
+      ],
+      "Oceania": [
+        "Oceania"
       ],
       "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
         "Un percorso di pagina per riga, ad esempio %1$s. Maiuscole e minuscole, la barra finale e la stringa di query vengono ignorate. Non ci sono caratteri jolly: %1$s non esclude %2$s."
@@ -1223,9 +1259,6 @@
       ],
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Altre impostazioni utilizzano le impostazioni predefinite consigliate e possono essere modificate in seguito dalle impostazioni di BimBeau Privacy Analytics."
-      ],
-      "Page": [
-        "Pagina"
       ],
       "Page %1$d of %2$d": [
         "Pagina %1$d di %2$d"
@@ -1325,6 +1358,9 @@
       ],
       "Purge now": [
         "Elimina ora"
+      ],
+      "Reaches <target />": [
+        "Raggiunge <target />"
       ],
       "Read the CMP documentation.": [
         "Leggi la documentazione del CMP."
@@ -1476,6 +1512,9 @@
       "Search": [
         "Cerca"
       ],
+      "Search channels": [
+        "Cerca canali"
+      ],
       "Search engines": [
         "Motori di ricerca"
       ],
@@ -1490,6 +1529,9 @@
       ],
       "Search visitors": [
         "Cerca visitatori"
+      ],
+      "See all pages": [
+        "Vedi tutte le pagine"
       ],
       "See all referrers": [
         "Vedi tutti i siti referenti"
@@ -1545,6 +1587,9 @@
       "Source or service": [
         "Fonte o servizio"
       ],
+      "South America": [
+        "America del Sud"
+      ],
       "Statistics": [
         "Statistiche"
       ],
@@ -1559,6 +1604,9 @@
       ],
       "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal.": [
         "Interrompi la misurazione quando il browser del visitatore invia un segnale Do Not Track o Global Privacy Control."
+      ],
+      "Submits <target />": [
+        "Invia <target />"
       ],
       "Sun": [
         "Dom"
@@ -1668,6 +1716,9 @@
       "Trend": [
         "Andamento"
       ],
+      "Triggers <target />": [
+        "Attiva <target />"
+      ],
       "Tue": [
         "Mar"
       ],
@@ -1731,8 +1782,14 @@
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
       ],
+      "View all": [
+        "Vedi tutto"
+      ],
       "View is used as a noun\u0004View options": [
         "Opzioni di visualizzazione"
+      ],
+      "Views <target />": [
+        "Visita <target />"
       ],
       "Visit journey": [
         "Percorso della visita"
@@ -1815,6 +1872,15 @@
       ],
       "Zoom out map": [
         "Riduci mappa"
+      ],
+      "an event": [
+        "un evento"
+      ],
+      "direct access": [
+        "accesso diretto"
+      ],
+      "from %s": [
+        "da %s"
       ],
       "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
         "<div>Pagina</div>%1$s<div>di %2$d</div>"

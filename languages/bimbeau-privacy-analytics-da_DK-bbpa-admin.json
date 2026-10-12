@@ -185,6 +185,9 @@
       "Acquisition channels": [
         "Tilgangskanaler"
       ],
+      "Action": [
+        "Handling"
+      ],
       "Actions": [
         "Handlinger"
       ],
@@ -221,6 +224,9 @@
       "Advanced stats require consent": [
         "Avanceret statistik kræver samtykke"
       ],
+      "Africa": [
+        "Afrika"
+      ],
       "Aggregated analytics data purged.": [
         "Aggregerede analysedata blev slettet."
       ],
@@ -246,6 +252,9 @@
         "Og %s anden kilde.",
         "Og %s andre kilder."
       ],
+      "Antarctica": [
+        "Antarktis"
+      ],
       "Appearance": [
         "Udseende"
       ],
@@ -263,6 +272,12 @@
       ],
       "Archives, search, blog home": [
         "Arkiver, søgning, blogforside"
+      ],
+      "Arrives on <target />": [
+        "Lander på <target />"
+      ],
+      "Asia": [
+        "Asien"
       ],
       "Author": [
         "Forfatter"
@@ -387,6 +402,9 @@
       "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends.": [
         "Cleanup permanently removes expired details, while long-term totals remain available until their own retention window ends."
       ],
+      "Clicks <target />": [
+        "Klikker på <target />"
+      ],
       "Close channel details": [
         "Luk kanaldetaljerne"
       ],
@@ -443,6 +461,9 @@
       ],
       "Content viewed": [
         "Viste indhold"
+      ],
+      "Continent": [
+        "Kontinent"
       ],
       "Continue with essential statistics only": [
         "Fortsæt kun med vigtige statistikker"
@@ -551,6 +572,9 @@
       ],
       "Desktop": [
         "Skrivebord"
+      ],
+      "Details": [
+        "Detaljer"
       ],
       "Detected scripts": [
         "Registrerede scripts"
@@ -675,6 +699,9 @@
       "Essential-only scope: enriched visit details and precise map markers are unavailable.": [
         "Kun essentielt omfang: berigede besøgsdetaljer og præcise kortmarkører er ikke tilgængelige."
       ],
+      "Europe": [
+        "Europa"
+      ],
       "Every 15 days": [
         "Hver 15. dag"
       ],
@@ -782,6 +809,9 @@
       ],
       "Hide column": [
         "Skjul kolonne"
+      ],
+      "Home page": [
+        "Forside"
       ],
       "Hourly activity heatmap by day and hour": [
         "Globalt time-heatmap efter dag og time"
@@ -1170,6 +1200,9 @@
       "No visits in the current activity window.": [
         "Ingen besøg i det aktuelle aktivitetsvindue."
       ],
+      "North America": [
+        "Nordamerika"
+      ],
       "Not identified": [
         "Ikke identificeret"
       ],
@@ -1178,6 +1211,9 @@
       ],
       "Numeric Account ID used for MaxMind API requests.": [
         "Numerisk konto-id brugt til MaxMind API-anmodninger."
+      ],
+      "Oceania": [
+        "Oceanien"
       ],
       "One page path per line, for example %1$s. Letter case, a trailing slash and the query string are ignored. There is no wildcard: %1$s does not exclude %2$s.": [
         "Én sidesti pr. linje, for eksempel %1$s. Store og små bogstaver, en afsluttende skråstreg og forespørgselsstrengen ignoreres. Der er ingen jokertegn: %1$s udelukker ikke %2$s."
@@ -1223,9 +1259,6 @@
       ],
       "Other settings use the recommended defaults and can be changed later from the BimBeau Privacy Analytics settings.": [
         "Andre indstillinger bruger de anbefalede standarder og kan ændres senere fra indstillingerne for BimBeau Privacy Analytics."
-      ],
-      "Page": [
-        "Side"
       ],
       "Page %1$d of %2$d": [
         "Side %1$d af %2$d"
@@ -1325,6 +1358,9 @@
       ],
       "Purge now": [
         "Slet nu"
+      ],
+      "Reaches <target />": [
+        "Når <target />"
       ],
       "Read the CMP documentation.": [
         "Læs CMP-dokumentationen."
@@ -1476,6 +1512,9 @@
       "Search": [
         "Søg"
       ],
+      "Search channels": [
+        "Søg i kanaler"
+      ],
       "Search engines": [
         "Søgemaskiner"
       ],
@@ -1490,6 +1529,9 @@
       ],
       "Search visitors": [
         "Søg efter besøgende"
+      ],
+      "See all pages": [
+        "Se alle sider"
       ],
       "See all referrers": [
         "Se alle henvisende websteder"
@@ -1545,6 +1587,9 @@
       "Source or service": [
         "Kilde eller tjeneste"
       ],
+      "South America": [
+        "Sydamerika"
+      ],
       "Statistics": [
         "Statistik"
       ],
@@ -1559,6 +1604,9 @@
       ],
       "Stop measurement when the visitor’s browser sends a Do Not Track or Global Privacy Control signal.": [
         "Stop måling, når den besøgendes browser sender et Do Not Track- eller Global Privacy Control-signal."
+      ],
+      "Submits <target />": [
+        "Sender <target />"
       ],
       "Sun": [
         "Søn"
@@ -1668,6 +1716,9 @@
       "Trend": [
         "Tendens"
       ],
+      "Triggers <target />": [
+        "Udløser <target />"
+      ],
       "Tue": [
         "Tir"
       ],
@@ -1731,8 +1782,14 @@
       "Used mainly for real-time and diagnostics. Not related to Debug mode.": [
         "Used mainly for real-time and diagnostics. Not related to Debug mode."
       ],
+      "View all": [
+        "Se alle"
+      ],
       "View is used as a noun\u0004View options": [
         "Visningsindstillinger"
+      ],
+      "Views <target />": [
+        "Ser <target />"
       ],
       "Visit journey": [
         "Besøgsforløb"
@@ -1815,6 +1872,15 @@
       ],
       "Zoom out map": [
         "Zoom ud på kort"
+      ],
+      "an event": [
+        "en hændelse"
+      ],
+      "direct access": [
+        "direkte adgang"
+      ],
+      "from %s": [
+        "via %s"
       ],
       "paging\u0004<div>Page</div>%1$s<div>of %2$d</div>": [
         "<div>Side</div>%1$s<div>af %2$d</div>"

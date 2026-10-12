@@ -39,8 +39,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: admin/admin.php
-#: admin/admin.php
 msgid "Upgrade to Pro"
+msgstr ""
+
+#. translators: %s: Name of the paid edition ("Pro"), shown as a badge in the admin menu.
+#: admin/admin.php
+#, php-format
+msgid "Upgrade to %s"
+msgstr ""
+
+#: admin/admin.php
+msgid "Pro"
 msgstr ""
 
 #: admin/admin.php
@@ -752,6 +761,7 @@ msgid "See entry pages"
 msgstr ""
 
 #: src/admin/components/ChannelDetails/index.js
+#: src/admin/free-stubs/OverviewPanel.js
 msgid "See all referrers"
 msgstr ""
 
@@ -871,16 +881,56 @@ msgstr ""
 msgid "Technical state does not prove consent collection validity."
 msgstr ""
 
+#. translators: Recent activity of the real-time panel. <target /> is the page name.
 #: src/admin/components/RealtimeActivityTimeline/index.js
-msgid "Page"
+msgid "Arrives on <target />"
+msgstr ""
+
+#. translators: Recent activity of the real-time panel. <target /> is the page name.
+#: src/admin/components/RealtimeActivityTimeline/index.js
+msgid "Views <target />"
+msgstr ""
+
+#. translators: Recent activity of the real-time panel. <target /> is the name of the tracked click.
+#: src/admin/components/RealtimeActivityTimeline/index.js
+msgid "Clicks <target />"
+msgstr ""
+
+#. translators: Recent activity of the real-time panel. <target /> is the name of the tracked form.
+#: src/admin/components/RealtimeActivityTimeline/index.js
+msgid "Submits <target />"
+msgstr ""
+
+#. translators: Recent activity of the real-time panel. <target /> is the name of the tracked page view event.
+#: src/admin/components/RealtimeActivityTimeline/index.js
+msgid "Reaches <target />"
+msgstr ""
+
+#. translators: Recent activity of the real-time panel. <target /> is the name of the tracked event.
+#: src/admin/components/RealtimeActivityTimeline/index.js
+msgid "Triggers <target />"
 msgstr ""
 
 #: src/admin/components/RealtimeActivityTimeline/index.js
-#: src/admin/panels/RealtimePanel.js
-#: src/admin/panels/RealtimePanel.js
-#: src/admin/panels/RealtimePanel.js
-#: src/admin/panels/RealtimePanel.js
-msgid "Unknown page"
+msgid "an event"
+msgstr ""
+
+#. translators: %s: source of the visit (a website, an ad network or a channel).
+#: src/admin/components/RealtimeActivityTimeline/index.js
+#, js-format
+msgid "from %s"
+msgstr ""
+
+#: src/admin/components/RealtimeActivityTimeline/index.js
+msgid "direct access"
+msgstr ""
+
+#: src/admin/components/RealtimeActivityTimeline/index.js
+msgid "Action"
+msgstr ""
+
+#: src/admin/components/RealtimeActivityTimeline/index.js
+msgid "Details"
 msgstr ""
 
 #: src/admin/components/RealtimeActivityTimeline/index.js
@@ -937,6 +987,10 @@ msgstr ""
 #: src/admin/components/ReportDataView/index.js
 #, js-format
 msgid "Change compared with the period from %1$s to %2$s."
+msgstr ""
+
+#: src/admin/components/ReportDataView/index.js
+msgid "View all"
 msgstr ""
 
 #: src/admin/components/ReportDataView/index.js
@@ -1323,6 +1377,10 @@ msgid "Url"
 msgstr ""
 
 #: src/admin/free-stubs/OverviewPanel.js
+msgid "See all pages"
+msgstr ""
+
+#: src/admin/free-stubs/OverviewPanel.js
 #: src/admin/panels/TopPagesListPanel.js
 msgid "No popular pages available."
 msgstr ""
@@ -1463,6 +1521,38 @@ msgstr ""
 
 #: src/admin/lib/channelLabels.js
 msgid "Other"
+msgstr ""
+
+#: src/admin/lib/continents.js
+msgid "Africa"
+msgstr ""
+
+#: src/admin/lib/continents.js
+msgid "North America"
+msgstr ""
+
+#: src/admin/lib/continents.js
+msgid "South America"
+msgstr ""
+
+#: src/admin/lib/continents.js
+msgid "Antarctica"
+msgstr ""
+
+#: src/admin/lib/continents.js
+msgid "Asia"
+msgstr ""
+
+#: src/admin/lib/continents.js
+msgid "Europe"
+msgstr ""
+
+#: src/admin/lib/continents.js
+msgid "Oceania"
+msgstr ""
+
+#: src/admin/lib/continents.js
+msgid "Continent"
 msgstr ""
 
 #: src/admin/lib/dataviewsTranslations.js
@@ -1800,6 +1890,18 @@ msgstr ""
 msgid "Hourly heatmaps require hourly page aggregation data for the selected source."
 msgstr ""
 
+#: src/admin/lib/listFilters.js
+#: src/admin/panels/AcquisitionPanel.js
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/widgets/ReferrerSourcesTableCard/index.js
+msgid "Channel"
+msgstr ""
+
+#: src/admin/lib/listFilters.js
+#: src/admin/panels/TopPagesListPanel.js
+msgid "Content type"
+msgstr ""
+
 #: src/admin/lib/locationLabel.js
 #: src/admin/lib/locationLabel.js
 msgid "Approximate position"
@@ -1831,10 +1933,16 @@ msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/panels/AcquisitionPanel.js
+#: src/admin/lib/realtimeActivity.js
+msgid "Home page"
+msgstr ""
+
+#: src/admin/lib/realtimeActivity.js
 #: src/admin/panels/RealtimePanel.js
-#: src/admin/widgets/ReferrerSourcesTableCard/index.js
-msgid "Channel"
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/panels/RealtimePanel.js
+#: src/admin/panels/RealtimePanel.js
+msgid "Unknown page"
 msgstr ""
 
 #: src/admin/panels/AcquisitionPanel.js
@@ -1843,6 +1951,10 @@ msgstr ""
 
 #: src/admin/panels/AcquisitionPanel.js
 msgid "Acquisition channels"
+msgstr ""
+
+#: src/admin/panels/AcquisitionPanel.js
+msgid "Search channels"
 msgstr ""
 
 #: src/admin/panels/AcquisitionPanel.js
@@ -2689,10 +2801,6 @@ msgstr ""
 
 #: src/admin/panels/TopPagesListPanel.js
 msgid "Content types"
-msgstr ""
-
-#: src/admin/panels/TopPagesListPanel.js
-msgid "Content type"
 msgstr ""
 
 #: src/admin/panels/TopPagesListPanel.js
