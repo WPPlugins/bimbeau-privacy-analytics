@@ -4,7 +4,7 @@ Tags: analytics, privacy, statistics, traffic, self-hosted
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.78.7
+Stable Tag: 8.78.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -214,6 +214,9 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.78.8 =
+[Fix] The browser tab title of the Real-time screen no longer shows the active visitor count twice (for example "Real-time 11 active visitor" with one visitor). The count stays in the menu badge.
 
 = 8.78.7 =
 [Feature] Each list of the statistics now remembers its sort, its number of items per page and its density for the current user, separately from the other lists, like its columns.
