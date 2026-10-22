@@ -4,7 +4,7 @@ Tags: analytics, statistics, stats, privacy, gdpr
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.78.17
+Stable Tag: 8.80.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -214,6 +214,9 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.80.0 =
+[Fix] Admin: badge labels are vertically centred.
 
 = 8.78.17 =
 [Fix] Admin notices are now one compact tinted line with the plugin mark, the message and its buttons on the right, on every plugin screen and at every screen width.
