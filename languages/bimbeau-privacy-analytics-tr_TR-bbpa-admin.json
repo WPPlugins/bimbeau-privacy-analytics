@@ -55,6 +55,9 @@
       "%ds": [
         "%dsn"
       ],
+      "%s (site not shared)": [
+        "%s (site iletilmedi)"
+      ],
       "%s MB": [
         "%s MB"
       ],
@@ -339,6 +342,9 @@
       ],
       "Browser version": [
         "Tarayıcı sürümü"
+      ],
+      "Busiest slot: %1$s, %2$s (%3$s)": [
+        "En yoğun zaman dilimi: %1$s, %2$s (%3$s)"
       ],
       "CMP markers": [
         "CMP işaretleri"
@@ -1377,9 +1383,6 @@
       ],
       "Referrer favicons:": [
         "Yönlendiren favicon'ları:"
-      ],
-      "Referrer unavailable": [
-        "Yönlendiren mevcut değil."
       ],
       "Referring site icons": [
         "Yönlendiren siteler"

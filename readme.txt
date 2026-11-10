@@ -4,7 +4,7 @@ Tags: analytics, statistics, stats, privacy, gdpr
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.80.0
+Stable Tag: 8.82.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -83,8 +83,8 @@ Depending on the active license, site configuration, consent setup, and availabl
 
 Learn more about Pro:
 
-* [Pro version overview](https://bimbeau.fr/bimbeau-privacy-analytics/en/pro/overview/)
-* [Pro pricing](https://bimbeau.fr/bimbeau-privacy-analytics/en/pricing/)
+* [Pro version overview](https://bimbeau-privacy-analytics.com/pro/overview/)
+* [Pro pricing](https://bimbeau-privacy-analytics.com/pricing/)
 
 The WordPress.org Free package remains fully usable without the Pro edition.
 
@@ -95,8 +95,8 @@ The core analytics reports use data stored in your WordPress installation. A sma
 **BimBeau GeoIP Database Service** — Used to download the optional local database for country-level geolocation. Automatic database downloads are disabled by default. A request is made only after an administrator manually requests a download/update or later enables automatic updates. The service can receive the WordPress server IP address and a technical User-Agent; visitor IP addresses are not sent to BimBeau for local GeoIP lookups.
 
 [BimBeau GeoIP Database Service](https://github.com/BimBeau/bimbeau-geoip-database)
-[BimBeau Terms of Use](https://bimbeau.fr/bimbeau-privacy-analytics/en/legal/terms-of-use/)
-[BimBeau Privacy Policy](https://bimbeau.fr/bimbeau-privacy-analytics/en/privacy-policy/)
+[BimBeau Terms of Use](https://bimbeau-privacy-analytics.com/legal/terms-of-use/)
+[BimBeau Privacy Policy](https://bimbeau-privacy-analytics.com/privacy-policy/)
 
 **Referrer favicons** — When this optional feature is enabled, the WordPress server may contact a referring website to retrieve its icon. The administrator browser uses the locally stored copy rather than requesting the icon directly from the referring website.
 
@@ -112,8 +112,8 @@ The core analytics reports use data stored in your WordPress installation. A sma
 
 = Documentation and support =
 
-* [Official plugin website](https://bimbeau.fr/bimbeau-privacy-analytics/en/)
-* [Getting started guide](https://bimbeau.fr/bimbeau-privacy-analytics/en/getting-started/)
+* [Official plugin website](https://bimbeau-privacy-analytics.com/)
+* [Getting started guide](https://bimbeau-privacy-analytics.com/getting-started/)
 * [Source code on GitHub](https://github.com/BimBeau/bimbeau-privacy-analytics)
 
 = Debug logging =
@@ -214,6 +214,16 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.82.4 =
+[UI] The hourly heatmap (dashboard and page details) shows colour only: the value of each cell appears on hover. A cell without activity stays grey, and the square-root colour scale keeps one busy slot from washing out the rest.
+[UI] Weekdays are rows and hours columns, labelled every 3 hours (every 6 on phones): the grid fits a phone without horizontal scrolling.
+[Feature] A heatmap legend gives the scale, and a sentence names the busiest slot of the week, outlined in the grid.
+[A11y] The heatmap is a real table with weekday and hour headers, so screen readers read every value.
+[UI] Visitors lists show "Private" once per private visitor and a quiet dash in its other columns.
+[UI] Referring sites: a visit whose site was not sent shows its channel, for example "Paid Search (site not shared)", instead of "Referrer unavailable".
+[Fix] Updated the bundled country flag icons (flag-icons 7.6.0).
+The plugin website moves to bimbeau-privacy-analytics.com.
 
 = 8.80.0 =
 [Fix] Admin: badge labels are vertically centred.

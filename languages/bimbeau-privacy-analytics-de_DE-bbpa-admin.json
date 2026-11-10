@@ -58,6 +58,9 @@
       "%ds": [
         "%ds"
       ],
+      "%s (site not shared)": [
+        "%s (Website nicht übermittelt)"
+      ],
       "%s MB": [
         "%s MB"
       ],
@@ -350,6 +353,9 @@
       ],
       "Browser version": [
         "Browser-Version"
+      ],
+      "Busiest slot: %1$s, %2$s (%3$s)": [
+        "Aktivster Zeitraum: %1$s, %2$s (%3$s)"
       ],
       "CMP markers": [
         "CMP-Marker"
@@ -1388,9 +1394,6 @@
       ],
       "Referrer favicons:": [
         "Referrer-Favicons:"
-      ],
-      "Referrer unavailable": [
-        "Keine Referrer verfügbar."
       ],
       "Referring site icons": [
         "Verweisende Websites"

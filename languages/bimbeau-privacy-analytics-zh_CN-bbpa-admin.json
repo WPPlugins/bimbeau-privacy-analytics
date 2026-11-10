@@ -55,6 +55,9 @@
       "%ds": [
         "%d秒"
       ],
+      "%s (site not shared)": [
+        "%s（未提供来源网站）"
+      ],
       "%s MB": [
         "%s MB"
       ],
@@ -339,6 +342,9 @@
       ],
       "Browser version": [
         "浏览器版本"
+      ],
+      "Busiest slot: %1$s, %2$s (%3$s)": [
+        "最繁忙的时段：%1$s，%2$s（%3$s）"
       ],
       "CMP markers": [
         "CMP 标记"
@@ -1377,9 +1383,6 @@
       ],
       "Referrer favicons:": [
         "推荐人图标："
-      ],
-      "Referrer unavailable": [
-        "没有可用的引荐来源。"
       ],
       "Referring site icons": [
         "引荐站点"

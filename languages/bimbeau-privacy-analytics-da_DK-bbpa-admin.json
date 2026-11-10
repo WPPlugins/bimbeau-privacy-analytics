@@ -58,6 +58,9 @@
       "%ds": [
         "%ds"
       ],
+      "%s (site not shared)": [
+        "%s (websted ikke oplyst)"
+      ],
       "%s MB": [
         "%s MB"
       ],
@@ -350,6 +353,9 @@
       ],
       "Browser version": [
         "Browserversion"
+      ],
+      "Busiest slot: %1$s, %2$s (%3$s)": [
+        "Travleste tidsrum: %1$s, %2$s (%3$s)"
       ],
       "CMP markers": [
         "CMP-markører"
@@ -1388,9 +1394,6 @@
       ],
       "Referrer favicons:": [
         "Henvisningsfavikoner:"
-      ],
-      "Referrer unavailable": [
-        "Ingen henvisere tilgængelige."
       ],
       "Referring site icons": [
         "Henvisende websteder"
