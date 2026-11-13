@@ -2,9 +2,11 @@
 
 /**
  * Plugin Name: BimBeau Privacy Analytics
+ * Plugin URI: https://bimbeau-privacy-analytics.com/
  * Description: Privacy-friendly, self-hosted analytics for WordPress.
- * Version: 8.82.4
+ * Version: 8.85.3
  * Author: BimBeau
+ * Author URI: https://bimbeau.fr/
  * Text Domain: bimbeau-privacy-analytics
  * Domain Path: /languages
  * Requires at least: 6.4
@@ -386,10 +388,12 @@ if (!defined('BBPA_VERSION')) {
     bbpa_safe_require_once(BBPA_PATH, 'includes/settings.php');
     bbpa_safe_require_once(BBPA_PATH, 'includes/setup-wizard.php');
     bbpa_safe_require_once(BBPA_PATH, 'includes/consent.php');
+    bbpa_safe_require_once(BBPA_PATH, 'includes/cmp-check.php');
     bbpa_safe_require_once(BBPA_PATH, 'includes/utm.php');
 
     bbpa_safe_require_once(BBPA_PATH, 'admin/admin.php');
     bbpa_safe_require_once(BBPA_PATH, 'admin/dashboard-widget.php');
+    bbpa_safe_require_once(BBPA_PATH, 'admin/review-request.php');
 
     bbpa_safe_require_once(BBPA_PATH, 'front/front.php');
 
@@ -418,6 +422,7 @@ if (!defined('BBPA_VERSION')) {
     bbpa_safe_require_once(BBPA_PATH, 'includes/licensing.php');
 
     add_action('init', 'bbpa_load_textdomain', 0);
+    add_action('change_locale', 'bbpa_load_textdomain');
 
     bbpa_register_freemius_uninstall_hook();
 
