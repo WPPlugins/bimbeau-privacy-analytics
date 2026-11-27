@@ -4,7 +4,7 @@ Tags: analytics, statistics, privacy, visitor statistics, real-time analytics
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.85.3
+Stable Tag: 8.86.7
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -246,6 +246,20 @@ More advanced privacy configurations, especially consent-based tracking, should 
 22. Pro — Choose visible panels and configure Quick Stats.
 
 == Changelog ==
+
+= 8.86.7 =
+Core — Report lists can now be sorted by Change and by Avg. time on page, from the column menus and from the Sort by control in View options.
+Core — These two sortings rank up to the 1,000 most viewed rows of the period, and a note under the list says so when the period holds more.
+Core — Rows with too little data stay after the ranked ones in page-view order: for Change, rows compared with fewer than 10 page views in the previous period, while new rows rank at the top on their own traffic.
+Core — For Avg. time on page, rows under 10 page views or with no measured time stay after the ranked ones.
+Core — When fewer than 3 rows have enough data, the whole list is ranked, and a footnote under the list explains the rule that applied.
+Core — Top pages has a new Author column showing the avatar and name of each page's author.
+Core — The author avatar follows your Discussion settings, falls back to colored initials that stay the same across periods, and addresses with no matching post show a dash.
+Core — The Author column can be hidden from View options and cannot be sorted.
+Improvements — Page addresses keep the parameters that identify the page, such as search, filters, pagination or language, and the complete address stays available on hover, in exports and in the stored data.
+Improvements — Real-time map markers for the same page are now merged, so visits with different tracking codes no longer list the page twice.
+Improvements — The dashboard hourly heatmap now shows its busiest slot in a separate footer band, matching the neighboring cards.
+Compatibility — Screen readers now announce the readable page address instead of the tracking string.
 
 = 8.85.3 =
 New: a CMP check under Settings → Tracking & privacy tells you whether your consent tool (CMP) blocks the advanced statistics script before consent and releases it afterwards. It shows the shares over the last 7 days, a daily chart, the script tag read on your home page, the CMP it detected, and what to do when something looks wrong.
