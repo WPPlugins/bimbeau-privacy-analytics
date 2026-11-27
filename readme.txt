@@ -4,7 +4,7 @@ Tags: analytics, statistics, privacy, web analytics, real-time analytics
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.86.17
+Stable Tag: 8.86.18
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -247,10 +247,13 @@ More advanced privacy configurations, especially consent-based tracking, should 
 
 == Upgrade Notice ==
 
-= 8.86.17 =
-Keep development notes out of the public release note of the WordPress.org listing.
+= 8.86.18 =
+Acquisition reports now work on a site whose database is SQLite.
 
 == Changelog ==
+
+= 8.86.18 =
+Fixed: on a site whose database is SQLite rather than MySQL, Referring sites, Acquisition and the channel filters came back empty. They now report as they do everywhere else.
 
 = 8.86.17 =
 Fixed: when countries are resolved through the MaxMind API, the dashboard no longer reports the GeoIP database as missing.
