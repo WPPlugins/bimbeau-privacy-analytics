@@ -1,10 +1,10 @@
 === BimBeau Privacy Analytics – Simple, Private WordPress Statistics ===
 Contributors: BimBeau
-Tags: analytics, statistics, privacy, visitor statistics, real-time analytics
+Tags: analytics, statistics, privacy, web analytics, real-time analytics
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable Tag: 8.86.7
+Stable Tag: 8.86.17
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -245,7 +245,17 @@ More advanced privacy configurations, especially consent-based tracking, should 
 21. Pro — Install and use the standalone PWA Stats App on desktop or mobile.
 22. Pro — Choose visible panels and configure Quick Stats.
 
+== Upgrade Notice ==
+
+= 8.86.17 =
+Keep development notes out of the public release note of the WordPress.org listing.
+
 == Changelog ==
+
+= 8.86.17 =
+Fixed: when countries are resolved through the MaxMind API, the dashboard no longer reports the GeoIP database as missing.
+The Live Preview of the plugin directory now opens on a sample month of traffic, with the setup assistant already completed, so the reports can be read straight away.
+Housekeeping: the rest of this release improves the listing and the development tooling of the plugin. The plugin itself is unchanged.
 
 = 8.86.7 =
 Core — Report lists can now be sorted by Change and by Avg. time on page, from the column menus and from the Sort by control in View options.

@@ -567,10 +567,21 @@ function bbpa_table_has_column(string $table, string $column): bool
  *
  * The name is escaped for LIKE (the `_` of the table prefix is a wildcard) and compared case-insensitively, as
  * MySQL reports lowercase names when `lower_case_table_names` is enabled.
+ *
+ * `SHOW TABLES` is MySQL only. WordPress.org runs the previews of the plugin directory on SQLite, where the
+ * statement answers nothing at all: every table would be reported as missing, and the reports that ask before
+ * reading an aggregate table come back empty however much data the site holds. When the statement answers
+ * nothing, the table is therefore asked directly, which any engine understands. On MySQL that second query is
+ * never reached for a table that exists.
  */
 function bbpa_table_exists(string $table): bool
 {
     global $wpdb;
+
+    // Captured before the first query: `wpdb::get_var()` clears the last error on its way in.
+    $previous_error = $wpdb->last_error;
+    $previous_suppress = $wpdb->suppress_errors(true);
+    $wpdb->last_error = '';
 
     $table_name = $wpdb->get_var(
         $wpdb->prepare(
@@ -578,8 +589,29 @@ function bbpa_table_exists(string $table): bool
             $wpdb->esc_like($table)
         )
     );
+    // `wpdb::get_var()` writes the error on the property that was emptied above; PHPStan cannot see that
+    // side effect and reads the comparison as always false.
+    /** @phpstan-ignore-next-line */
+    $statement_failed = $wpdb->last_error !== '';
+    $exists = is_string($table_name) && strcasecmp($table_name, $table) === 0;
 
-    return is_string($table_name) && strcasecmp($table_name, $table) === 0;
+    // `SHOW TABLES` is MySQL only, and WordPress.org runs the previews of the plugin directory on SQLite,
+    // where it fails outright. Only then is the table asked directly, which any engine understands. When the
+    // statement runs and simply finds nothing, the table is absent and no second query is sent: a read of a
+    // table that does not exist would be recorded as a database error by the site, which an existence check
+    // has no business doing.
+    if (!$exists && $statement_failed && preg_match('/^[A-Za-z0-9_]+$/', $table)) {
+        $wpdb->last_error = '';
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- the name is restricted to word characters above.
+        $wpdb->get_var("SELECT 1 FROM `{$table}` LIMIT 1");
+        /** @phpstan-ignore-next-line */
+        $exists = $wpdb->last_error === '';
+    }
+
+    $wpdb->last_error = $previous_error;
+    $wpdb->suppress_errors($previous_suppress);
+
+    return $exists;
 }
 
 /**
